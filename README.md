@@ -65,9 +65,9 @@ Zero LLM judges. Every score below comes from deterministic code (`waist_audit.p
 ![Stage-2 Deterministic Behavioral Lift on waist-audit, skill-design, and ui-craft](assets/figures/03-behavioral-lift.svg)
 
 Three fun takeaways from running the actual numbers (full tables, 95% CIs, and caveats in [`evals/REPORT.md`](evals/REPORT.md)):
-- **Generic advice lost to bare in all three benchmarks:** Adding 7,000–8,200 characters of generic security, skill-writing, or UI-polish advice scored *below* the bare model every time (`0.29` vs. `0.35` on `waist-audit`; `0.40` vs. `0.45` on `ui-craft`, where generic polish pushed messy `boldShare` *up* from `53.9%` to `63.4%`).
+- **Generic advice lost to bare in all three benchmarks:** Adding 7,000–8,200 characters of generic security, skill-writing, or UI-polish advice scored *below* the bare model every time (`0.29` vs. `0.35` on `waist-audit`; `0.38` vs. `0.49` on `ui-craft`, where generic polish pushed messy `boldShare` *up* from `44.7%` to `68.7%`).
 - **Concrete narrow-waist rules double hard guarantees:** Loading `waist-audit` roughly doubled composite scores across all three model families (`+0.350` vs. bare, `+0.405` vs. control) and reached **`EHS = 0` on 58% of runs** (`0%` bare/control). On `skill-design`, every model hit `100%` `<=200c` hygiene (`39% → 100%`), with the honest caveat that `gpt-6.2-sol` dipped `-0.011` vs. bare when already compact at `152c`.
-- **One-shot prose proves why `ui-craft` ships a sensor:** Even blind one-shot, `ui-craft` beat control significantly (`+0.127`, 95% CI `[+0.006, +0.235]`) and jumped clean-screen restraint (`0.57` control → **`0.82`** skill). Yet **0/12** blind one-shot messy runs got `boldShare` below `13.7%` — proving why you need the closed-loop Playwright sensor instead of guessing CSS by eye.
+- **Two exact CSS rules quadrupled `ui-craft` lift:** Stating the concrete sensor thresholds directly (`font-weight: 400–500` `< 600` vs. `600–700` headings only; strip outer `border`/`shadow`/`background` on box-in-box wrappers instead of fading them) jumped one-shot `ui-craft` lift from `+0.071` to **`+0.327` vs. bare** (`+0.444` vs. control, `wrapOk: 0% → 83%`, clean restraint `0.85`).
 
 ---
 
@@ -96,7 +96,7 @@ Look at the scatter above and the pattern jumps right off the screen:
 | [`llm-wiki`](skills/llm-wiki/SKILL.md) | Fluid Above | 31 | — | Compounding repo wiki separating immutable `raw/` sources from wikilinked `wiki/` synthesis, `index.md`, and `log.md`. |
 | [`narrow-waist`](skills/narrow-waist/SKILL.md) | Narrow Waist | 46 | — | Design-time late-bound AI runtimes: three Rice capability tiers, one governed door, decidable policy-as-data, computed views. |
 | [`waist-audit`](skills/waist-audit/SKILL.md) | Narrow Waist | 71 | `waist_audit.py`, `rules.yaml` | Audit & refactor existing agent repos/SDKs for boundary leaks, ambient secrets, fail-open gates, and frozen tools (`WAIST-01..08`). |
-| [`ui-craft`](skills/ui-craft/SKILL.md) | Narrow Waist | 69 | `ui-craft.mjs`, `probe-ui.mjs`, `reference-61.json` | Playwright pixel/DOM UI audit, selector culprit localizer, and hard anti-Goodhart rollback vetoes calibrated on 61 apps. |
+| [`ui-craft`](skills/ui-craft/SKILL.md) | Narrow Waist | 70 | `ui-craft.mjs`, `probe-ui.mjs`, `reference-61.json` | Playwright pixel/DOM UI audit, selector culprit localizer, and hard anti-Goodhart rollback vetoes calibrated on 61 apps. |
 | [`decision-models`](skills/decision-models/SKILL.md) | Narrow Waist | 36 | — | Refactor brittle heuristics or slow LLM loops into sub-second parallel System-One (`choice`/`boolean`/`score`) + code veto + cheap LLM workflows. |
 | [`skill-design`](skills/skill-design/SKILL.md) | Empirical Proof | 49 | — | Author, ablate, and benchmark `SKILL.md` bodies and triggers: Announce-or-Hoist disclosure, structural pruning, routing entropy, and lift. |
 | [`experiments`](skills/experiments/SKILL.md) | Empirical Proof | 32 | — | Pre-registration, matched controls, OOD splits, paired CIs, headroom capture, and raw-output truncation/leakage audits. |

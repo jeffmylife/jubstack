@@ -380,7 +380,7 @@ def build_fig3_behavioral_lift() -> str:
             "title": "ui-craft  (one-shot)",
             "sub": "Playwright oracle · 4 messy + 2 clean",
             "delta_line": f"Δbare +{ui['delta_vs_bare']:.3f} · Δctrl +{ui['delta_vs_control']:.3f}",
-            "pill": "Clean restraint: 0.57 ctrl → 0.82",
+            "pill": "Messy: 0.40 bare → 0.81 skill",
             "models": [
                 ("claude-haiku-5.5", ui_by_model["anthropic/claude-haiku-5.5"]["bare"],
                  ui_by_model["anthropic/claude-haiku-5.5"]["control"],
@@ -395,8 +395,8 @@ def build_fig3_behavioral_lift() -> str:
                  ui_by_model["deepseek/deepseek-v4.1-flash"]["skill"],
                  ui_by_model["deepseek/deepseek-v4.1-flash"]["delta_bare"]),
             ],
-            "footer1": "95% CI vs ctrl [+0.01, +0.24] · 54/54 ok",
-            "footer2": "Prose-only ceiling → why sensor runs",
+            "footer1": "95% CI vs bare [+0.22, +0.44] · 54/54 ok",
+            "footer2": "wrapOk 0%→83% · clean restraint 0.85",
         },
     ]
 

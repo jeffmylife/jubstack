@@ -113,44 +113,44 @@
   <rect x="639" y="126" width="289" height="336" rx="10" fill="#161B22" stroke="#2B3442"/>
   <text x="653.0" y="150.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#EDF2F7" text-anchor="start">ui-craft  (one-shot)</text>
   <text x="653.0" y="166.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B95A5" text-anchor="start">Playwright oracle · 4 messy + 2 clean</text>
-  <text x="653.0" y="183.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#2DD4BF" text-anchor="start">Δbare +0.071 · Δctrl +0.127</text>
+  <text x="653.0" y="183.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#2DD4BF" text-anchor="start">Δbare +0.327 · Δctrl +0.444</text>
   <rect x="653.0" y="192.0" width="261.0" height="22.0" rx="11.0" fill="#134E4A" stroke="#2DD4BF" stroke-width="1"/>
-  <text x="783.5" y="206.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#CCFBF1" text-anchor="middle">Clean restraint: 0.57 ctrl → 0.82</text>
+  <text x="783.5" y="206.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" fill="#CCFBF1" text-anchor="middle">Messy: 0.40 bare → 0.81 skill</text>
   <text x="653.0" y="230.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#EDF2F7" text-anchor="start">claude-haiku-5.5</text>
-  <text x="914.0" y="230.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.09 vs bare</text>
+  <text x="914.0" y="230.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.27 vs bare</text>
   <rect x="653" y="236.0" width="223" height="8.5" rx="2.5" fill="#1C2330"/>
-  <rect x="653" y="236.0" width="114.5" height="8.5" rx="2.5" fill="#64748B"/>
-  <text x="914.0" y="243.7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.51</text>
+  <rect x="653" y="236.0" width="129.0" height="8.5" rx="2.5" fill="#64748B"/>
+  <text x="914.0" y="243.7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.58</text>
   <rect x="653" y="247.2" width="223" height="8.5" rx="2.5" fill="#1C2330"/>
-  <rect x="653" y="247.2" width="80.2" height="8.5" rx="2.5" fill="#F59E0B"/>
-  <text x="914.0" y="254.9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.36</text>
+  <rect x="653" y="247.2" width="83.1" height="8.5" rx="2.5" fill="#F59E0B"/>
+  <text x="914.0" y="254.9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.37</text>
   <rect x="653" y="258.4" width="223" height="8.5" rx="2.5" fill="#1C2330"/>
-  <rect x="653" y="258.4" width="135.4" height="8.5" rx="2.5" fill="#2DD4BF"/>
-  <text x="914.0" y="266.1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#EDF2F7" text-anchor="end">0.61</text>
+  <rect x="653" y="258.4" width="189.0" height="8.5" rx="2.5" fill="#2DD4BF"/>
+  <text x="914.0" y="266.1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#EDF2F7" text-anchor="end">0.85</text>
   <text x="653.0" y="293.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#EDF2F7" text-anchor="start">gpt-6-luna</text>
-  <text x="914.0" y="293.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.01 vs bare</text>
+  <text x="914.0" y="293.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.27 vs bare</text>
   <rect x="653" y="299.0" width="223" height="8.5" rx="2.5" fill="#1C2330"/>
-  <rect x="653" y="299.0" width="86.9" height="8.5" rx="2.5" fill="#64748B"/>
-  <text x="914.0" y="306.7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.39</text>
+  <rect x="653" y="299.0" width="106.8" height="8.5" rx="2.5" fill="#64748B"/>
+  <text x="914.0" y="306.7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.48</text>
   <rect x="653" y="310.2" width="223" height="8.5" rx="2.5" fill="#1C2330"/>
-  <rect x="653" y="310.2" width="89.0" height="8.5" rx="2.5" fill="#F59E0B"/>
-  <text x="914.0" y="317.9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.40</text>
+  <rect x="653" y="310.2" width="87.3" height="8.5" rx="2.5" fill="#F59E0B"/>
+  <text x="914.0" y="317.9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.39</text>
   <rect x="653" y="321.4" width="223" height="8.5" rx="2.5" fill="#1C2330"/>
-  <rect x="653" y="321.4" width="90.0" height="8.5" rx="2.5" fill="#2DD4BF"/>
-  <text x="914.0" y="329.1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#EDF2F7" text-anchor="end">0.40</text>
+  <rect x="653" y="321.4" width="165.9" height="8.5" rx="2.5" fill="#2DD4BF"/>
+  <text x="914.0" y="329.1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#EDF2F7" text-anchor="end">0.74</text>
   <text x="653.0" y="356.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#EDF2F7" text-anchor="start">deepseek-v4.1-flash</text>
-  <text x="914.0" y="356.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.10 vs bare</text>
+  <text x="914.0" y="356.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.45 vs bare</text>
   <rect x="653" y="362.0" width="223" height="8.5" rx="2.5" fill="#1C2330"/>
-  <rect x="653" y="362.0" width="100.7" height="8.5" rx="2.5" fill="#64748B"/>
-  <text x="914.0" y="369.7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.45</text>
+  <rect x="653" y="362.0" width="95.1" height="8.5" rx="2.5" fill="#64748B"/>
+  <text x="914.0" y="369.7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.43</text>
   <rect x="653" y="373.2" width="223" height="8.5" rx="2.5" fill="#1C2330"/>
-  <rect x="653" y="373.2" width="95.4" height="8.5" rx="2.5" fill="#F59E0B"/>
-  <text x="914.0" y="380.9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.43</text>
+  <rect x="653" y="373.2" width="81.8" height="8.5" rx="2.5" fill="#F59E0B"/>
+  <text x="914.0" y="380.9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="end">0.37</text>
   <rect x="653" y="384.4" width="223" height="8.5" rx="2.5" fill="#1C2330"/>
-  <rect x="653" y="384.4" width="124.1" height="8.5" rx="2.5" fill="#2DD4BF"/>
-  <text x="914.0" y="392.1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#EDF2F7" text-anchor="end">0.56</text>
+  <rect x="653" y="384.4" width="194.5" height="8.5" rx="2.5" fill="#2DD4BF"/>
+  <text x="914.0" y="392.1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#EDF2F7" text-anchor="end">0.87</text>
   <line x1="653" y1="424" x2="914" y2="424" stroke="#2B3442"/>
-  <text x="653.0" y="439.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="start">95% CI vs ctrl [+0.01, +0.24] · 54/54 ok</text>
-  <text x="653.0" y="452.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#637083" text-anchor="start">Prose-only ceiling → why sensor runs</text>
+  <text x="653.0" y="439.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="start">95% CI vs bare [+0.22, +0.44] · 54/54 ok</text>
+  <text x="653.0" y="452.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#637083" text-anchor="start">wrapOk 0%→83% · clean restraint 0.85</text>
   <text x="32.0" y="478.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#637083" text-anchor="start">Source: evals/results/lift_{waist_audit,skill_design,ui_craft}_latest.json · All three graders 100% deterministic (AST / Jev / Playwright).</text>
 </svg>

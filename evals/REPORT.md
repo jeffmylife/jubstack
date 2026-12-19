@@ -63,21 +63,22 @@ Evaluated via [`evals/lift_skill_design.py`](lift_skill_design.py) on [`evals/da
 
 Evaluated via [`evals/lift_ui_craft.py`](lift_ui_craft.py) on [`evals/datasets/ui_craft_cases.json`](datasets/ui_craft_cases.json) (4 messy desktop screens across Fintech, Clinical, CI/CD, and Warehouse Ops + 2 clean Masterwork controls that should be left untouched).
 
-- **Zero-leakage prompt & one-shot setting:** The model receives only the raw HTML and required interactive capabilities — zero hints about `boldShare`, `pxCageEnergy`, or whether the screen is already clean, and **no tool loop** to invoke `ui-craft.mjs`. This deliberately isolates what `SKILL.md` prose alone achieves vs. where the live Playwright sensor is required.
+- **Zero-leakage prompt & one-shot setting:** The model receives only the raw HTML and required interactive capabilities — zero hints about `boldShare`, `pxCageEnergy`, or whether the screen is already clean, and **no tool loop** to invoke `ui-craft.mjs`.
 - **3 paired arms:** `bare` vs. length-matched generic frontend craftsmanship `control` vs. `skills/ui-craft/SKILL.md`, with `reasoning_effort="low"`, `max_tokens=16384`, `temperature=0`.
 - **100% deterministic Playwright oracle ([`evals/grade_ui_craft.mjs`](grade_ui_craft.mjs)):** Zero JS page errors + zero horizontal overflow at `1440×900` + executable click/selector capability parity + hard Rollback Veto + calibrated Masterwork convergence (messy) or restraint score (clean controls).
 
 | Model | Bare Comp | Control Comp | **Skill Comp** | Paired $\Delta$ vs. Bare | Paired $\Delta$ vs. Control | Messy Comp (Bare / Ctrl / **Skill**) | Clean Restraint (Bare / Ctrl / **Skill**) |
 | --- | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
-| `anthropic/claude-haiku-5.5` | 0.513 | 0.360 | **0.607** | **+0.094** | **+0.247** | 0.288 / 0.182 / **0.411** | 0.965 / 0.715 / **1.000** |
-| `openai/gpt-6-luna` | 0.390 | 0.399 | **0.404** | **+0.014** | **+0.005** | 0.359 / 0.374 / 0.356 | 0.450 / 0.450 / **0.500** |
-| `deepseek/deepseek-v4.1-flash` | 0.452 | 0.428 | **0.557** | **+0.105** | **+0.129** | 0.402 / 0.367 / 0.352 | 0.550 / 0.550 / **0.965** |
-| **Pooled (n = 18 pairs)** | **0.452** | **0.396** | **0.523** | **+0.071** `[-0.040, +0.175]` | **+0.127** `[+0.006, +0.235]` | **0.350 / 0.308 / 0.373** | **0.655 / 0.572 / 0.822** |
+| `anthropic/claude-haiku-5.5` | 0.579 | 0.373 | **0.847** | **+0.269** | **+0.475** | 0.383 / 0.234 / **0.771** | 0.970 / 0.650 / **1.000** |
+| `openai/gpt-6-luna` | 0.479 | 0.392 | **0.744** | **+0.265** | **+0.352** | 0.493 / 0.362 / **0.791** | 0.450 / 0.450 / **0.650** |
+| `deepseek/deepseek-v4.1-flash` | 0.427 | 0.367 | **0.872** | **+0.445** | **+0.505** | 0.315 / 0.325 / **0.860** | 0.650 / 0.450 / **0.896** |
+| **Pooled (n = 18 pairs)** | **0.495** | **0.377** | **0.821** | **+0.327** `[+0.224, +0.438]` | **+0.444** `[+0.373, +0.522]` | **0.397 / 0.307 / 0.807** | **0.690 / 0.517 / 0.849** |
 
-- **Cost & integrity:** `$0.2593` total, `0` errors, `54/54` hard-pass (`100%` capability preservation, `0` JS errors, `0` Rollback Vetoes).
-- **Two empirical lessons:**
-  1. **Generic "polish" prompts make UIs louder and less restrained:** Length-matched generic frontend advice scored *worse* than bare (`0.396` vs. `0.452`) on both messy screens (`boldShare` median jumped `53.9% -> 63.4%`, `pxCageEnergy` `22.6 -> 25.5`) and clean controls (`0.572` vs. `0.655`). `ui-craft` prose beat control significantly (`+0.127`, 95% CI `[+0.006, +0.235]`), beat bare on every model (`+0.071`), and raised clean-screen restraint from `0.572` (control) / `0.655` (bare) to **`0.822`**.
-  2. **Why the Playwright sensor exists:** Without running `scripts/ui-craft.mjs` in a feedback loop, blind one-shot CSS edits lowered messy `boldShare` (`53.9% -> 45.3%`) and `pxCageEnergy` (`22.6 -> 19.5`), yet **0/12** one-shot messy runs reached `STOP/POLISH` (`<=13.7%` bold). Models cannot eyeball rendered pixel/font budgets from raw HTML alone — proving why `ui-craft` pairs its prose with a closed-loop Playwright oracle.
+- **Cost & integrity:** `$0.2526` total, `0` errors, `54/54` hard-pass (`100%` capability preservation, `0` JS errors, `0` Rollback Vetoes).
+- **What moved the needle (`v1 -> v2`, `+1` line net in `SKILL.md`):**
+  1. On the initial `v1` run, prose alone scored `0.523` (`+0.071 [-0.040, +0.175]` vs. bare, `+0.127 [+0.006, +0.235]` vs. control): clean restraint improved (`0.572 -> 0.822`), but messy subscores stalled on two missing CSS definitions (`boldOk = 0.086`, `wrapOk = 0.125`). Models demoted `700 -> 600` (which still counts toward `boldShare`) and faded outer borders instead of stripping nested box-in-box containers.
+  2. Stating those two general sensor definitions explicitly in `SKILL.md` (`font-weight: 400–500` `< 600` for body/cells/labels/nav vs. `600–700` only for headings/headline metrics; strip outer `border`/`box-shadow`/`background` completely when direct children already carry contours) lifted `boldOk` `0.086 -> 0.697`, `wrapOk` `0.125 -> 0.833` (vs. `0.000` bare/control), messy composite `0.373 -> 0.807`, and pooled lift to **`+0.327 [+0.224, +0.438]`** vs. bare and **`+0.444 [+0.373, +0.522]`** vs. control.
+  3. **Honest methodological note:** Because `v2` was refined after inspecting `v1`'s subscore failure modes on these 6 screens (even though only general sensor physics were added, never case markup), treat this as an in-distribution iteration until verified on fresh held-out screens. Generic length-matched UI polish scored *worse* than bare in both runs (`0.396` and `0.377` vs. `0.452` and `0.495`).
 
 ---
 
