@@ -113,10 +113,10 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 Everything in this repo — validations, trigger geometry, lift benchmarks, and all four SVGs above — is reproducible from source:
 
 ```bash
-# 1. Validate all 12 skills, manifests, and bundled tools ($0)
+# 1. Validate all 13 skills, manifests, and bundled tools ($0)
 python3 scripts/validate.py
 
-# 2. Re-run Stage-1 trigger geometry across all 12 skills (~$0.006, needs AI_GATEWAY_API_KEY)
+# 2. Re-run Stage-1 trigger geometry across all 13 skills (~$0.007, needs AI_GATEWAY_API_KEY)
 python3 evals/trigger_eval.py --label reproduce
 
 # 3. Re-run Stage-2 deterministic lift benchmarks (~$0.22–$0.26 each)
