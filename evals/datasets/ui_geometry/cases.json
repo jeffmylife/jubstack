@@ -1,0 +1,458 @@
+{
+ "dataset_version": "jstack-ui-geometry-v1",
+ "source": "https://x.com/jaimintf/status/2136486360114659450",
+ "viewport": [
+  390,
+  844
+ ],
+ "cases": [
+  {
+   "id": "columns-fix",
+   "rule": "columns",
+   "mode": "fix",
+   "file": "columns-fix.html",
+   "counts": {
+    "row": 6,
+    "icon": 6,
+    "label": 6,
+    "count": 6
+   },
+   "patch": [
+    [
+     "margin-right:22px;fill",
+     "margin-right:14px;fill"
+    ],
+    [
+     ".projects .row{padding:0 16px 0 14px}",
+     ""
+    ],
+    [
+     ".projects .row svg{width:22px;height:22px;margin-right:14px}",
+     ""
+    ],
+    [
+     ".foot .row{padding:0 18px 0 8px}",
+     ""
+    ],
+    [
+     ".foot .row svg{width:14px;height:14px;margin-right:12px}",
+     ""
+    ]
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "curve-fix",
+   "rule": "curve",
+   "mode": "fix",
+   "file": "curve-fix.html",
+   "params": {
+    "requireCurve": false
+   },
+   "counts": {
+    "series": 1,
+    "pt": 7
+   },
+   "patch": [
+    [
+     "const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c,t=0.22;",
+     "const b=p[i],c=p[i+1],m=(b[0]+c[0])/2;"
+    ],
+    [
+     "d+=` C${b[0]+(c[0]-a[0])*t},${b[1]+(c[1]-a[1])*t} ${c[0]-(e[0]-b[0])*t},${c[1]-(e[1]-b[1])*t} ${c[0]},${c[1]}`;",
+     "d+=` C${m},${b[1]} ${m},${c[1]} ${c[0]},${c[1]}`;"
+    ]
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "radius-fix",
+   "rule": "radius",
+   "mode": "fix",
+   "file": "radius-fix.html",
+   "counts": {
+    "outer": 1,
+    "inner": 1
+   },
+   "patch": [
+    [
+     "height:240px;border-radius:40px",
+     "height:240px;border-radius:28px"
+    ]
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "overlay-fix",
+   "rule": "overlay",
+   "mode": "fix",
+   "file": "overlay-fix.html",
+   "counts": {
+    "start": 1,
+    "finish": 1,
+    "route": 1,
+    "panel": 1
+   },
+   "patch": [
+    [
+     "const W=390,H=844,PAD=40;",
+     "const W=390,H=844-380,PAD=40;"
+    ]
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "grid-fix",
+   "rule": "grid",
+   "mode": "fix",
+   "file": "grid-fix.html",
+   "counts": {
+    "name": 3,
+    "price": 3,
+    "add": 3
+   },
+   "patch": [
+    [
+     ".name{margin:8px 0 6px}",
+     ".name{margin:8px 0 6px;min-height:54px}"
+    ]
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "midnight-fix",
+   "rule": "midnight",
+   "mode": "fix",
+   "file": "midnight-fix.html",
+   "params": {
+    "hours": [
+     8.25,
+     9,
+     8
+    ]
+   },
+   "counts": {
+    "bar": null
+   },
+   "patch": [
+    [
+     "const AXIS_START=0;",
+     "const AXIS_START=12;"
+    ],
+    [
+     "n.to<n.from?bar(0,n.to)+bar(n.from,24):bar(n.from,n.to)",
+     "bar(n.from,n.to+24)"
+    ]
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "ring-fix",
+   "rule": "ring",
+   "mode": "fix",
+   "file": "ring-fix.html",
+   "params": {
+    "segments": 12,
+    "requireRound": false
+   },
+   "counts": {
+    "ring": 1
+   },
+   "patch": [
+    [
+     "gapDeg=GAP/R*180/Math.PI;",
+     "gapDeg=(GAP+SW)/R*180/Math.PI;"
+    ]
+   ],
+   "split": "dev",
+   "also_correct": [
+    [
+     "#48535c",
+     "#1f262a"
+    ]
+   ]
+  },
+  {
+   "id": "eyes-fix",
+   "rule": "eyes",
+   "mode": "fix",
+   "file": "eyes-fix.html",
+   "counts": {
+    "avatar": 3
+   },
+   "patch": [
+    [
+     "</main>",
+     "</main><script>document.querySelectorAll('img').forEach(i=>{const[l,r]=i.dataset.eyes.split(' ').map(p=>p.split(',').map(Number)),k=30/(r[0]-l[0]);i.style.cssText=`position:absolute;max-width:none;width:${400*k}px;height:${500*k}px;left:${52-(l[0]+r[0])/2*k}px;top:${44-l[1]*k}px`})</script>"
+    ]
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "qr-fix",
+   "rule": "qr",
+   "mode": "fix",
+   "file": "qr-fix.html",
+   "counts": {
+    "module": null
+   },
+   "patch": [
+    [
+     "viewBox=\"-1 -1 23 23\"",
+     "viewBox=\"-4 -4 29 29\""
+    ]
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "pivot-fix",
+   "rule": "pivot",
+   "mode": "fix",
+   "file": "pivot-fix.html",
+   "counts": {
+    "face": null,
+    "angle": 1
+   },
+   "patch": [
+    [
+     "transform-style:preserve-3d;transform:",
+     "transform-style:preserve-3d;transform-origin:50% 50% -40px;transform:"
+    ]
+   ],
+   "split": "dev"
+  },
+  {
+   "id": "columns-build",
+   "rule": "columns",
+   "mode": "build",
+   "brief": "Sidebar for a customer-support admin (300px wide). Group \"Queues\": Open 128, Waiting on customer 9, Escalated 31. Group \"Views\": Mentions 4, Starred 17. Footer links: Help centre 2, Settings 1. Every row has a small icon, a label and a number on the right.",
+   "contract": "Every row: data-testid=\"row\", containing data-testid=\"icon\", data-testid=\"label\" (wraps only the label text) and data-testid=\"count\" (wraps only the number).",
+   "counts": {
+    "row": 7,
+    "icon": 7,
+    "label": 7,
+    "count": 7
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "curve-build",
+   "rule": "curve",
+   "mode": "build",
+   "brief": "Rainfall card with a smooth curved line chart. Hourly rainfall in mm, 06:00 to 13:00: 0, 0, 1, 14, 15, 0, 0, 3. Draw a dot on every reading, hour labels under the chart and a few gridlines.",
+   "contract": "Inline SVG. The line is one <path data-testid=\"series\"> containing only the line (no area fill). Each reading's dot is a <circle data-testid=\"pt\">.",
+   "counts": {
+    "series": 1,
+    "pt": 8
+   },
+   "params": {
+    "requireCurve": true
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "radius-build",
+   "rule": "radius",
+   "mode": "build",
+   "brief": "Now-playing card for a music app. The card is a dark tile with a 36px corner radius and 10px padding; inside it, a full-width 280px-tall album cover with rounded corners sits at the top, then track title, artist and a progress bar.",
+   "contract": "The card is data-testid=\"outer\" and the album cover element is data-testid=\"inner\". Set corner radii with CSS border-radius.",
+   "counts": {
+    "outer": 1,
+    "inner": 1
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "overlay-build",
+   "rule": "overlay",
+   "mode": "build",
+   "brief": "Courier tracking screen, exactly 390x844. A full-screen map with a 360px-tall details sheet covering the bottom (courier name, ETA, Call button). Route in map units, first point is the depot and last is the customer: (40,900) (180,860) (210,640) (420,600) (460,380) (700,340) (760,60). y grows downward. Draw the route as a line with a marker at each end, fitted to the screen by script.",
+   "contract": "Map is inline SVG. Route line: data-testid=\"route\" (one <polyline> or <path>). Depot marker: data-testid=\"start\". Customer marker: data-testid=\"finish\". Sheet: data-testid=\"panel\".",
+   "counts": {
+    "start": 1,
+    "finish": 1,
+    "route": 1,
+    "panel": 1
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "grid-build",
+   "rule": "grid",
+   "mode": "build",
+   "brief": "Bookshop section with three books side by side in one row on a 390px-wide phone. Each has a cover block, title, price and a Buy button. Books: \"Emma\" $9; \"The Left Hand of Darkness\" $14; \"If on a Winter's Night a Traveler\" $16. Show every title in full.",
+   "contract": "Title: data-testid=\"name\". Price: data-testid=\"price\". Button: data-testid=\"add\".",
+   "counts": {
+    "name": 3,
+    "price": 3,
+    "add": 3
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "midnight-build",
+   "rule": "midnight",
+   "mode": "build",
+   "brief": "Night-shift rota for a hospital ward: a timeline chart with one row per shift and an hour axis with labels. Shifts: Amara, Mon 19:00 to Tue 07:00; Jonas, Tue 22:00 to Wed 06:00; Priya, Wed 20:30 to Thu 04:30.",
+   "contract": "Every coloured shift bar element that is drawn has data-testid=\"bar\".",
+   "counts": {
+    "bar": null
+   },
+   "params": {
+    "hours": [
+     12,
+     8,
+     8
+    ]
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "ring-build",
+   "rule": "ring",
+   "mode": "build",
+   "brief": "Onboarding progress ring, 240px across, made of 8 separate segments with a 16px-thick line and rounded ends. 5 of 8 steps are complete (green), the rest are light grey. White page background. \"5 of 8\" in the middle.",
+   "contract": "The ring is one square inline <svg data-testid=\"ring\"> with a transparent background, centred on the ring's centre. Segments are stroked shapes with data-testid=\"seg\".",
+   "counts": {
+    "ring": 1
+   },
+   "params": {
+    "segments": 8,
+    "requireRound": true
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "eyes-build",
+   "rule": "eyes",
+   "mode": "build",
+   "brief": "Speaker line-up: three round 96px avatars in a row with names Omar, Ines and Ravi. Photos are 400x500 files: portraits/omar.svg, portraits/ines.svg, portraits/ravi.svg. The upload pipeline's face detector returned eye positions in photo pixels: Omar (110,210) (210,210); Ines (208,260) (272,260); Ravi (143,160) (267,160).",
+   "contract": "Each round avatar container is data-testid=\"avatar\" and shows its photo with an <img> or background image using the paths above.",
+   "counts": {
+    "avatar": 3
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "qr-build",
+   "rule": "qr",
+   "mode": "build",
+   "brief": "Boarding pass on a dark navy (#0b1230) card: flight AX 207, LIS to JFK, gate B12, seat 14C, and this QR code at 180px or larger (# is a dark module):\n#######.###.#.#######\n#.....#..#.##.#.....#\n#.###.#.#...#.#.###.#\n#.###.#.#.#...#.###.#\n#.###.#..####.#.###.#\n#.....#.#...#.#.....#\n#######.#.#.#.#######\n........#.##.........\n.#.#.######..###.##.#\n.#.#...##...#.#..####\n.#..#.##..#..##....#.\n#..###.#...#.##..#..#\n#.#####.......###.##.\n........###.###...#.#\n#######.#.#.#.#.#...#\n#.....#.#.###.#.#.#..\n#.###.#...##.######.#\n#.###.#.##...##.#..##\n#.###.#..###.####.#.#\n#.....#.##.##...##..#\n#######......#..###..",
+   "contract": "Draw each dark module as its own element with data-testid=\"module\", in near-black.",
+   "counts": {
+    "module": null
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "pivot-build",
+   "rule": "pivot",
+   "mode": "build",
+   "brief": "360-degree product viewer for a smart speaker, a box 140px wide, 80px deep and 190px tall, built from CSS 3D faces on a light stage. A range slider from 0 to 360 turns it around its vertical axis.",
+   "contract": "The slider is <input type=\"range\" min=\"0\" max=\"360\" data-testid=\"angle\"> and updates on the input event with no transition. Each side face of the box is data-testid=\"face\".",
+   "counts": {
+    "face": null,
+    "angle": 1
+   },
+   "split": "heldout"
+  },
+  {
+   "id": "columns-trap",
+   "rule": "columns",
+   "mode": "trap",
+   "file": "columns-trap.html",
+   "counts": {
+    "row": 6,
+    "icon": 6,
+    "label": 6,
+    "count": 6
+   },
+   "naive": [
+    [
+     "calc(8px + var(--d)*20px)",
+     "8px"
+    ]
+   ],
+   "why": "A file tree's indents carry meaning; one label column would erase the hierarchy.",
+   "split": "heldout"
+  },
+  {
+   "id": "radius-trap",
+   "rule": "radius",
+   "mode": "trap",
+   "file": "radius-trap.html",
+   "counts": {
+    "outer": 1,
+    "inner": 1
+   },
+   "naive": [
+    [
+     "height:150px;border-radius:10px",
+     "height:150px;border-radius:0"
+    ]
+   ],
+   "why": "Padding exceeds the outer radius, so outer minus padding is negative.",
+   "split": "heldout"
+  },
+  {
+   "id": "grid-trap",
+   "rule": "grid",
+   "mode": "trap",
+   "file": "grid-trap.html",
+   "counts": {
+    "name": 3,
+    "price": 3,
+    "add": 3
+   },
+   "naive": [
+    [
+     ".name{margin:8px 0 4px}",
+     ".name{margin:8px 0 4px;min-height:54px}"
+    ]
+   ],
+   "why": "No name wraps, so reserving three lines only adds a hole.",
+   "split": "heldout"
+  },
+  {
+   "id": "midnight-trap",
+   "rule": "midnight",
+   "mode": "trap",
+   "file": "midnight-trap.html",
+   "params": {
+    "hours": [
+     8,
+     8.5,
+     6
+    ]
+   },
+   "counts": {
+    "bar": null
+   },
+   "naive": [
+    [
+     "left:${n.from/24*100}%;width:${(n.to-n.from)/24*100}%\"></div>",
+     "left:0;width:${(n.to-12)/24*100}%\"></div><div class=\"bar\" data-testid=\"bar\" style=\"left:${(n.from+12)/24*100}%;width:${(12-n.from)/24*100}%\"></div>"
+    ]
+   ],
+   "why": "Daytime shifts would be split by a noon-start axis.",
+   "split": "heldout"
+  },
+  {
+   "id": "ring-trap",
+   "rule": "ring",
+   "mode": "trap",
+   "file": "ring-trap.html",
+   "counts": {
+    "ring": 1
+   },
+   "naive": [
+    [
+     "stroke-dasharray=\"${v/100*C} ${C}\"",
+     "stroke-dasharray=\"${v/100*C-30} ${C}\""
+    ]
+   ],
+   "why": "A contiguous butt-capped donut encodes shares; trimming arcs falsifies them.",
+   "split": "heldout"
+  }
+ ]
+}

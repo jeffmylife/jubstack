@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Entry pass</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,sans-serif;color:#fff;background:#101c8c;text-align:center}
+main{width:390px;padding:28px 20px}
+.pass{background:#0b1470;border-radius:20px;padding:40px 20px}
+#qr{display:block;margin:0 auto 24px;background:#fff}
+</style></head><body><main>
+<section class="pass"><h1>Museum Nights</h1>
+<svg id="qr" width="184" height="184" viewBox="-1 -1 23 23" shape-rendering="crispEdges"></svg>
+<b>Modern Art Gallery</b><p>Fri, Oct 16 · 7:30 PM</p></section>
+<p>1 of 1 · General admission</p>
+</main>
+<script>
+const code=["#######.....#.#######","#.....#.#.#...#.....#","#.###.#...##..#.###.#","#.###.#.#.###.#.###.#","#.###.#.##..#.#.###.#","#.....#..###..#.....#","#######.#.#.#.#######","........####.........",".#.####.#######.##.#.","..####...##..##.####.",".###..##...#..##.##..","####.#.....##.....#.#","#.#.###..###.###.#.##","........##..#...#.#.#","#######...#..##.#.#.#","#.....#.#...##.##..##","#.###.#.##..#.####.##","#.###.#.#.###...#.#..","#.###.#.......#..####","#.....#.##...###.#.#.","#######..#.#...#.#.#."];
+document.getElementById("qr").innerHTML=code.map((r,y)=>[...r].map((c,x)=>c==="#"?`<rect data-testid="module" x="${x}" y="${y}" width="1" height="1" fill="#0a0d2c"/>`:"").join("")).join("");
+</script></body></html>

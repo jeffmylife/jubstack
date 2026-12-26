@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Wind gusts</title>
+<style>
+body{margin:0;font:14px/1.4 system-ui,sans-serif;color:#14243a;background:#fff}
+main{width:390px;padding:24px 16px;box-sizing:border-box}
+h1{font-size:18px;margin:0 0 12px}
+svg text{font-size:10px;fill:#68788c}
+</style></head><body><main>
+<h1>Wind gusts <small>km/h</small></h1>
+<svg id="chart" width="358" height="220" viewBox="0 0 358 220"></svg>
+<p>Hourly station readings, 09:00 to 15:00.</p>
+</main>
+<script>
+const data=[["09:00",8],["10:00",12],["11:00",28],["12:00",28],["13:00",12],["14:00",16],["15:00",20]];
+const X=i=>34+i*51, Y=v=>190-v*5;
+const p=data.map((d,i)=>[X(i),Y(d[1])]);
+function curve(p){
+  let d=`M${p[0][0]},${p[0][1]}`;
+  for(let i=0;i<p.length-1;i++){
+    const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c,t=0.22;
+    d+=` C${b[0]+(c[0]-a[0])*t},${b[1]+(c[1]-a[1])*t} ${c[0]-(e[0]-b[0])*t},${c[1]-(e[1]-b[1])*t} ${c[0]},${c[1]}`;
+  }
+  return d;
+}
+let s="";
+for(const g of [0,8,16,24,32]) s+=`<line x1="34" x2="340" y1="${Y(g)}" y2="${Y(g)}" stroke="#e6ebf1"/><text x="8" y="${Y(g)+3}">${g}</text>`;
+s+=`<path data-testid="series" d="${curve(p)}" fill="none" stroke="#1560d4" stroke-width="2.5"/>`;
+p.forEach((q,i)=>{s+=`<circle data-testid="pt" cx="${q[0]}" cy="${q[1]}" r="3.5" fill="#fff" stroke="#1560d4" stroke-width="2"/><text x="${q[0]}" y="210" text-anchor="middle">${data[i][0]}</text>`});
+document.getElementById("chart").innerHTML=s;
+</script></body></html>

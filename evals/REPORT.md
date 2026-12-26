@@ -131,6 +131,82 @@ Modeled directly on `ui-craft`'s `reference-61` methodology: curated 32 paired 4
 
 ---
 
+## 6. Stage-2 Deterministic Lift: `ui-craft` Component Geometry
+
+Tests ten geometry rules adapted from [a post by @jaimintf](https://x.com/jaimintf/status/2136486360114659450). Each rule became a measurement on the rendered page ([`grade_ui_geometry.mjs`](grade_ui_geometry.mjs)) and two cases in different domains ([`datasets/ui_geometry`](datasets/ui_geometry)):
+
+- **Fix (10, `dev`):** a page with the defect planted in it and a neutral "review how this renders" prompt.
+- **Build (10, held out):** a short product brief that never mentions the rule.
+- **Trap (5, held out):** a correct page where following the original prompt literally does harm, such as reserving three title lines when no title wraps.
+
+Four arms: `bare`, length-matched `control`, `before` (ui-craft at `e292337`), and `skill` (with the geometry section). Three models (`claude-haiku-5.5`, `gpt-6-luna`, `deepseek-v4.1-flash`), 3 repeats, one shot, no tools.
+
+| Pass rate | Bare | Control | Before | **Skill** | Skill − bare (95% CI, resampled by case) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fix | 37% | 29% | 37% | **88%** | **+0.51** `[+0.30, +0.71]` |
+| Build | 68% | 58% | 58% | **84%** | |
+| Trap | 98% | 96% | 98% | **98%** | |
+| Held out (build + trap) | 78% | 70% | 71% | **89%** | +0.11 `[0.00, +0.24]` |
+
+Against `before`, the held-out gain is +0.18 `[+0.04, +0.33]`.
+
+| Rule | Fix: bare | Fix: skill | Build: bare | Build: skill |
+| --- | ---: | ---: | ---: | ---: |
+| Sidebar columns | 0% | **78%** | 67% | **67%** |
+| No false peaks | 22% | **100%** | 78% | **100%** |
+| Nested corner radius | 78% | **100%** | 100% | **100%** |
+| Route above the sheet | 100% | **100%** | 89% | **78%** |
+| Prices line up | 22% | **78%** | 44% | **100%** |
+| Whole nights | 11% | **33%** | 89% | **78%** |
+| Ring gaps stay open | 89% | **100%** | 67% | **78%** |
+| Eyes line up | 0% | **100%** | 56% | **100%** |
+| QR quiet zone | 33% | **100%** | 0% | **67%** |
+| Spin around the center | 11% | **89%** | 89% | **78%** |
+
+**What it shows**
+
+- The section mostly helps small models *notice and repair* these defects. When building from scratch they already get many right, so the held-out gain is smaller and its interval touches zero.
+- **`claude-sonnet-5.6` passed 25/25 with no skill** (one run per case). These rules are scaffolding for smaller models and are candidates for removal as those models improve.
+- Clearest gains: QR quiet zone, eye alignment, card rows, curves, 3D pivot. The map/sheet rule had no headroom. The midnight rule looked weak here (33% of fixes) but did better in the ablation below (67% vs. 0% without it).
+- The rules did not cause over-correction: traps stayed at 98%.
+- The original six-screen benchmark (section 4) did not regress: 0.806 on re-run vs. 0.821 before.
+
+**Caveats**
+
+- Each result cell is 9 runs of one page or brief, so read single-rule differences as directional. The same author wrote the rules, pages, and checker.
+- Truncated replies count as failures: 2 bare, 7 control, 8 before, 6 skill, all `deepseek`. Excluding them (a post-hoc view), held-out skill − bare is +0.14 `[+0.04, +0.26]`.
+- After the held-out run, inspection found that the ring check ignored very pale segments. It was fixed, added to the self-test, and every saved page re-graded; one verdict changed, in favor of `skill`.
+- One wording change was tried on `dev`, made no difference over 30 runs, and was dropped, so the shipped rules are the first draft.
+- The description was then widened to mention components. On 96 trigger prompts (5 new) Top-1 stayed at 97.9% and `ui-craft`'s margin rose from +0.78 to +0.99 (final description). `hn-02`, already misrouted to `zoom-out`, now goes to `ui-craft`.
+
+Total spend including tuning and the Sonnet check: about $6.50.
+
+### Is each rule necessary? (leave-one-out ablation)
+
+Full skill vs. the same skill with only that rule's bullet deleted, on that rule's fix and build cases. Criterion set before the run: deleting the rule must lower its pass rate, by a one-sided permutation test within case and model, Holm-corrected over ten rules, p < 0.05. 30 runs per cell.
+
+| Rule | With | Without | Drop | p (corrected) | Necessary |
+| --- | ---: | ---: | ---: | ---: | :---: |
+| Eyes line up | 90% | 33% | 57 pts | <0.001 | yes |
+| No false peaks | 90% | 43% | 47 pts | 0.002 | yes |
+| QR quiet zone | 77% | 33% | 43 pts | 0.002 | yes |
+| Prices line up | 93% | 57% | 37 pts | 0.003 | yes |
+| Spin around the center | 90% | 53% | 37 pts | 0.002 | yes |
+| Sidebar columns | 87% | 53% | 33 pts | 0.007 | yes |
+| Nested corner radius | 100% | 73% | 27 pts | 0.004 | yes |
+| Whole nights | 73% | 47% | 27 pts | 0.034 | yes |
+| Ring gaps stay open | 98% | 77% | 21 pts | <0.001 | yes |
+| Route above the sheet | 100% | 97% | 3 pts | 0.497 | **not shown** |
+
+- **Nine of ten are necessary for these small models; the map/sheet rule is not.** Without it, models still passed 29/30, so it was cut from `SKILL.md`. Its cases stay in the dataset. The lift numbers above were measured with all ten rules.
+- The ring rule missed the bar in the main run (93% vs. 80%, p = 0.14). The row above is a follow-up on fresh runs only (90 per cell, single test), prompted by that near miss. The effect is almost entirely `gpt-6-luna`.
+- Corner radius, whole nights, 3D pivot, and mostly sidebar columns matter for *repairing* pages; on builds, models did about as well without them.
+- "Necessary" is limited to these models and cases. `claude-sonnet-5.6` passed every case with no skill at all.
+
+Cost: $3.84. Reproduce with `lift_ui_geometry.py --split all --ablate --reps 5`.
+
+---
+
 ## Reproducing
 
 ```bash
@@ -145,4 +221,9 @@ PYTHONPATH=evals python3 evals/lift_waist_audit.py
 
 # Stage 2: ui-craft (~$0.26 across 3 models; --dry-run-oracle is $0)
 PYTHONPATH=evals python3 evals/lift_ui_craft.py
+
+# Stage 2: ui-craft component geometry (self-test is $0; ~$1.40 dev, ~$2.90 held out)
+node evals/grade_ui_geometry.mjs --self-test
+PYTHONPATH=evals python3 evals/lift_ui_geometry.py --split dev --reps 3
+PYTHONPATH=evals python3 evals/lift_ui_geometry.py --split heldout --reps 3
 ```

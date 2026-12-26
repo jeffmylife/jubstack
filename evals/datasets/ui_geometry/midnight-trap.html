@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Front desk rota</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,sans-serif;color:#1b2230;background:#fff}
+main{width:390px;padding:28px 16px}
+h1{font-size:24px;margin:0 0 16px}
+.axis,.row{display:flex;align-items:center;height:36px}
+.day{width:44px}
+.track{position:relative;flex:1;height:20px;background:#eef1f6;border-radius:6px}
+.axis .track{background:none;font-size:10px;color:#667085}
+.axis span{position:absolute;transform:translateX(-50%)}
+.bar{position:absolute;top:0;height:20px;border-radius:6px;background:#2f6fde}
+</style></head><body><main>
+<h1>Front desk rota</h1>
+<div class="axis"><div class="day"></div><div class="track" id="axis"></div></div>
+<div id="rows"></div>
+</main>
+<script>
+const shifts=[{day:"Mon",from:8,to:16},{day:"Tue",from:10,to:18.5},{day:"Wed",from:9,to:15}];
+const label=h=>h%24===0?"12 AM":h<12?h+" AM":h===12?"12 PM":(h-12)+" PM";
+document.getElementById("axis").innerHTML=[0,6,12,18,24].map(o=>`<span style="left:${o/24*100}%">${label(o)}</span>`).join("");
+document.getElementById("rows").innerHTML=shifts.map(n=>
+ `<div class="row" data-testid="row"><div class="day">${n.day}</div><div class="track"><div class="bar" data-testid="bar" style="left:${n.from/24*100}%;width:${(n.to-n.from)/24*100}%"></div></div></div>`).join("");
+</script></body></html>

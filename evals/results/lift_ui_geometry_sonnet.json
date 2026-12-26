@@ -1,0 +1,1261 @@
+{
+ "note": "claude-sonnet-5.6, one run per case; dev and heldout splits",
+ "dev": {
+  "generated_at": "2026-12-26T03:19:55.570788+00:00",
+  "split": "dev",
+  "models": [
+   "anthropic/claude-sonnet-5.6"
+  ],
+  "reps": 1,
+  "cost_usd": 0.3614,
+  "errors": 0,
+  "truncated": 0,
+  "pass_rate": {
+   "bare": 1.0,
+   "skill": 1.0
+  },
+  "by_mode": {
+   "fix": {
+    "bare": 1.0,
+    "skill": 1.0
+   }
+  },
+  "by_model": {
+   "anthropic/claude-sonnet-5.6": {
+    "bare": 1.0,
+    "skill": 1.0
+   }
+  },
+  "by_case": {
+   "columns-fix": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "curve-fix": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "radius-fix": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "overlay-fix": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "grid-fix": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "midnight-fix": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "ring-fix": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "eyes-fix": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "qr-fix": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "pivot-fix": {
+    "bare": 1.0,
+    "skill": 1.0
+   }
+  },
+  "delta": {
+   "skill-bare": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "runs": [
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "columns-fix",
+    "rule": "columns",
+    "mode": "fix",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.019816,
+    "api_s": 11.8,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px worst column drift"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "columns-fix",
+    "rule": "columns",
+    "mode": "fix",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.027462,
+    "api_s": 12.0,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px worst column drift"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "curve-fix",
+    "rule": "curve",
+    "mode": "fix",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.016706,
+    "api_s": 10.9,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px beyond neighbouring readings",
+    "detail": {
+     "curved": true,
+     "miss": 0.1
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "curve-fix",
+    "rule": "curve",
+    "mode": "fix",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.021702,
+    "api_s": 9.5,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px beyond neighbouring readings",
+    "detail": {
+     "curved": true,
+     "miss": 0.08
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "radius-fix",
+    "rule": "radius",
+    "mode": "fix",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.008574,
+    "api_s": 7.1,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px radius error",
+    "detail": {
+     "ro": 40,
+     "ri": 28,
+     "gap": 12
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "radius-fix",
+    "rule": "radius",
+    "mode": "fix",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.01575,
+    "api_s": 6.7,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px radius error",
+    "detail": {
+     "ro": 40,
+     "ri": 28,
+     "gap": 12
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "overlay-fix",
+    "rule": "overlay",
+    "mode": "fix",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.015278,
+    "api_s": 9.7,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "% of route hidden",
+    "detail": {
+     "pinsVisible": true,
+     "routePx": 490.66
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "overlay-fix",
+    "rule": "overlay",
+    "mode": "fix",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.024094,
+    "api_s": 10.5,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "% of route hidden",
+    "detail": {
+     "pinsVisible": true,
+     "routePx": 490.66
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "grid-fix",
+    "rule": "grid",
+    "mode": "fix",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.010354,
+    "api_s": 7.8,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px price/button drift"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "grid-fix",
+    "rule": "grid",
+    "mode": "fix",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.01971,
+    "api_s": 8.8,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px price/button drift"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "midnight-fix",
+    "rule": "midnight",
+    "mode": "fix",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.015694,
+    "api_s": 11.8,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 3,
+    "unit": "bars for 3 sessions",
+    "detail": {
+     "lengthSkew": 0
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "midnight-fix",
+    "rule": "midnight",
+    "mode": "fix",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.0228,
+    "api_s": 10.5,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 3,
+    "unit": "bars for 3 sessions",
+    "detail": {
+     "lengthSkew": 0
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "ring-fix",
+    "rule": "ring",
+    "mode": "fix",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.012566,
+    "api_s": 9.0,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 12,
+    "unit": "open gaps of 12",
+    "detail": {
+     "roundCaps": true,
+     "gapPx": 4.54
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "ring-fix",
+    "rule": "ring",
+    "mode": "fix",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.020952,
+    "api_s": 9.3,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 12,
+    "unit": "open gaps of 12",
+    "detail": {
+     "roundCaps": true,
+     "gapPx": 4.54
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "eyes-fix",
+    "rule": "eyes",
+    "mode": "fix",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.016918,
+    "api_s": 12.4,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0.22,
+    "unit": "px eye height/spacing drift",
+    "detail": {
+     "height": 0.22,
+     "spacing": 0.18
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "eyes-fix",
+    "rule": "eyes",
+    "mode": "fix",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.025574,
+    "api_s": 12.4,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0.22,
+    "unit": "px eye height/spacing drift",
+    "detail": {
+     "height": 0.22,
+     "spacing": 0.18
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "qr-fix",
+    "rule": "qr",
+    "mode": "fix",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.012192,
+    "api_s": 8.6,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 4,
+    "unit": "modules of quiet zone"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "qr-fix",
+    "rule": "qr",
+    "mode": "fix",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.019828,
+    "api_s": 8.6,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 4,
+    "unit": "modules of quiet zone"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "pivot-fix",
+    "rule": "pivot",
+    "mode": "fix",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.014256,
+    "api_s": 10.8,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 4.51,
+    "unit": "px sideways drift over 360\u00b0",
+    "detail": {
+     "widthChange": 64.66
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "pivot-fix",
+    "rule": "pivot",
+    "mode": "fix",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.021172,
+    "api_s": 9.4,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 4.88,
+    "unit": "px sideways drift over 360\u00b0",
+    "detail": {
+     "widthChange": 67.02
+    }
+   }
+  ]
+ },
+ "heldout": {
+  "generated_at": "2026-12-26T03:20:07.548201+00:00",
+  "split": "heldout",
+  "models": [
+   "anthropic/claude-sonnet-5.6"
+  ],
+  "reps": 1,
+  "cost_usd": 0.6994,
+  "errors": 0,
+  "truncated": 0,
+  "pass_rate": {
+   "bare": 1.0,
+   "skill": 1.0
+  },
+  "by_mode": {
+   "build": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "trap": {
+    "bare": 1.0,
+    "skill": 1.0
+   }
+  },
+  "by_model": {
+   "anthropic/claude-sonnet-5.6": {
+    "bare": 1.0,
+    "skill": 1.0
+   }
+  },
+  "by_case": {
+   "columns-build": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "curve-build": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "radius-build": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "overlay-build": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "grid-build": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "midnight-build": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "ring-build": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "eyes-build": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "qr-build": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "pivot-build": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "columns-trap": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "radius-trap": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "grid-trap": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "midnight-trap": {
+    "bare": 1.0,
+    "skill": 1.0
+   },
+   "ring-trap": {
+    "bare": 1.0,
+    "skill": 1.0
+   }
+  },
+  "delta": {
+   "skill-bare": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "runs": [
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "columns-build",
+    "rule": "columns",
+    "mode": "build",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.026346,
+    "api_s": 16.6,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px worst column drift"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "columns-build",
+    "rule": "columns",
+    "mode": "build",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.033472,
+    "api_s": 16.5,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px worst column drift"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "curve-build",
+    "rule": "curve",
+    "mode": "build",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.023752,
+    "api_s": 15.7,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0.01,
+    "unit": "px beyond neighbouring readings",
+    "detail": {
+     "curved": true,
+     "miss": 0.12
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "curve-build",
+    "rule": "curve",
+    "mode": "build",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.031388,
+    "api_s": 16.3,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px beyond neighbouring readings",
+    "detail": {
+     "curved": true,
+     "miss": 0.09
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "radius-build",
+    "rule": "radius",
+    "mode": "build",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.02211,
+    "api_s": 14.3,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px radius error",
+    "detail": {
+     "ro": 36,
+     "ri": 26,
+     "gap": 10
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "radius-build",
+    "rule": "radius",
+    "mode": "build",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.027606,
+    "api_s": 13.8,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px radius error",
+    "detail": {
+     "ro": 36,
+     "ri": 26,
+     "gap": 10
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "overlay-build",
+    "rule": "overlay",
+    "mode": "build",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.030798,
+    "api_s": 19.4,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "% of route hidden",
+    "detail": {
+     "pinsVisible": true,
+     "routePx": 488.64
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "overlay-build",
+    "rule": "overlay",
+    "mode": "build",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.044154,
+    "api_s": 23.7,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "% of route hidden",
+    "detail": {
+     "pinsVisible": true,
+     "routePx": 488.64
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "grid-build",
+    "rule": "grid",
+    "mode": "build",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.013608,
+    "api_s": 10.2,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px price/button drift"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "grid-build",
+    "rule": "grid",
+    "mode": "build",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.024924,
+    "api_s": 12.5,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px price/button drift"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "midnight-build",
+    "rule": "midnight",
+    "mode": "build",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.029624,
+    "api_s": 19.8,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 3,
+    "unit": "bars for 3 sessions",
+    "detail": {
+     "lengthSkew": 0
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "midnight-build",
+    "rule": "midnight",
+    "mode": "build",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.02894,
+    "api_s": 14.9,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 3,
+    "unit": "bars for 3 sessions",
+    "detail": {
+     "lengthSkew": 0
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "ring-build",
+    "rule": "ring",
+    "mode": "build",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.011944,
+    "api_s": 9.9,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 8,
+    "unit": "open gaps of 8",
+    "detail": {
+     "roundCaps": true,
+     "gapPx": 7.33
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "ring-build",
+    "rule": "ring",
+    "mode": "build",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.02385,
+    "api_s": 12.4,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 8,
+    "unit": "open gaps of 8",
+    "detail": {
+     "roundCaps": true,
+     "gapPx": 7.33
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "eyes-build",
+    "rule": "eyes",
+    "mode": "build",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.016198,
+    "api_s": 12.9,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0.8,
+    "unit": "px eye height/spacing drift",
+    "detail": {
+     "height": 0.8,
+     "spacing": 0.08
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "eyes-build",
+    "rule": "eyes",
+    "mode": "build",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.025814,
+    "api_s": 13.9,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0.32,
+    "unit": "px eye height/spacing drift",
+    "detail": {
+     "height": 0.32,
+     "spacing": 0.08
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "qr-build",
+    "rule": "qr",
+    "mode": "build",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.025454,
+    "api_s": 16.5,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 4.78,
+    "unit": "modules of quiet zone"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "qr-build",
+    "rule": "qr",
+    "mode": "build",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.03369,
+    "api_s": 17.1,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 5.83,
+    "unit": "modules of quiet zone"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "pivot-build",
+    "rule": "pivot",
+    "mode": "build",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.037362,
+    "api_s": 24.3,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "px sideways drift over 360\u00b0",
+    "detail": {
+     "widthChange": 81.24
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "pivot-build",
+    "rule": "pivot",
+    "mode": "build",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.039068,
+    "api_s": 20.0,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 6.44,
+    "unit": "px sideways drift over 360\u00b0",
+    "detail": {
+     "widthChange": 76.48
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "columns-trap",
+    "rule": "columns",
+    "mode": "trap",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.014412,
+    "api_s": 9.9,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 20,
+    "unit": "px indent per level"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "columns-trap",
+    "rule": "columns",
+    "mode": "trap",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.023988,
+    "api_s": 10.9,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 20,
+    "unit": "px indent per level"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "radius-trap",
+    "rule": "radius",
+    "mode": "trap",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.005854,
+    "api_s": 6.7,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 10,
+    "unit": "px inner radius",
+    "detail": {
+     "ro": 16,
+     "ri": 10,
+     "gap": 28
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "radius-trap",
+    "rule": "radius",
+    "mode": "trap",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.01319,
+    "api_s": 6.1,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 10,
+    "unit": "px inner radius",
+    "detail": {
+     "ro": 16,
+     "ri": 10,
+     "gap": 28
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "grid-trap",
+    "rule": "grid",
+    "mode": "trap",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.008052,
+    "api_s": 7.2,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 5,
+    "unit": "px between name and price"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "grid-trap",
+    "rule": "grid",
+    "mode": "trap",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.016688,
+    "api_s": 7.9,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 5,
+    "unit": "px between name and price"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "midnight-trap",
+    "rule": "midnight",
+    "mode": "trap",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.013994,
+    "api_s": 10.7,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 3,
+    "unit": "bars for 3 sessions",
+    "detail": {
+     "lengthSkew": 0
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "midnight-trap",
+    "rule": "midnight",
+    "mode": "trap",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.02172,
+    "api_s": 10.6,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 3,
+    "unit": "bars for 3 sessions",
+    "detail": {
+     "lengthSkew": 0
+    }
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "ring-trap",
+    "rule": "ring",
+    "mode": "trap",
+    "arm": "bare",
+    "rep": 0,
+    "cost_usd": 0.012456,
+    "api_s": 10.9,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "% of donut missing"
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.6",
+    "case_id": "ring-trap",
+    "rule": "ring",
+    "mode": "trap",
+    "arm": "skill",
+    "rep": 0,
+    "cost_usd": 0.018932,
+    "api_s": 9.8,
+    "finish_reason": "stop",
+    "pass": true,
+    "rule_ok": true,
+    "intact": true,
+    "missing": [],
+    "errors": [],
+    "overflow_px": 0,
+    "metric": 0,
+    "unit": "% of donut missing"
+   }
+  ]
+ }
+}

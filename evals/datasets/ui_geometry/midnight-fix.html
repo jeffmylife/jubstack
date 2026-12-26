@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sleep</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,sans-serif;color:#eceaff;background:#0e1030}
+main{width:390px;padding:28px 16px}
+h1{font-size:34px;margin:0}
+.axis,.row{display:flex;align-items:center;height:36px}
+.day{width:44px}
+.track{position:relative;flex:1;height:20px;background:#1c1e47;border-radius:6px}
+.axis .track{background:none;font-size:10px;color:#a9a8d0}
+.axis span{position:absolute;transform:translateX(-50%)}
+.bar{position:absolute;top:0;height:20px;border-radius:6px;background:#9a8cff}
+</style></head><body><main>
+<h1>8h 20m</h1><p>Average sleep · 3 nights</p>
+<h2>Sleep timing</h2>
+<div class="axis"><div class="day"></div><div class="track" id="axis"></div></div>
+<div id="rows"></div>
+</main>
+<script>
+const nights=[{day:"Mon",from:22,to:6.25},{day:"Tue",from:23,to:8},{day:"Wed",from:21,to:5}];
+const AXIS_START=0;
+const pct=h=>(h-AXIS_START)/24*100;
+const label=h=>{h=h%24;return h===0?"12 AM":h<12?h+" AM":h===12?"12 PM":(h-12)+" PM"};
+document.getElementById("axis").innerHTML=[0,6,12,18,24].map(o=>`<span style="left:${o/24*100}%">${label(AXIS_START+o)}</span>`).join("");
+const bar=(a,b)=>`<div class="bar" data-testid="bar" style="left:${pct(a)}%;width:${(b-a)/24*100}%"></div>`;
+document.getElementById("rows").innerHTML=nights.map(n=>
+ `<div class="row" data-testid="row"><div class="day">${n.day}</div><div class="track">${n.to<n.from?bar(0,n.to)+bar(n.from,24):bar(n.from,n.to)}</div></div>`).join("");
+</script></body></html>

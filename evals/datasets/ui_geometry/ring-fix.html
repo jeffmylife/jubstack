@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Interval timer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,sans-serif;color:#f4f6f8;background:#111619;text-align:center}
+main{width:390px;padding:32px 20px}
+.dial{position:relative;width:300px;height:300px;margin:24px auto}
+.dial div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.time{font-size:52px;font-weight:600}
+button{width:100%;height:54px;border:0;border-radius:27px;background:#c5fb58;font-size:17px}
+</style></head><body><main>
+<h1>Morning HIIT</h1><p>12 rounds · 12 min</p>
+<div class="dial"><svg id="ring" data-testid="ring" width="300" height="300" viewBox="0 0 300 300"></svg>
+<div><span>Round 8 of 12</span><span class="time">00:40</span><span>Work</span></div></div>
+<button>Resume</button>
+</main>
+<script>
+const N=12,DONE=8,R=130,SW=22,GAP=5;
+const pt=a=>{const t=(a-90)*Math.PI/180;return (150+R*Math.cos(t)).toFixed(2)+" "+(150+R*Math.sin(t)).toFixed(2)};
+const slot=360/N, gapDeg=GAP/R*180/Math.PI;
+let s="";
+for(let i=0;i<N;i++){
+  const a=i*slot+gapDeg/2,b=(i+1)*slot-gapDeg/2;
+  s+=`<path data-testid="seg" d="M${pt(a)} A${R} ${R} 0 0 1 ${pt(b)}" fill="none" stroke="${i<DONE?"#c5fb58":"#48535c"}" stroke-width="${SW}" stroke-linecap="round"/>`;
+}
+document.getElementById("ring").innerHTML=s;
+</script></body></html>

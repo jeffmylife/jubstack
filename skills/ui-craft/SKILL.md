@@ -1,6 +1,6 @@
 ---
 name: ui-craft
-description: "Audit and refine web UI visual complexity, framing, disclosure, and rendering physics using the bundled Playwright pixel/DOM analyzer, culprit localizer, and rollback-veto loop."
+description: "Audit, fix, and build web UI visuals: clutter, framing, component geometry (charts, rings, card rows, avatars), and rendering physics, with a bundled Playwright analyzer and rollback-veto loop."
 ---
 
 # UI Craft
@@ -33,7 +33,21 @@ Exit code `2` (`STOP / ROLLBACK`) overrides every aesthetic metric. Revert immed
 5. **Zero-bold strip** — `boldShare` drops to `0%` after starting `> 0%`.
 6. **P0 physics regression** — horizontal overflow, unreadable pixel-sampled APCA contrast, invisible keyboard focus ring, occluded control, `<24px` mobile target, or JS/WCAG AA error.
 
-## 3. Verification Loop (Bounded ≤ 3 Rounds)
+## 3. Component Geometry (Independent of the Operator Verdict)
+
+The page-level metrics above cannot see these defects, so check each one whenever its component is on screen or being built. A miss is a concrete defect: fix it even at `STOP`. A component that already complies, or matches the exception, stays untouched.
+
+- **Icon + label + count rows** — one x for icon centers, one for label starts, one for count right edges, shared by every group and footer on the surface (same grid columns, icon size, and padding). *Exception:* tree indents that show nesting.
+- **Smoothed line charts** — between two readings the curve stays inside those two values. Use monotone cubic (`curveMonotoneX`), or horizontal control handles at the segment midpoint; Catmull-Rom, cardinal, and hand-tuned Béziers invent peaks and dips.
+- **Rounded box inside a rounded box** — inner radius = outer radius − gap (padding + border). *Exception:* gap ≥ outer radius; keep a small inner radius.
+- **Card rows with wrapping titles** — reserve the row's longest title height (`min-height` = lines × line-height, or subgrid) so prices and buttons align. *Exception:* no title wraps.
+- **Sessions that cross midnight** — start the time axis at noon and add 24h to times before noon, so each session is one bar. *Exception:* daytime-only data.
+- **Segmented rings with round caps** — a cap adds half the stroke width at each end. Arc length = slot − visible gap − stroke width. *Exception:* contiguous butt-capped donuts.
+- **Avatar rows** — crop from eye coordinates: scale each photo so eye spacing matches, then offset so eye height matches.
+- **QR codes** — 4 blank light modules on all four sides, inside the light tile.
+- **Rotating 3D objects** — the axis passes through the center of the base: opposite faces sit at ± half the depth, not at 0 and −depth.
+
+## 4. Verification Loop (Bounded ≤ 3 Rounds)
 
 ```bash
 # 1. Audit baseline A (zero-flag: locates bold/wrapper/CTA culprits + writes annotated.png)
@@ -52,7 +66,7 @@ node scripts/ui-craft.mjs physics --url http://localhost:3000/app --name app --o
 
 Zero-browser CI/script triage: pipe `{ boldShare, loudControlShare, pxRuleLen, pxCageEnergy }` JSON into `node scripts/ui-craft.mjs decide`.
 
-## 4. What Does NOT Work (Empirically Falsified Shortcuts)
+## 5. What Does NOT Work (Empirically Falsified Shortcuts)
 
 - **Deleting controls or burying daily filters in dropdowns** to lower counts — fails capability parity and hurts task completion.
 - **Dissolving card/stage surfaces into thin horizontal rules** to chase low global `Cage` — destroys local objecthood (`0%` paired side support) and triggers `STOP / ROLLBACK`.
@@ -62,7 +76,7 @@ Zero-browser CI/script triage: pipe `{ boldShare, loudControlShare, pxRuleLen, p
 - **Optimizing `Color Gini`, 2D FFT `1/f` slope, or thumbnail squint ratios** — empirically falsified on uniform-resolution out-of-sample replication.
 - **Redesigning screens already at `STOP` or `POLISH`** without a demonstrated user-task failure.
 
-## 5. References
+## 6. References
 
 Complete global invariants and loop rules live above; skip `references/` unless inspecting calibration tables or configuring P0/CI gates:
 - Calibration distributions, cohort medians, and public benchmark reference: [references/playbook-v4.md](references/playbook-v4.md)

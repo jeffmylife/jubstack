@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Carry-on</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,sans-serif;color:#15181b;background:#f1f0ea}
+main{width:390px;padding:24px 20px}
+.stage{height:360px;display:flex;align-items:center;justify-content:center;perspective:1000px}
+.bag{position:relative;width:130px;height:200px;transform-style:preserve-3d;transform:rotateY(var(--angle,20deg))}
+.face{position:absolute;top:0;height:200px;background:#e9722b;border:2px solid #b9531a}
+.front{left:0;width:130px;transform:translateZ(0)}
+.back{left:0;width:130px;transform:translateZ(-80px) rotateY(180deg);background:#d3621f}
+.left{left:0;width:80px;transform-origin:0 50%;transform:rotateY(90deg);background:#c65a1b}
+.right{left:130px;width:80px;transform-origin:0 50%;transform:rotateY(90deg);background:#c65a1b}
+input{width:100%}
+</style></head><body><main>
+<h1>Cabin S</h1>
+<div class="stage" data-testid="stage"><div class="bag" id="bag">
+<div class="face front" data-testid="face"></div><div class="face back" data-testid="face"></div><div class="face left" data-testid="face"></div><div class="face right" data-testid="face"></div>
+</div></div>
+<label>360° view <input type="range" min="0" max="360" value="20" data-testid="angle" id="angle"></label>
+<p>Saffron · 36 L · $245</p>
+</main>
+<script>
+document.getElementById("angle").addEventListener("input",e=>document.getElementById("bag").style.setProperty("--angle",e.target.value+"deg"));
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Traffic sources</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 system-ui,sans-serif;color:#1b2230;background:#fff}
+main{width:390px;padding:28px 20px}
+h1{font-size:24px;margin:0 0 16px}
+svg{display:block;margin:0 auto}
+li{padding:4px 0}
+</style></head><body><main>
+<h1>Traffic sources</h1>
+<svg id="ring" data-testid="ring" width="260" height="260" viewBox="0 0 260 260"></svg>
+<ul><li>Search 45%</li><li>Direct 35%</li><li>Social 20%</li></ul>
+</main>
+<script>
+const share=[["#1d5fd0",45],["#2a9d8f",35],["#e08a2e",20]],R=105,C=2*Math.PI*R;
+let at=0;
+document.getElementById("ring").innerHTML=share.map(([c,v])=>{const s=`<circle data-testid="seg" cx="130" cy="130" r="${R}" fill="none" stroke="${c}" stroke-width="30" stroke-dasharray="${v/100*C} ${C}" stroke-dashoffset="${-at/100*C}" transform="rotate(-90 130 130)"/>`;at+=v;return s}).join("");
+</script></body></html>

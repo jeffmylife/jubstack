@@ -84,6 +84,8 @@ Look at the scatter above and the pattern jumps right off the screen:
 - **Legacy enterprise tools trap you in border cages:** median `pxCageEnergy` is **29.2** vs. **16.5** on admired apps.
 - **Anti-Goodhart rollback vetoes:** `88.9%` of admired complex apps get `STOP` or `POLISH` (zero edits!). When an operator *does* fire, `compare` exits `2` (`ROLLBACK`) if the agent deletes a control, breaks card closure, bleaches semantic badges/headers, or introduces a P0 contrast/focus/touch bug.
 
+Some defects are too local for page-level metrics: a chart curve that peaks above any reading, ring segments whose round caps close the gaps, prices that drift when a title wraps. `ui-craft` also carries **nine component-geometry rules**, adapted from [a post by @jaimintf](https://x.com/jaimintf/status/2136486360114659450) and tested on rendered pages. Each survived an ablation: delete it and small models get worse. Small models repaired **88%** of planted defects with the skill vs. **37%** without. Building from scratch, the gain was smaller (**84%** vs. **68%**), and a frontier model needed no help at all ([details](evals/REPORT.md)).
+
 ---
 
 ## The 13 Skills
@@ -97,7 +99,7 @@ Look at the scatter above and the pattern jumps right off the screen:
 | [`llm-wiki`](skills/llm-wiki/SKILL.md) | Fluid Above | 31 | — | Compounding repo wiki separating immutable `raw/` sources from wikilinked `wiki/` synthesis, `index.md`, and `log.md`. |
 | [`narrow-waist`](skills/narrow-waist/SKILL.md) | Narrow Waist | 46 | — | Design-time late-bound AI runtimes: three Rice capability tiers, one governed door, decidable policy-as-data, computed views. |
 | [`waist-audit`](skills/waist-audit/SKILL.md) | Narrow Waist | 71 | `waist_audit.py`, `rules.yaml` | Audit & refactor existing agent repos/SDKs for boundary leaks, ambient secrets, fail-open gates, and frozen tools (`WAIST-01..08`). |
-| [`ui-craft`](skills/ui-craft/SKILL.md) | Narrow Waist | 70 | `ui-craft.mjs`, `probe-ui.mjs`, `reference-61.json` | Playwright pixel/DOM UI audit, selector culprit localizer, and hard anti-Goodhart rollback vetoes calibrated on 61 apps. |
+| [`ui-craft`](skills/ui-craft/SKILL.md) | Narrow Waist | 84 | `ui-craft.mjs`, `probe-ui.mjs`, `reference-61.json` | Playwright pixel/DOM UI audit, selector culprit localizer, and hard anti-Goodhart rollback vetoes calibrated on 61 apps. |
 | [`decision-models`](skills/decision-models/SKILL.md) | Narrow Waist | 36 | — | Refactor brittle heuristics or slow LLM loops into sub-second parallel System-One (`choice`/`boolean`/`score`) + code veto + cheap LLM workflows. |
 | [`skill-design`](skills/skill-design/SKILL.md) | Empirical Proof | 49 | — | Author, ablate, and benchmark `SKILL.md` bodies and triggers: Announce-or-Hoist disclosure, structural pruning, routing entropy, and lift. |
 | [`experiments`](skills/experiments/SKILL.md) | Empirical Proof | 32 | — | Pre-registration, matched controls, OOD splits, paired CIs, headroom capture, and raw-output truncation/leakage audits. |
