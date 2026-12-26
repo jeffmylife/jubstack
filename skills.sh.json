@@ -14,8 +14,9 @@
     },
     {
       "title": "Reasoning & Adversarial Review",
-      "description": "Challenge ideas before building, step back from tactical fixes to spot overfitting, and run context-isolated multi-model reviews.",
+      "description": "Break mode collapse with structurally distinct sweeps, challenge ideas before building, step back from tactical fixes to spot overfitting, and run context-isolated multi-model reviews.",
       "skills": [
+        "entropy-sweep",
         "zoom-out",
         "stress-test",
         "cold-jury"

@@ -2,7 +2,7 @@
 
 **A small, opinionated, empirically tested pack of [Agent Skills](https://agentskills.io) — inspired by `pstack`.**
 
-Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. JStack is the opposite: **12 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked with deterministic code graders instead of vibes.
+Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. JStack is the opposite: **13 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked with deterministic code graders instead of vibes.
 
 ```bash
 # Install everything (Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, Antigravity)
@@ -86,11 +86,12 @@ Look at the scatter above and the pattern jumps right off the screen:
 
 ---
 
-## The 12 Skills
+## The 13 Skills
 
 | Skill | Layer | Lines | Bundled Tools | What it owns |
 | --- | --- | ---: | --- | --- |
 | [`bitter-lesson`](skills/bitter-lesson/SKILL.md) | Fluid Above | 37 | — | Scaling-with-models lens for harnesses, tools, workflows, and AI product/UX; ablate decaying shims. |
+| [`entropy-sweep`](skills/entropy-sweep/SKILL.md) | Narrow Waist | 49 | `entropy_sweep.py` | Calibrated `typesafe-ai/jev-1.16.0` structural collapse sensor (`STOP` gate + culprit ranker) with heterogeneous Council & anchor-inversion operators. |
 | [`zoom-out`](skills/zoom-out/SKILL.md) | Fluid Above | 19 | — | Step back from a recurring bug or patch, inspect sibling paths for overfitting, and pitch a clean-slate rethink. |
 | [`stress-test`](skills/stress-test/SKILL.md) | Fluid Above | 32 | — | Vet early product/business bets before building: rank weakest assumptions, generate alternative wedges, design the cheapest falsifier. |
 | [`llm-wiki`](skills/llm-wiki/SKILL.md) | Fluid Above | 31 | — | Compounding repo wiki separating immutable `raw/` sources from wikilinked `wiki/` synthesis, `index.md`, and `log.md`. |

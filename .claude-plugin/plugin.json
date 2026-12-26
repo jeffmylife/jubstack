@@ -25,6 +25,7 @@
     "./skills/bitter-lesson",
     "./skills/cold-jury",
     "./skills/decision-models",
+    "./skills/entropy-sweep",
     "./skills/experiments",
     "./skills/llm-wiki",
     "./skills/narrow-waist",

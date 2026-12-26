@@ -124,13 +124,27 @@ def main() -> int:
         if proc_ui.returncode != 0:
             errors.append(f"ui-craft.mjs self-test failed rc={proc_ui.returncode}: {proc_ui.stderr[:200]}")
 
+    # Smoke-test bundled entropy_sweep.py self-test (zero-dependency deterministic check)
+    entropy_py = SKILLS_DIR / "entropy-sweep" / "scripts" / "entropy_sweep.py"
+    if entropy_py.exists():
+        proc_es = subprocess.run(
+            [sys.executable, str(entropy_py), "self-test"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if proc_es.returncode != 0:
+            errors.append(f"entropy_sweep.py self-test failed rc={proc_es.returncode}: {proc_es.stderr[:200]}")
+
     if errors:
         print("VALIDATION FAILED:")
         for e in errors:
             print(f"  - {e}")
         return 1
 
-    print(f"OK: {len(skill_names)} skills, 4 manifests, waist_audit.py, and ui-craft.mjs validated cleanly.")
+    print(
+        f"OK: {len(skill_names)} skills, 4 manifests, waist_audit.py, ui-craft.mjs, and entropy_sweep.py validated cleanly."
+    )
     return 0
 
 

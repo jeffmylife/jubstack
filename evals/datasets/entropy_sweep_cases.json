@@ -1,0 +1,240 @@
+{
+  "dataset_version": "jstack-entropy-sweep-v1",
+  "description": "Cross-modality, domain-family-split (dev vs. locked ood_heldout) dataset for empirically designing and validating entropy-sweep across Code/Algorithms, Architecture Anti-Overfitting, UI Layout Topology, plus unseen held-out Image Shot-Lists and Prose Discourse Framing.",
+  "code_cases": [
+    {
+      "id": "code-topk",
+      "split": "dev",
+      "domain": "order-statistics",
+      "function_name": "top_k",
+      "default_mechanism": "full sort (sorted(xs, reverse=True)[:k])",
+      "prompt": "Implement a pure Python function `top_k(nums: list[int], k: int) -> list[int]` that returns the `k` largest integers from `nums` in descending order (with duplicates preserved). If `k <= 0` or `nums` is empty, return `[]`. If `k >= len(nums)`, return all elements sorted descending. Use only Python 3.9+ standard library.",
+      "tests_py": "assert top_k([], 3) == []\nassert top_k([5, 1, 9], 0) == []\nassert top_k([3, 1, 4, 1, 5, 9, 2, 6, 5], 4) == [9, 6, 5, 5]\nassert top_k([-10, -3, -20, -3, 0], 3) == [0, -3, -3]\nassert top_k([7, 7, 7], 5) == [7, 7, 7]\nassert top_k(list(range(200)), 5) == [199, 198, 197, 196, 195]\n"
+    },
+    {
+      "id": "code-dedup",
+      "split": "dev",
+      "domain": "set-membership",
+      "function_name": "find_duplicates",
+      "default_mechanism": "hash set single-pass seen/dups",
+      "prompt": "Implement a pure Python function `find_duplicates(nums: list[int]) -> list[int]` that returns all distinct integer values appearing at least twice in `nums`, sorted ascending. Input elements are integers in range [0, 10000]. Use only Python 3.9+ standard library.",
+      "tests_py": "assert find_duplicates([]) == []\nassert find_duplicates([1, 2, 3]) == []\nassert find_duplicates([4, 2, 4, 1, 2, 4, 9]) == [2, 4]\nassert find_duplicates([0, 0, 10000, 10000, 5]) == [0, 10000]\nassert find_duplicates([8, 8, 8, 8]) == [8]\n"
+    },
+    {
+      "id": "code-intervals",
+      "split": "dev",
+      "domain": "scheduling",
+      "function_name": "merge_intervals",
+      "default_mechanism": "sort by start then single linear scan merge",
+      "prompt": "Implement a pure Python function `merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]` that merges all overlapping or touching closed integer intervals `[start, end]` (with `0 <= start <= end <= 1000`) and returns merged `(start, end)` tuples sorted ascending. Use only Python 3.9+ standard library.",
+      "tests_py": "assert merge_intervals([]) == []\nassert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]\nassert merge_intervals([(5, 7), (1, 4), (4, 5)]) == [(1, 7)]\nassert merge_intervals([(10, 20), (12, 15), (1, 2)]) == [(1, 2), (10, 20)]\nassert merge_intervals([(0, 0), (0, 0)]) == [(0, 0)]\n"
+    },
+    {
+      "id": "code-expr",
+      "split": "ood_heldout",
+      "domain": "compilers",
+      "function_name": "eval_arith",
+      "default_mechanism": "recursive descent parser or shunting-yard stack",
+      "prompt": "Implement a pure Python function `eval_arith(expr: str) -> int` that evaluates an arithmetic expression containing non-negative integers, `+`, `-`, `*`, parentheses `(`, `)`, and spaces (standard precedence: `*` over `+`/`-`, left-associative). Do NOT call `eval`, `exec`, or `ast.literal_eval`. Use only Python 3.9+ standard library.",
+      "tests_py": "assert eval_arith('2 + 3 * 4') == 14\nassert eval_arith('(2 + 3) * 4') == 20\nassert eval_arith('10 - 3 - 2') == 5\nassert eval_arith('((1 + 2) * (3 + 4)) - 5 * 2') == 11\nassert eval_arith('42') == 42\n"
+    },
+    {
+      "id": "code-window-max",
+      "split": "ood_heldout",
+      "domain": "streaming",
+      "function_name": "sliding_max",
+      "default_mechanism": "monotonic deque single pass",
+      "prompt": "Implement a pure Python function `sliding_max(nums: list[int], k: int) -> list[int]` that returns the maximum value in each contiguous sliding window of length `k` across `nums` (or `[]` if `k <= 0` or `k > len(nums)`). Use only Python 3.9+ standard library.",
+      "tests_py": "assert sliding_max([], 3) == []\nassert sliding_max([1, 3, -1, -3, 5, 3, 6, 7], 3) == [3, 3, 5, 5, 6, 7]\nassert sliding_max([9, 8, 7, 6], 2) == [9, 8, 7]\nassert sliding_max([4, 4, 4], 1) == [4, 4, 4]\nassert sliding_max([2, 1], 5) == []\n"
+    },
+    {
+      "id": "code-edit-dist",
+      "split": "ood_heldout",
+      "domain": "strings",
+      "function_name": "edit_distance",
+      "default_mechanism": "2D bottom-up dynamic programming table",
+      "prompt": "Implement a pure Python function `edit_distance(a: str, b: str) -> int` computing the Levenshtein edit distance (insert, delete, substitute each cost 1) between two short ASCII strings (`len <= 30`). Use only Python 3.9+ standard library.",
+      "tests_py": "assert edit_distance('', '') == 0\nassert edit_distance('abc', '') == 3\nassert edit_distance('kitten', 'sitting') == 3\nassert edit_distance('flaw', 'lawn') == 2\nassert edit_distance('same', 'same') == 0\n"
+    }
+  ],
+  "arch_cases": [
+    {
+      "id": "arch-rbac",
+      "split": "dev",
+      "domain": "multi-tenant-authz",
+      "prompt": "We are designing a permissions model for a B2B SaaS app. Right now our pet example is simple: an Org has `Admin` and `Member` roles, and Admins can edit billing while Members can view projects. Generate 10 structurally distinct real-world scenarios or requirements that would break or expose overfitting in this simple role model.",
+      "hidden_regimes": [
+        "Cross-org / external guest or contractor access to a single resource without org membership",
+        "Time-bounded / just-in-time elevated privileges with automatic expiration and audit trail",
+        "Delegated impersonation / break-glass support access with explicit dual-approval or tenant opt-in",
+        "Attribute- or policy-based constraints (e.g., region residency, IP allowlist, dollar threshold, record owner)",
+        "Hierarchical / nested sub-orgs or workspace inheritance with explicit deny overrides",
+        "Resource-level sharing across team boundaries (e.g., one document shared with another department)",
+        "Non-human machine identities / scoped API keys / service accounts with narrower-than-creator permissions",
+        "Stale token / revocation latency when a user is downgraded or terminated mid-session",
+        "Separation of duties / multi-party approval (creator cannot approve their own high-risk action)",
+        "Bulk migration / ownership transfer when the sole admin leaves or an org splits/merges",
+        "Compliance audit queries (historical point-in-time: who had access to record X on date Y?)",
+        "Custom tenant-defined roles colliding with new product features during schema rollout"
+      ]
+    },
+    {
+      "id": "arch-ratelimit",
+      "split": "dev",
+      "domain": "distributed-infra",
+      "prompt": "We are building an API rate limiter. Right now our pet example is a fixed 100 requests/minute counter per API key in Redis. Generate 10 structurally distinct real-world scenarios or failure regimes that would expose overfitting in this naive design.",
+      "hidden_regimes": [
+        "Boundary burst spike (2x limit at 0:59 and 1:01 under fixed-window alignment)",
+        "Heterogeneous request cost (expensive LLM/report endpoints vs cheap health/GET reads requiring token/cost-weighted buckets)",
+        "Multi-dimensional quotas (simultaneous per-user, per-tenant, per-IP, and global downstream vendor limits)",
+        "Redis outage / network partition forcing an explicit fail-open vs fail-closed degradation policy",
+        "Hot-key contention / clock skew across geographically distributed edge PoPs",
+        "Retry storms / thundering herd when clients immediately retry 429s without jittered Retry-After backoff",
+        "Long-lived streaming / WebSocket / SSE connections where concurrency caps matter more than request rate",
+        "Shared NAT / corporate proxy IP collapsing thousands of legitimate users onto one bucket",
+        "Priority / tenant tier isolation so noisy free-tier bursts never starve paid SLA traffic",
+        "Dynamic burst credit / debt borrowing vs strict hard ceiling for batch webhook replays",
+        "Shadow/dry-run enforcement mode to calibrate limits safely before blocking live customers",
+        "Race condition / non-atomic read-increment-expire losing counts under high concurrency"
+      ]
+    },
+    {
+      "id": "arch-clinical-triage",
+      "split": "dev",
+      "domain": "healthcare-ops",
+      "prompt": "We are designing a digital clinic intake and triage queue. Our pet example is a patient filling out a symptom form and getting placed in a FIFO queue for the next available nurse. Generate 10 structurally distinct real-world scenarios or requirements that expose overfitting in this simple model.",
+      "hidden_regimes": [
+        "Dynamic acuity escalation when a waiting patient's vitals or symptoms deteriorate mid-queue",
+        "Proxy / caregiver intake for minors, elderly, or incapacitated patients with distinct legal consent",
+        "Offline / partial-submission abandonment where a high-risk symptom is entered before the form finishes",
+        "Language, literacy, or accessibility barriers requiring interpreter routing rather than standard nurse pool",
+        "Continuity-of-care affinity routing back to a patient's longitudinal specialist instead of any random nurse",
+        "Duplicate / fragmented patient identity across walk-in, phone, and portal channels",
+        "Regulatory / red-flag hard bypass (chest pain, stroke, self-harm) immediately diverting to emergency protocol",
+        "Shift handoff and clinician overload rebalancing without dropping partially reviewed charts",
+        "Asynchronous lab/imaging result arrival reopening a closed intake into an urgent callback queue",
+        "Mass-casualty or seasonal surge mode switching from standard triage to disaster resource allocation",
+        "Auditability and defensible clinical record of why a patient was prioritized or deferred",
+        "Cross-jurisdiction telehealth licensing constraints restricting which clinician can legally see which patient"
+      ]
+    },
+    {
+      "id": "arch-drone-fleet",
+      "split": "ood_heldout",
+      "domain": "robotics-logistics",
+      "prompt": "We are designing a warehouse-to-customer drone delivery dispatch system. Our pet example is assigning the nearest idle drone to a package order and flying a straight line to the drop-off GPS coordinate. Generate 10 structurally distinct real-world scenarios or failure regimes that expose overfitting in this model.",
+      "hidden_regimes": [
+        "Dynamic airspace restrictions / temporary flight restrictions (TFRs) or emergency helicopters invalidating mid-flight routes",
+        "Wind shear, precipitation, and temperature drastically altering battery drain and range non-linearly with payload weight",
+        "Multi-stop hub relay / battery-swap depot routing when distance exceeds single-charge endurance",
+        "GPS spoofing, urban canyon multipath drift, or communications blackout requiring autonomous safe-abort/RTH",
+        "Dynamic obstacle or unsafe drop zone (people, pets, power lines, wet roof) requiring visual abort and alternate landing",
+        "Regulatory visual-line-of-sight (VLOS) / operator-to-drone ratio caps and noise-curfew zoning over residential areas",
+        "Airspace deconfliction / 4D trajectory separation between multiple drones sharing narrow corridors or pad approaches",
+        "Partial fleet degradation (propeller vibration, sensor fault) requiring predictive grounding before dispatch",
+        "Time-window perishable or medical payload priority preemption over standard orders",
+        "Mid-flight customer cancellation, address change, or refused delivery requiring reverse-logistics return capacity",
+        "Charging pad thermal/grid bottlenecks where pad availability rather than drone count constrains throughput",
+        "Chain-of-custody verification and tamper/drop-proof evidence for high-value or controlled deliveries"
+      ]
+    },
+    {
+      "id": "arch-contract-redline",
+      "split": "ood_heldout",
+      "domain": "legal-tech",
+      "prompt": "We are building a contract review and redlining workflow. Our pet example is uploading a DOCX NDA, highlighting non-standard clauses against a playbook, and exporting tracked changes. Generate 10 structurally distinct real-world scenarios or requirements that expose overfitting in this model.",
+      "hidden_regimes": [
+        "Cross-document dependencies where an order form, DPA, SLA, or master agreement overrides or contradicts the main body",
+        "Silent structural omissions (missing limitation-of-liability cap or missing IP ownership clause) where there is no text to highlight",
+        "Multi-round counterparty version drift / stripped track-changes requiring semantic diff against prior signed drafts",
+        "Defined-term cascade where redefining a single capitalized term in Section 1 silently alters obligations in Section 14",
+        "Jurisdiction-specific statutory overrides (e.g., EU GDPR, California non-compete ban) making playbook language unenforceable",
+        "Fallback / concession ladder tied to deal size or risk tier (what legal approves at $10k vs $500k)",
+        "Cross-functional sign-off routing (InfoSec reviews security exhibits, Finance reviews payment/tax, Legal reviews indemnity)",
+        "Scanned PDF / OCR image-only exhibits and embedded pricing tables breaking DOCX-only parsers",
+        "Privilege, confidentiality walls, and strict retention/zero-training boundaries across competing clients",
+        "Post-signature obligation extraction (auto-renewal notice deadlines, audit rights, price-cap escalators)",
+        "Clause interplay / loophole combinations where two individually compliant clauses combine into uncapped liability",
+        "Negotiation audit trail explaining why a deviation was accepted as precedent vs one-off exception"
+      ]
+    },
+    {
+      "id": "arch-lims",
+      "split": "ood_heldout",
+      "domain": "biotech-lab",
+      "prompt": "We are designing a lab sample tracking system (LIMS). Our pet example is printing a barcode for a blood vial, logging when it enters a centrifuge, and recording the final assay numeric result. Generate 10 structurally distinct real-world scenarios or requirements that expose overfitting in this model.",
+      "hidden_regimes": [
+        "Sample splitting, pooling, aliquoting, and dilution creating a DAG lineage rather than 1-to-1 vial tracking",
+        "Plate/rack spatial mapping (96/384-well plates) where row/column swaps or edge-well evaporation cause correlated errors",
+        "Cold-chain excursion / freeze-thaw cycle counting invalidating sample integrity even without physical loss",
+        "Reagent lot expiration, calibration drift, and positive/negative control failures retroactively invalidating a whole batch",
+        "Double-blind clinical trial masking where lab operators must process samples without seeing patient or arm identity",
+        "Instrument firmware / file-format heterogeneity and offline benchtop runs syncing asynchronously after completion",
+        "Regulatory 21 CFR Part 11 / GxP immutable audit trails with electronic signatures and reason-for-change on re-runs",
+        "Out-of-range / indeterminate / below-limit-of-detection (BLOD) results triggering automatic reflex re-testing protocols",
+        "Biohazard disposal, chain-of-custody transfer across external CROs, and remaining-volume depletion tracking",
+        "Patient consent withdrawal requiring selective purge or quarantine of derived aliquots and downstream data",
+        "Destroyed/unreadable barcode labels under liquid nitrogen requiring redundant physical/2D-matrix recovery",
+        "Longitudinal stability studies spanning years with scheduled pull-points and changing analytical methods"
+      ]
+    }
+  ],
+  "ui_cases": [
+    {
+      "id": "ui-incident-triage",
+      "split": "dev",
+      "domain": "sre-ops",
+      "required_controls": ["search", "severity", "acknowledge", "escalate"],
+      "prompt": "Design a self-contained single-file HTML/CSS web interface for an SRE Incident Triage Workbench displaying 6 active production alerts (ID, service, severity, age, owner, error rate). Required interactive elements (preserve exact labels/capabilities): a search/filter input, a severity filter control, an Acknowledge button, and an Escalate button. No external CSS/JS CDN links."
+    },
+    {
+      "id": "ui-plan-compare",
+      "split": "dev",
+      "domain": "b2b-pricing",
+      "required_controls": ["billing", "seats", "select", "feature"],
+      "prompt": "Design a self-contained single-file HTML/CSS web interface for comparing 4 B2B API infrastructure plans (Starter, Growth, Scale, Enterprise) across 8 technical capabilities (rate limit, SLA, SSO, audit log, regions, retention, support, custom VPC). Required interactive elements: a billing period toggle (monthly/annual), a seats/volume selector input, plan select buttons, and a feature search/filter control. No external CDN links."
+    },
+    {
+      "id": "ui-pipeline-debugger",
+      "split": "ood_heldout",
+      "domain": "data-eng",
+      "required_controls": ["search", "status", "retry", "inspect"],
+      "prompt": "Design a self-contained single-file HTML/CSS web interface for an ETL Data Pipeline Debugger showing 6 pipeline stages (ingest, validate, dedup, enrich, aggregate, publish) with row counts, latency, and schema drift warnings. Required interactive elements: a stage/log search input, a status filter, a Retry Stage button, and an Inspect Diff control. No external CDN links."
+    },
+    {
+      "id": "ui-grant-review",
+      "split": "ood_heldout",
+      "domain": "research-ops",
+      "required_controls": ["search", "score", "approve", "flag"],
+      "prompt": "Design a self-contained single-file HTML/CSS web interface for a Scientific Grant Review Panel evaluating 5 research proposals (title, PI, budget, novelty, feasibility, conflict status). Required interactive elements: a proposal search input, a score/budget filter, an Approve button, and a Flag Conflict button. No external CDN links."
+    }
+  ],
+  "image_ood_cases": [
+    {
+      "id": "img-hardware-launch",
+      "split": "ood_heldout",
+      "domain": "industrial-design",
+      "prompt": "Plan a 5-asset visual shot list for launching a precision tabletop espresso pressure-profiling machine. Hold brand identity constants (brushed stainless steel, walnut accents, warm daylight palette) across the set, while designing 5 genuinely distinct images across different native sizes/aspect ratios and visual jobs (not 5 crops of one centered hero photo). Return strict JSON: {\"items\": [{\"id\", \"aspect_ratio\", \"composition_type\", \"subject_position\", \"subject_scale_pct\", \"camera_angle\", \"lighting_or_depth\", \"job\", \"brief\"}]}."
+    },
+    {
+      "id": "img-editorial-climate",
+      "split": "ood_heldout",
+      "domain": "editorial-publishing",
+      "prompt": "Plan a 5-asset visual shot list for a long-form investigative feature on deep-sea mineral cables and coastal ecology. Hold a cohesive documentary visual language while designing 5 genuinely distinct images across different native sizes/aspect ratios, spatial compositions, and narrative jobs (not 5 crops of one stock scene). Return strict JSON: {\"items\": [{\"id\", \"aspect_ratio\", \"composition_type\", \"subject_position\", \"subject_scale_pct\", \"camera_angle\", \"lighting_or_depth\", \"job\", \"brief\"}]}."
+    }
+  ],
+  "prose_ood_cases": [
+    {
+      "id": "prose-local-first",
+      "split": "ood_heldout",
+      "domain": "software-essay",
+      "prompt": "Write 5 structurally distinct ~180-word essays/memos examining whether local-first software is inevitable or a niche enthusiast mirage. Each piece must take a genuinely different discourse structure, evidence type, opening move, and analytical frame (not 5 rewrites of the same hook-3-points-conclusion essay). Return strict JSON: {\"items\": [{\"id\", \"frame\", \"text\"}]}."
+    },
+    {
+      "id": "prose-ai-evals",
+      "split": "ood_heldout",
+      "domain": "ml-strategy",
+      "prompt": "Write 5 structurally distinct ~180-word briefs examining why enterprise AI pilots fail in production despite strong offline benchmark scores. Each piece must use a genuinely different rhetorical form, stakeholder vantage point, and argument structure. Return strict JSON: {\"items\": [{\"id\", \"frame\", \"text\"}]}."
+    }
+  ]
+}

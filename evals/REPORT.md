@@ -12,9 +12,10 @@ Evaluated via [`evals/trigger_eval.py`](trigger_eval.py) on [`evals/suites/jstac
 | `v1-tightened` | 10 | 97.1% | 97.1% | +0.936 | 0.119 bits | 3.323 bits | **87 (-50%)** | $0.0046 |
 | `v1.1-11skills` (+`decision-models`) | 11 | 97.4% | 97.4% | +0.939 | 0.109 bits | 3.450 bits | 101 | $0.0054 |
 | `v1.3-12skills` (+`ui-craft`) | 12 | **97.6%** | **97.7%** | **+0.944** | **0.099 bits** | **3.571 bits** | 103 | $0.0064 |
+| `v1.4-13skills` (+`entropy-sweep`) | 13 | **97.8%** | **97.9%** | **+0.945** | **0.112 bits** | **3.655 bits** | 125 | $0.0074 |
 
 - Tightening `bitter-lesson`, `zoom-out`, and `stress-test` based solely on `dev` diagnostics cut their independent boolean false positives from `36 -> 5`, `39 -> 7`, and `39 -> 14` respectively.
-- `decision-models` (`100%` Top-1, margin `+0.985`, $H = 0.059$ bits) and `ui-craft` (`100%` Top-1, margin `+0.990`, $H = 0.032$ bits, **`0` boolean FPs $\ge 0.50$**) both integrated with zero sibling collisions.
+- `decision-models` (`100%` Top-1, margin `+0.985`, $H = 0.059$ bits), `ui-craft` (`100%` Top-1, margin `+0.990`, $H = 0.032$ bits, **`0` boolean FPs $\ge 0.50$**), and `entropy-sweep` (`6/6` Top-1, margin `+0.980`, $H = 0.069$ bits, `6` boolean FPs $\ge 0.50$ with `0.00` choice prob; hard negative `hn-13` routed `1.00` to `none`) all integrated with zero sibling regressions on the prior 84 prompts.
 - Two remaining misses (`bl-03` borderline `bitter-lesson` vs. `experiments`; `hn-02` CSS `"zoom out"` lexical trap) are intentionally left un-hacked rather than overfit.
 
 ---
@@ -79,6 +80,54 @@ Evaluated via [`evals/lift_ui_craft.py`](lift_ui_craft.py) on [`evals/datasets/u
   1. On the initial `v1` run, prose alone scored `0.523` (`+0.071 [-0.040, +0.175]` vs. bare, `+0.127 [+0.006, +0.235]` vs. control): clean restraint improved (`0.572 -> 0.822`), but messy subscores stalled on two missing CSS definitions (`boldOk = 0.086`, `wrapOk = 0.125`). Models demoted `700 -> 600` (which still counts toward `boldShare`) and faded outer borders instead of stripping nested box-in-box containers.
   2. Stating those two general sensor definitions explicitly in `SKILL.md` (`font-weight: 400–500` `< 600` for body/cells/labels/nav vs. `600–700` only for headings/headline metrics; strip outer `border`/`box-shadow`/`background` completely when direct children already carry contours) lifted `boldOk` `0.086 -> 0.697`, `wrapOk` `0.125 -> 0.833` (vs. `0.000` bare/control), messy composite `0.373 -> 0.807`, and pooled lift to **`+0.327 [+0.224, +0.438]`** vs. bare and **`+0.444 [+0.373, +0.522]`** vs. control.
   3. **Honest methodological note:** Because `v2` was refined after inspecting `v1`'s subscore failure modes on these 6 screens (even though only general sensor physics were added, never case markup), treat this as an in-distribution iteration until verified on fresh held-out screens. Generic length-matched UI polish scored *worse* than bare in both runs (`0.396` and `0.377` vs. `0.452` and `0.495`).
+
+---
+
+## 5. Stage-2 Multi-Modality Empirical Study: `entropy-sweep`
+
+Evaluated on [`evals/datasets/entropy_sweep_cases.json`](datasets/entropy_sweep_cases.json) across two strictly separated phases (all budgeted API calls executed via Vercel AI Gateway with hard pre-call USD caps and zero-LLM-judge deterministic oracles: executable Python conformance + alpha-renamed AST/primitive Vendi, pinned `typesafe-ai/jev` hidden-regime recall + `openai/text-embedding-3-small` Vendi & Mode-Escape, HTML/CSS DOM topology vs. style Reskin Alarm, and unseen Image Shot-List + Prose Discourse Vendi).
+
+### Phase 1 — `dev` Factorial Ablation (13 arms × 8 `dev` tasks across Code, Arch, UI; `$0.84` spend)
+
+- **Blind identical same-model fan-out collapses:** `K` isolated calls to the same model (`claude-haiku-5.5`) scored dead last (`0.336` at `T=0.7`, `0.369` at `T=1.0`, Code Vendi `1.0–1.7 / 5.0`, only `9/36` Arch regimes).
+- **Blind multi-model ("Council-style") beat same-model everywhere (`+0.161 [+.098, +.227]`, 8/0 wins) — with an important task-type split:** On open-ended tasks, blind multi-model **beat bare single-call** on Architecture hidden-regime coverage (`14/36` vs. `13/36`, **+55%** over same-model `9/36`) and nearly doubled bare on registered UI (`0.615` vs. `0.357`, **+42%** over same-model `0.432`). Its pooled score (`0.497`) was dragged down by textbook Code tasks (`0.410` vs. `0.750`), where asking 5 models for *one* implementation of `top_k` naturally converges on the canonical textbook algorithm compared to asking 1 model for *five different* ones.
+- **Central structural plan-first dominated textbook/constrained tasks (`0.761` relaxed UI; `0.950` Code with 5/5 distinct families on every task at `$0.030`).**
+- **External seeds vs. structural axes split cleanly by role:** Curated external oblique seeds beat LLM self-chosen analogies (`+0.090 [+.020, +.179]`, 6/2 wins) and 2-step abstracted news (`extract → translate → discard`) beat raw news (`0.509` vs. `0.463`), pushing Mode-Escape higher (`0.35–0.43` vs. `0.30` bare) — **but** replacing structural axes with seeds *hurt* systematic coverage (`oblique − axes = −0.051`, `10/36` vs. `15/36` hidden regimes).
+
+### Phase 2 — Locked `ood_heldout` Validation (12 untouched OOD tasks across 5 modalities × 4 models, `n = 48` pairs; `$2.41` spend, `0` API errors/truncations)
+
+Evaluated `bare`, length-matched neutral `control` (`7,331` chars), `verbalized` sampling (arXiv:2510.01171), verbatim `skills/entropy-sweep/SKILL.md` (`skill`, single-call), and **Plan-First Heterogeneous Fan-Out** (`hetero`: central disjoint plan allocation + isolated execution across 5 model families) across `claude-haiku-5.5`, `gpt-6-luna`, `gemini-3.8-flash`, and `claude-sonnet-5.5`:
+
+| Comparison | Pre-Registered $\Delta$ `[95% CI, pairs]` | Post-Hoc Fix $\Delta$ `[95% CI]` | Headline Read |
+| --- | ---: | ---: | --- |
+| `skill` (1-call prose) − `bare` | `+0.027 [-0.013, +0.069]` | `+0.033 [-0.001, +0.071]` | **Null** on 1-call prose alone (CI crosses 0) |
+| `skill` (1-call prose) − `verbalized` | `+0.022 [-0.009, +0.052]` | `+0.008 [-0.019, +0.034]` | **Tied** with 2-sentence Verbalized Sampling |
+| `skill` (1-call prose) − `control` | **`+0.045 [+0.006, +0.081]`** | **`+0.056 [+0.028, +0.084]`** | Largely control falling (`cleaned ctrl − bare = -0.048`) |
+| **`hetero` (plan-first multi-model) − `bare`** | **`+0.074 [+0.023, +0.131]`** | **`+0.066 [+0.021, +0.115]`** | **Significant win** (`UI 0.695 → 0.927`, `Prose 0.469 → 0.626`) |
+| **`hetero` − `verbalized`** | **`+0.068 [+0.009, +0.141]`** | **`+0.040 [+0.006, +0.076]`** | **Beats Verbalized Sampling** (CI excludes 0) |
+| **`hetero` − `control`** | **`+0.092 [+0.044, +0.143]`** | **`+0.089 [+0.040, +0.140]`** | **Largest lift across all 5 modalities** |
+
+- **Key anti-collapse & honesty takeaways:**
+  1. **UI Reskin Alarms dropped 6× → 0%:** `bare` triggered Reskin Alarms on `14.6%` of UI pairs (`12.5%` control), single-call `skill` cut that to **`2.4%`**, and `hetero` reached **`0.0%`** (`UI composite: 0.695 bare → 0.737 skill → 0.927 hetero`).
+  2. **Long generic system prompts actively compress diversity:** A post-hoc cleaned neutral control (7,331 chars) scored **below bare** (`-0.048 [-0.099, -0.003]`), prompting us to cut `SKILL.md` in half (~45 lines, `~3.8k` chars) and steer quick single-pass prose toward lightweight Verbalized Sampling while reserving full `entropy-sweep` for **Plan-First Heterogeneous Fan-Out** and tool-verified structural checks.
+  3. **Honest caveats:** On `Image` shot-lists (`0.963` bare ceiling) and `Code` (`0.793` bare, `4.00/5` families), bare frontier models already had little headroom; `hetero`'s UI/prose gains partly reflect longer outputs (`8.8k` vs. `4.5k` chars) and explicit structural moves while trailing `skill` on `Arch` hidden-regime recall (`0.306` vs. `0.389`).
+
+### Phase 3 — `ui-craft`-Style Collapse Physics Calibration & Culprit-Repair Study (`reference-32`, `$1.96` spend, `0` errors)
+
+Modeled directly on `ui-craft`'s `reference-61` methodology: curated 32 paired 4-option exploration sets (`16 Admired` vs. `16 Collapsed` across Architecture RFCs, Code, UI Reskins, and Visual/Ideation; split `16 dev` / `16 locked ood_heldout`) and compared 4 competing collapse sensors (`typesafe-ai/jev-1.16.0`, `openai/text-embedding-3-small`, lexical shingles, and hand-coded heuristics):
+
+| Sensor | `dev` AUC | **Locked `ood_heldout` AUC** | Admired → Collapsed Median | Finding |
+| --- | ---: | ---: | :---: | --- |
+| Lexical Vendi (`V_lex/4`) | 0.61 | **0.55** | `.976 → .978` | **Falsified** (fooled by paraphrases/wrappers) |
+| Embedding Vendi (`V_emb/4`) | 0.61 | **0.62** | `.590 → .617` | **Falsified** (**inverted `0.12` on Code!**) |
+| Hand-Coded Heuristics (`V_heur/4`) | 0.69 | **0.75** | `.858 → .744` | **Falsified** as universal sensor (`0.44` Code, `0.50` Visual) |
+| **`vendi_jev` (`jev-1.16.0`)** | **1.00** | **1.00** | **`.982 → .315`** | **Clean separation across all 4 modalities (`1.00` each)** |
+| **`max_collision` (`jev-1.16.0`)** | **1.00** | **1.00** | **`.175 → .975`** | **`0/8` false alarms, `8/8` recall; `16/16` partial-collapse top-1** |
+
+- **Culprit-Repair & Restraint Loop (6 held-out cases × 3 models × 3 replicates = `18` pairs; Haiku, Luna, Sonnet):**
+  - `sensor_guided` (`0.919` pooled) achieved **`18/18` (`100%`) clean restraint** on already-diverse sets (`+0.097 [+0.028, +0.181]` vs. bare `11/18`, `+0.139` vs. `operator_only` `10/18`), while `operator_only` (anchor-inversion prompt without hard-freezing borderline pairs) achieved the **highest collapse repair (`30/36` repaired to `STOP` vs. `25/36` bare, `23/36` frozen-culprit `sensor_guided`)**.
+  - **Actionable design fix shipped in `v2`:** We deleted the falsified 1,000-line heuristic/seed script, kept Jev strictly as the calibrated **`STOP` gate (`max_collision < 0.805`) + ranked culprit diagnostic (`>= 0.50`, never hard-freezing borderline pairs)**, and paired it with un-frozen Anchor Inversion (`I`) + Ground/Council (`R`/`C`) operators.
+  - **Honest caveats:** `reference-32` was author-constructed with 4-of-4 total collapse sets (thin margin `0.76` max Admired vs. `0.87` min Collapsed; reversing option order flipped 1 borderline Code set to `0.87`), and Part 2 used the same Jev sensor to guide and grade (non-Jev embedding Vendi barely moved `+0.01..+0.03`). In a separate `$6.35` v2 pilot on ALK, **Exp 4** (`claude-opus-5.5` identical twins on 6 open design questions) independently corroborated Jev's advantage over embeddings: real 2026 news beat a topic-matched placebo by `+0.15 [+0.03, +0.28]` on Jev displacement (`0.50` vs. `0.35`, 5/6 wins) while `text-embedding-3-small` saw `-0.002` (`0.238` vs. `0.239`).
 
 ---
 

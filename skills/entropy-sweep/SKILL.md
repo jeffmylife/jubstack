@@ -1,0 +1,49 @@
+---
+name: entropy-sweep
+description: "Break mode collapse and overfitting across architecture, code, UI, images, or ideas with calibrated System-One collapse checks, heterogeneous models, and anchor inversion (not PR reviews)."
+---
+
+# Entropy Sweep
+
+Two options with the same underlying mechanism, layout topology, algorithm, or framing count as **one** option, however differently worded or styled. Embeddings and lexical metrics are fooled by paraphrases, CSS reskins, and code wrappers — use the bundled System-One collapse sensor (`scripts/entropy_sweep.py`) as a calibrated **`STOP` gate**, then widen with surgical operators only when collapse actually fires.
+
+Bundled zero-dependency tooling in this skill directory:
+- `scripts/entropy_sweep.py` — pinned `typesafe-ai/jev-1.16.0` pairwise structural collapse sensor (`audit`, offline `decide`, `self-test`) accepting text, code, HTML, or native PNG/JPEG images (`~$0.0004`/audit; `1.00` held-out AUC on `reference-32` across Arch, Code, UI, and Visual/Ideation).
+
+## 1. Signal → Action Routing
+
+| Observed Signal | Operator | Smallest Safe Move | Stop Condition |
+| :--- | :---: | :--- | :--- |
+| One clear answer, bug fix in existing repo, bet vetting, or finished PR/spec | **Hand off** | Execute directly, or hand off to `zoom-out`, `stress-test`, or `cold-jury`. | — |
+| `audit` returns **`STOP`** (`max_collision < 0.805`) | **`STOP`** | **Make zero edits.** Your options already occupy distinct structural basins; pick on taste or build. | Reopen only if invariants fail. |
+| `audit` returns **`EXPAND`** (all options collapse into `1` basin) or starting an open exploration | **`R` + `C` · Ground & Council** | Pull real outside prior art/docs (`R`), then dispatch fresh isolated branches across **3+ heterogeneous model families** (`C`: e.g., Claude, GPT, Gemini) — never blind identical copies of one model. | `audit` reaches `STOP` with invariants intact. |
+| `audit` returns **`DISPLACE`** (partial collapse, or strong template/pet-example attractor) | **`I` · Anchor Inversion** | Inspect ranked `suspected_pairs` (`p_same >= 0.50` — do not hard-freeze borderline pairs). Name the shared default/assumption explicitly, **ban it**, and regenerate colliding options across orthogonal structural axes (representation, topology, scale, native framing). | `audit` reaches `STOP` (`≤ 2` rounds). |
+| `R` / `C` / `I` still orbit one conceptual basin on open ideation | **`W` · Live Wildcard** | Condition `1` additive slot on an unrelated live real-world event or cross-domain source: **extract one causal mechanism → discard source nouns/images completely → translate to a concrete constraint**. | Keep only if feasible and genuinely preferable. |
+
+## 2. Modality Structural Axes (What Counts vs. Cosmetic Collapse)
+
+| Modality | Real Structural Moves | Cosmetic Collapse (Counts as 1) |
+| :--- | :--- | :--- |
+| **Architecture & Ideas** | State ownership, coordination model, consistency/recovery mechanism, stakeholder/incentive boundary | Paraphrasing one hypothesis; swapping vendor/library names with identical data flow |
+| **Code & Algorithms** | Data representation, evaluation strategy (eager/lazy/streaming), dominant primitive (heap/sort/bitmask/DP/partition) | Variable/class renames, syntax wrappers around `.sort()` or one hash scan |
+| **UI & Layouts** | Layout topology (ledger, split-inspector, board/matrix, timeline, command-overlay), density, primary verb, disclosure | **Reskin diversity:** identical DOM wearing swapped palettes, fonts, gradients, or radii |
+| **Images & Visuals** | Native aspect ratios recomposed per job (`16:9`, `3:4`, `3:2`, `1:1`), subject centroid & scale, camera height/cutaway, lighting | **Crop diversity:** cropping one centered 1:1 composition into multiple sizes |
+
+## 3. Verification Loop (Bounded ≤ 2 Rounds) & Anti-Slop Vetoes
+
+```bash
+# Audit candidate set (JSON with {brief, items: [{id, content|image_path}]})
+python3 scripts/entropy_sweep.py audit --input variants.json
+```
+
+**Hard Anti-Slop Vetoes (override every diversity metric):**
+1. **Never trade validity for weirdness** — lock tests, required UI controls (`ui-craft physics`), or brand constants before sweeping; discard broken variants before auditing.
+2. **Never mutate a `STOP` set** — rewriting already-distinct work degrades signal into gimmicks (`100%` clean restraint vs. `61%` bare).
+3. **Never average surviving designs** — averaging incompatible directions recreates the default. Present the control plus `2–4` distinct valid survivors (or take the *deduplicated union* for edge-case/blind-spot coverage).
+
+## 4. What Does NOT Work (Empirically Falsified)
+
+- **Measuring structural diversity with lexical shingles (`AUC 0.55`), text embeddings (`AUC 0.62`; inverted `0.12` on code), or brittle hand-coded heuristics (`AUC 0.75`)** — fooled by paraphrases, CSS reskins, and code wrappers.
+- **Hard-freezing individual pairs at the set-max `STOP` threshold (`0.805`)** — locks borderline duplicates (`~0.80`) in place and degrades repair (`23/36` vs. `30/36` for un-frozen anchor inversion); flag pairs down to `0.50` as diagnostics only.
+- **Blind identical fan-out on one model** (collapses onto one attractor) or **long generic filler prompts** (adds token drag without breaking defaults).
+- **Hardcoded analogy/headline decks, raw unabstracted news/images, or generative LLM originality judges** — use live context with *extract → discard* and decide winners on human taste or executable tests.
