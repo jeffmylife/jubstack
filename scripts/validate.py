@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-validate.py — Zero-dependency CI validator for JStack.
+validate.py — Zero-dependency CI validator for Jubstack.
 
 Checks:
-1. Every skills/<name>/SKILL.md conforms to agentskills.io + JStack hygiene:
+1. Every skills/<name>/SKILL.md conforms to agentskills.io + Jubstack hygiene:
    - valid YAML frontmatter with name == directory name (lowercase alphanumeric + hyphens, <=64c)
    - non-empty declarative description (<=200c, zero imperative MUST/ALWAYS/NEVER/DO NOT)
    - LF line endings only

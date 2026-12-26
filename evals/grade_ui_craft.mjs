@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * grade_ui_craft.mjs — 100% Deterministic Playwright Oracle for JStack Stage-2 `ui-craft` Lift Eval
+ * grade_ui_craft.mjs — 100% Deterministic Playwright Oracle for Jubstack Stage-2 `ui-craft` Lift Eval
  *
  * Usage:
  *   node evals/grade_ui_craft.mjs <before.html> <after.html> <case-spec.json>

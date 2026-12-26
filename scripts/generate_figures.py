@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-generate_figures.py — Zero-dependency SVG figure generator for JStack documentation.
+generate_figures.py — Zero-dependency SVG figure generator for Jubstack documentation.
 
 Reads real evaluation artifacts in `evals/results/` and `skills/ui-craft/data/reference-61.json`
 to emit four crisp, reproducible editorial SVGs under `assets/figures/`.
@@ -99,14 +99,14 @@ def pill(
 
 
 # ---------------------------------------------------------------------------
-# Figure 1: The JStack Mental Model (Soft Above, Hard Below)
+# Figure 1: The Jubstack Mental Model (Soft Above, Hard Below)
 # ---------------------------------------------------------------------------
 def build_fig1_mental_model() -> str:
     w, h = 960, 455
     parts: List[str] = []
 
     # Header
-    parts.append(text(32, 42, "THE JSTACK MENTAL MODEL", size=11, weight="700", fill=EMERALD, mono=True, letter_spacing="0.1em"))
+    parts.append(text(32, 42, "THE JUBSTACK MENTAL MODEL", size=11, weight="700", fill=EMERALD, mono=True, letter_spacing="0.1em"))
     parts.append(text(32, 68, "Soft Above, Hard Below — Twelve Skills Across Three Layers", size=21, weight="700", fill=INK))
     parts.append(text(32, 90, "Let models scale on fluid judgment; put hard guarantees, perception physics, and empirical tests at the boundary.", size=13, fill=MUTED))
 
@@ -308,15 +308,15 @@ def build_fig3_behavioral_lift() -> str:
     parts: List[str] = []
 
     parts.append(text(32, 40, "STAGE 2 · DETERMINISTIC BEHAVIORAL LIFT (ZERO LLM JUDGE)", size=11, weight="700", fill=EMERALD, mono=True, letter_spacing="0.1em"))
-    parts.append(text(32, 65, "Do JStack Skills Beat Both Bare Models and Length-Matched Controls?", size=20, weight="700", fill=INK))
-    parts.append(text(32, 87, "Paired 3-arm evals across three domains. Generic length-matched controls scored below bare in all three; JStack skills beat both.", size=12.5, fill=MUTED))
+    parts.append(text(32, 65, "Do Jubstack Skills Beat Both Bare Models and Length-Matched Controls?", size=20, weight="700", fill=INK))
+    parts.append(text(32, 87, "Paired 3-arm evals across three domains. Generic length-matched controls scored below bare in all three; Jubstack skills beat both.", size=12.5, fill=MUTED))
 
     # Shared Legend
     leg_y = 104
     for lx, col, lbl in [
         (32, "#64748B", "Bare model (no skill)"),
         (206, AMBER, "Length-matched generic control (same char count)"),
-        (542, EMERALD, "JStack skill (SKILL.md)"),
+        (542, EMERALD, "Jubstack skill (SKILL.md)"),
     ]:
         parts.append(f'  <rect x="{lx}" y="{leg_y}" width="12" height="9" rx="2" fill="{col}"/>')
         parts.append(text(lx + 18, leg_y + 8.5, lbl, size=11, fill=INK))

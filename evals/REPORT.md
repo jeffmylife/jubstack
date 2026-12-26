@@ -1,10 +1,10 @@
-# JStack Empirical Evaluation Report (v1)
+# Jubstack Empirical Evaluation Report (v1)
 
 Every number below comes from reproducible, zero-LLM-judge deterministic graders committed in `evals/`, run against pinned model IDs with raw outputs audited for parse failures and truncations.
 
 ## 1. Stage-1 Trigger Geometry (All 12 Skills)
 
-Evaluated via [`evals/trigger_eval.py`](trigger_eval.py) on [`evals/suites/jstack_v1_triggers.jsonl`](suites/jstack_v1_triggers.jsonl) (84 cross-domain prompts across 10 domains, split 41 `dev` / 43 `ood_heldout`, covering `direct`, `paraphrase`, `confuser`, and `hard_negative` slices) using pinned `typesafe-ai/jev-1.14.0`:
+Evaluated via [`evals/trigger_eval.py`](trigger_eval.py) on [`evals/suites/jubstack_v1_triggers.jsonl`](suites/jubstack_v1_triggers.jsonl) (84 cross-domain prompts across 10 domains, split 41 `dev` / 43 `ood_heldout`, covering `direct`, `paraphrase`, `confuser`, and `hard_negative` slices) using pinned `typesafe-ai/jev-1.14.0`:
 
 | Run | Catalog | Top-1 | OOD Top-1 | Mean Margin | $H(S \mid X)$ | Mutual Info $I(X;S)$ | Boolean FPs $\ge 0.50$ | Cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

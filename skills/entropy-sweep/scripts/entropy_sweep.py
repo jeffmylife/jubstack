@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 entropy_sweep.py — Zero-dependency System-One collapse sensor (`typesafe-ai/jev-1.16.0`)
-for JStack's `entropy-sweep` skill.
+for Jubstack's `entropy-sweep` skill.
 
 Empirically calibrated on `reference-32` (Admired vs. Collapsed explorations across
 Architecture RFCs, Code, UI Reskins, and Visual/Ideation):
@@ -332,7 +332,7 @@ def run_self_test() -> int:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="JStack entropy-sweep System-One collapse sensor")
+    parser = argparse.ArgumentParser(description="Jubstack entropy-sweep System-One collapse sensor")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_aud = sub.add_parser("audit", help="Audit candidate options via pinned Jev structural kernel")

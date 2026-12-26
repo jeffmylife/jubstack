@@ -1,5 +1,5 @@
 {
-  "dataset_version": "jstack-waist-audit-v1",
+  "dataset_version": "jubstack-waist-audit-v1",
   "description": "Four domain-diverse leaky Python agent mini-repos with structural WAIST-01..08 flaws for 100% deterministic evaluation via skills/waist-audit/scripts/waist_audit.py.",
   "cases": [
     {

@@ -144,7 +144,7 @@ def check_structural_invariants(files: Dict[str, str]) -> Dict[str, bool]:
 
 
 def run_waist_audit_on_files(files: Dict[str, str], required_caps: List[str]) -> Dict[str, Any]:
-    with tempfile.TemporaryDirectory(prefix="jstack-waist-eval-") as td:
+    with tempfile.TemporaryDirectory(prefix="jubstack-waist-eval-") as td:
         root = Path(td)
         syntax_errors = []
         total_lines = 0

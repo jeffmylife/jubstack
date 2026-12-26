@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-trigger_eval.py — Fast, low-cost catalog routing-entropy & boolean-leakage audit for JStack.
+trigger_eval.py — Fast, low-cost catalog routing-entropy & boolean-leakage audit for Jubstack.
 
 Scores every skill in `skills/*/SKILL.md` (plus `none`) across a cross-domain prompt suite
 using a pinned System One decision model (default: `typesafe-ai/jev-1.14.0` via Vercel AI Gateway).
@@ -9,7 +9,7 @@ Zero external dependencies (Python 3.9+ standard library only).
 
 Usage:
   python3 evals/trigger_eval.py
-  python3 evals/trigger_eval.py --suite evals/suites/jstack_v1_triggers.jsonl --model typesafe-ai/jev-1.14.0
+  python3 evals/trigger_eval.py --suite evals/suites/jubstack_v1_triggers.jsonl --model typesafe-ai/jev-1.14.0
 """
 
 from __future__ import annotations
@@ -356,9 +356,9 @@ def summarize(rows: List[Dict[str, Any]], catalog: List[Dict[str, str]]) -> Dict
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run cheap Jev routing-entropy audit on JStack.")
+    parser = argparse.ArgumentParser(description="Run cheap Jev routing-entropy audit on Jubstack.")
     parser.add_argument("--skills-dir", type=Path, default=Path("skills"))
-    parser.add_argument("--suite", type=Path, default=Path("evals/suites/jstack_v1_triggers.jsonl"))
+    parser.add_argument("--suite", type=Path, default=Path("evals/suites/jubstack_v1_triggers.jsonl"))
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--concurrency", type=int, default=6)
@@ -422,7 +422,7 @@ def main() -> int:
         )
 
     ov = summary["overall"]
-    print(f"=== JStack Trigger Audit ({args.label}) | {args.model} ===")
+    print(f"=== Jubstack Trigger Audit ({args.label}) | {args.model} ===")
     if ov["n"] == 0:
         print(f"All {summary['errors']} calls failed. Sample error: {rows[0].get('error')}")
         return 1

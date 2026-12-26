@@ -1,23 +1,23 @@
-# JStack
+# Jubstack
 
 **A small, opinionated, empirically tested pack of [Agent Skills](https://agentskills.io) — inspired by `pstack`.**
 
-Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. JStack is the opposite: **13 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked with deterministic code graders instead of vibes.
+Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. Jubstack is the opposite: **13 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked with deterministic code graders instead of vibes.
 
 ```bash
 # Install everything (Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, Antigravity)
-npx skills add jeffmylife/jstack
+npx skills add jeffmylife/jubstack
 
 # Or grab just one skill
-npx skills add jeffmylife/jstack --skill ui-craft
+npx skills add jeffmylife/jubstack --skill ui-craft
 ```
 
 <details>
 <summary>Claude Code Plugin Marketplace install</summary>
 
 ```text
-/plugin marketplace add jeffmylife/jstack
-/plugin install jstack@jeffmylife
+/plugin marketplace add jeffmylife/jubstack
+/plugin install jubstack@jeffmylife
 ```
 
 </details>
@@ -28,9 +28,9 @@ npx skills add jeffmylife/jstack --skill ui-craft
 
 Models get dramatically smarter every six months. Hand-coded checklists, rigid workflow builders, and 20-tool CRUD wrappers don't — they freeze yesterday's workarounds in place and often **hurt** frontier models once bare competence crosses ~80%.
 
-JStack is built around a cleaner split: **keep judgment soft, and put every real guarantee at a narrow waist.** Let the model decide what matters and write fluid behavior above the line; enforce credentials, side effects, UI rendering physics, and tests below the line with deterministic tools that never depend on a prompt behaving politely.
+Jubstack is built around a cleaner split: **keep judgment soft, and put every real guarantee at a narrow waist.** Let the model decide what matters and write fluid behavior above the line; enforce credentials, side effects, UI rendering physics, and tests below the line with deterministic tools that never depend on a prompt behaving politely.
 
-![JStack Mental Model: Soft Above, Hard Below](assets/figures/01-mental-model.svg)
+![Jubstack Mental Model: Soft Above, Hard Below](assets/figures/01-mental-model.svg)
 
 Every skill in this repo obeys four simple rules:
 1. **Write the diff over the bare model.** If a frontier model already does it unprompted, delete it.
@@ -46,7 +46,7 @@ A skill's `(name, description)` isn't a README blurb — it's a routing surface 
 
 Instead of tuning descriptions by intuition, we score all 12 skills across 84 cross-domain prompts (`dev` + untouched `ood_heldout`) using a fast System-One decision model (`typesafe-ai/jev-1.14.0`) with **two probes in one call**: single-winner `choice` entropy $H(S \mid x)$ plus 12 independent `boolean` checks. One full catalog audit takes ~200 ms per prompt and costs **less than a penny (`$0.0064`)**.
 
-![Stage-1 Trigger Geometry across all 12 JStack skills](assets/figures/02-trigger-geometry.svg)
+![Stage-1 Trigger Geometry across all 12 Jubstack skills](assets/figures/02-trigger-geometry.svg)
 
 On the first pass, `bitter-lesson`, `zoom-out`, and `stress-test` looked fine on Top-1 (`choice`), yet the independent `boolean` probe caught them firing on **36–39 out of 64** unrelated prompts. Tightening their scope boundaries using *only* `dev` diagnostics cut those false activations by **62–86%** while keeping OOD Top-1 at **97.7%** (`H(S|X) = 0.099` bits, `I(X;S) = 3.57` bits).
 
@@ -58,7 +58,7 @@ Clean routing means nothing if the skill body doesn't move behavior. So we test 
 
 1. **`bare`** — just the model and the task.
 2. **`length-matched control`** — generic "be thorough and careful" prose with the exact same character count (kills the *"more tokens = better"* placebo).
-3. **`skill`** — the JStack `SKILL.md`.
+3. **`skill`** — the Jubstack `SKILL.md`.
 
 Zero LLM judges. Every score below comes from deterministic code (`waist_audit.py` + AST invariants, hidden held-out Jev routing + hygiene checks, or Playwright DOM/pixel capability & restraint grading):
 

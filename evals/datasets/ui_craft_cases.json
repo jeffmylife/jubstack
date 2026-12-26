@@ -1,5 +1,5 @@
 {
-  "dataset_version": "jstack-ui-craft-v1",
+  "dataset_version": "jubstack-ui-craft-v1",
   "description": "Six domain-diverse self-contained interactive HTML workbenches (4 messy UIs across Fintech, Clinical, CI/CD, and Warehouse + 2 clean Masterwork controls) for deterministic Playwright lift evaluation.",
   "cases": [
     {

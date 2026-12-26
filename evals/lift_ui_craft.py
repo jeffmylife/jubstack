@@ -70,7 +70,7 @@ def extract_html(text: str) -> str:
 
 
 def grade_candidate(case: Dict[str, Any], after_html: str) -> Dict[str, Any]:
-    with tempfile.TemporaryDirectory(prefix="jstack-ui-eval-") as td:
+    with tempfile.TemporaryDirectory(prefix="jubstack-ui-eval-") as td:
         root = Path(td)
         before_p = root / "before.html"
         after_p = root / "after.html"

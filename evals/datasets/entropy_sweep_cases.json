@@ -1,5 +1,5 @@
 {
-  "dataset_version": "jstack-entropy-sweep-v1",
+  "dataset_version": "jubstack-entropy-sweep-v1",
   "description": "Cross-modality, domain-family-split (dev vs. locked ood_heldout) dataset for empirically designing and validating entropy-sweep across Code/Algorithms, Architecture Anti-Overfitting, UI Layout Topology, plus unseen held-out Image Shot-Lists and Prose Discourse Framing.",
   "code_cases": [
     {

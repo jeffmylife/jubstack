@@ -2,7 +2,7 @@
   "timestamp": "2026-12-14T04:50:30.622101+00:00",
   "label": "v1-baseline",
   "model": "typesafe-ai/jev-1.14.0",
-  "suite": "evals/suites/jstack_v1_triggers.jsonl",
+  "suite": "evals/suites/jubstack_v1_triggers.jsonl",
   "catalog_size": 10,
   "catalog": [
     {

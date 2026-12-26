@@ -1,4 +1,4 @@
-name: Validate JStack
+name: Validate Jubstack
 
 on:
   push:

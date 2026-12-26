@@ -7,14 +7,14 @@
   </defs>
   <rect x="0.5" y="0.5" width="959" height="487" rx="14" fill="url(#bgGrad)" stroke="#2B3442"/>
   <text x="32.0" y="40.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2DD4BF" text-anchor="start" letter-spacing="0.1em">STAGE 2 · DETERMINISTIC BEHAVIORAL LIFT (ZERO LLM JUDGE)</text>
-  <text x="32.0" y="65.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#EDF2F7" text-anchor="start">Do JStack Skills Beat Both Bare Models and Length-Matched Controls?</text>
-  <text x="32.0" y="87.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8B95A5" text-anchor="start">Paired 3-arm evals across three domains. Generic length-matched controls scored below bare in all three; JStack skills beat both.</text>
+  <text x="32.0" y="65.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#EDF2F7" text-anchor="start">Do Jubstack Skills Beat Both Bare Models and Length-Matched Controls?</text>
+  <text x="32.0" y="87.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8B95A5" text-anchor="start">Paired 3-arm evals across three domains. Generic length-matched controls scored below bare in all three; Jubstack skills beat both.</text>
   <rect x="32" y="104" width="12" height="9" rx="2" fill="#64748B"/>
   <text x="50.0" y="112.5" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#EDF2F7" text-anchor="start">Bare model (no skill)</text>
   <rect x="206" y="104" width="12" height="9" rx="2" fill="#F59E0B"/>
   <text x="224.0" y="112.5" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#EDF2F7" text-anchor="start">Length-matched generic control (same char count)</text>
   <rect x="542" y="104" width="12" height="9" rx="2" fill="#2DD4BF"/>
-  <text x="560.0" y="112.5" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#EDF2F7" text-anchor="start">JStack skill (SKILL.md)</text>
+  <text x="560.0" y="112.5" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#EDF2F7" text-anchor="start">Jubstack skill (SKILL.md)</text>
   <rect x="32" y="126" width="289" height="336" rx="10" fill="#161B22" stroke="#2B3442"/>
   <text x="46.0" y="150.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#EDF2F7" text-anchor="start">waist-audit</text>
   <text x="46.0" y="166.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#8B95A5" text-anchor="start">Zero-leakage repo hardening</text>

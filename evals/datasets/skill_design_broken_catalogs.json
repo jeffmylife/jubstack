@@ -1,5 +1,5 @@
 {
-  "dataset_version": "jstack-skill-design-v1",
+  "dataset_version": "jubstack-skill-design-v1",
   "description": "Four cross-domain broken agent-skill catalogs with real-world anti-patterns (imperative traps, keyword-stuffed descriptions, magnetic generalists, sibling overlaps) paired with hidden held-out test prompts for deterministic Jev routing evaluation.",
   "catalogs": [
     {

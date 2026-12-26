@@ -1,13 +1,13 @@
 {
-  "name": "jstack",
+  "name": "jubstack",
   "version": "1.0.0",
   "description": "First-party, harness-agnostic, empirically audited agent skills for AI-native architecture, boundary audits, decision-model workflows, evals, adversarial review, and skill design.",
   "author": {
     "name": "Jeffrey Lemoine",
     "url": "https://github.com/jeffmylife"
   },
-  "homepage": "https://github.com/jeffmylife/jstack",
-  "repository": "https://github.com/jeffmylife/jstack",
+  "homepage": "https://github.com/jeffmylife/jubstack",
+  "repository": "https://github.com/jeffmylife/jubstack",
   "license": "MIT",
   "keywords": [
     "agent-skills",
