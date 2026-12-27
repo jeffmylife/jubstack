@@ -23,6 +23,7 @@
   ],
   "skills": [
     "./skills/bitter-lesson",
+    "./skills/code-craft",
     "./skills/cold-jury",
     "./skills/decision-models",
     "./skills/entropy-sweep",

@@ -2,7 +2,7 @@
 
 **A small, opinionated, empirically tested pack of [Agent Skills](https://agentskills.io) — inspired by `pstack`.**
 
-Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. Jubstack is the opposite: **13 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked with deterministic code graders instead of vibes.
+Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. Jubstack is the opposite: **14 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked with deterministic code graders instead of vibes.
 
 ```bash
 # Install everything (Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, Antigravity)
@@ -88,11 +88,12 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 
 ---
 
-## The 13 Skills
+## The 14 Skills
 
 | Skill | Layer | Lines | Bundled Tools | What it owns |
 | --- | --- | ---: | --- | --- |
 | [`bitter-lesson`](skills/bitter-lesson/SKILL.md) | Fluid Above | 37 | — | Scaling-with-models lens for harnesses, tools, workflows, and AI product/UX; ablate decaying shims. |
+| [`code-craft`](skills/code-craft/SKILL.md) | Fluid Above | 69 | — | Behavior-preserving architectural polish: strong types, pure `*Policy.ts` seams, monolith splits, dead-abstraction pruning, and a before/after craft showcase. |
 | [`entropy-sweep`](skills/entropy-sweep/SKILL.md) | Narrow Waist | 49 | `entropy_sweep.py` | Calibrated `typesafe-ai/jev-1.16.0` structural collapse sensor (`STOP` gate + culprit ranker) with heterogeneous Council & anchor-inversion operators. |
 | [`zoom-out`](skills/zoom-out/SKILL.md) | Fluid Above | 19 | — | Step back from a recurring bug or patch, inspect sibling paths for overfitting, and pitch a clean-slate rethink. |
 | [`stress-test`](skills/stress-test/SKILL.md) | Fluid Above | 32 | — | Vet early product/business bets before building: rank weakest assumptions, generate alternative wedges, design the cheapest falsifier. |
@@ -113,10 +114,10 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 Everything in this repo — validations, trigger geometry, lift benchmarks, and all four SVGs above — is reproducible from source:
 
 ```bash
-# 1. Validate all 13 skills, manifests, and bundled tools ($0)
+# 1. Validate all 14 skills, manifests, and bundled tools ($0)
 python3 scripts/validate.py
 
-# 2. Re-run Stage-1 trigger geometry across all 13 skills (~$0.007, needs AI_GATEWAY_API_KEY)
+# 2. Re-run Stage-1 trigger geometry across all 14 skills (~$0.007, needs AI_GATEWAY_API_KEY)
 python3 evals/trigger_eval.py --label reproduce
 
 # 3. Re-run Stage-2 deterministic lift benchmarks (~$0.22–$0.26 each)

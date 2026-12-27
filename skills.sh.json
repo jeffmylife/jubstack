@@ -32,9 +32,10 @@
       ]
     },
     {
-      "title": "UI & Visual Craft",
-      "description": "Audit and refine web UI visual complexity, framing, disclosure, and rendering physics with deterministic pixel/DOM tooling and rollback vetoes.",
+      "title": "Code & UI Craft",
+      "description": "Refactor code for strong types, pure/impure seams, and clean module shape, and audit web UI visual complexity, disclosure, and rendering physics.",
       "skills": [
+        "code-craft",
         "ui-craft"
       ]
     },
