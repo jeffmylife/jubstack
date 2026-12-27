@@ -338,6 +338,30 @@ def summarize(rows: List[Dict[str, Any]], catalog: List[Dict[str, str]]) -> Dict
         key=lambda x: -x["sum_mass"],
     )
 
+    # Independent boolean collisions (unexpected activations >= 0.50 hidden from choice-only flags)
+    bool_pair_hits: Dict[Tuple[str, str], List[Tuple[str, float]]] = defaultdict(list)
+    prompts_with_bool_fp = set()
+    for r in ok:
+        exp = r["expected"]
+        for sk, p in r["booleans"].items():
+            if sk != exp and p >= 0.50:
+                bool_pair_hits[(exp, sk)].append((r["id"], p))
+                prompts_with_bool_fp.add(r["id"])
+
+    boolean_collisions = sorted(
+        [
+            {
+                "expected": k[0],
+                "activated": k[1],
+                "cases": len(vals),
+                "max_prob": round(max(p for _, p in vals), 4),
+                "case_ids": [cid for cid, _ in sorted(vals, key=lambda x: -x[1])],
+            }
+            for k, vals in bool_pair_hits.items()
+        ],
+        key=lambda x: (-x["cases"], -x["max_prob"]),
+    )
+
     return {
         "overall": slice_stats(ok),
         "errors": len(errs),
@@ -348,10 +372,74 @@ def summarize(rows: List[Dict[str, Any]], catalog: List[Dict[str, str]]) -> Dict
         "by_split": by_split,
         "per_skill": per_skill,
         "top_confusion_pairs": top_pairs[:15],
+        "boolean_collision_prompts": len(prompts_with_bool_fp),
+        "boolean_collisions": boolean_collisions[:25],
         "flagged_cases": confusions,
         "total_cost_usd": round(sum(r.get("cost_usd", 0.0) for r in rows), 6),
         "median_ms": round(statistics.median(r["ms"] for r in ok)) if ok else None,
         "mean_input_tokens": round(statistics.mean(r["input_tokens"] for r in ok)) if ok else None,
+    }
+
+
+def compute_baseline_diff(
+    rows: List[Dict[str, Any]], baseline_path: Path
+) -> Dict[str, Any]:
+    base = json.loads(baseline_path.read_text())
+    base_by_id = {c["id"]: c for c in base.get("cases", []) if not c.get("error")}
+    curr_by_id = {c["id"]: c for c in rows if not c.get("error")}
+    shared_ids = sorted(set(base_by_id) & set(curr_by_id))
+    base_skills = {s["name"] for s in base.get("catalog", [])}
+    curr_skills = set(curr_by_id[shared_ids[0]]["booleans"]) if shared_ids else set()
+    shared_skills = sorted(base_skills & curr_skills)
+
+    margin_drops = []
+    for cid in shared_ids:
+        b, c = base_by_id[cid], curr_by_id[cid]
+        dm = round(c["margin"] - b["margin"], 4)
+        if dm <= -0.20 or (b["correct"] and not c["correct"]):
+            margin_drops.append(
+                {
+                    "id": cid,
+                    "expected": c["expected"],
+                    "base_margin": b["margin"],
+                    "curr_margin": c["margin"],
+                    "delta_margin": dm,
+                    "base_choice": b["choice"],
+                    "curr_choice": c["choice"],
+                }
+            )
+    margin_drops.sort(key=lambda x: x["delta_margin"])
+
+    skill_fp_deltas = {}
+    for sk in shared_skills:
+        base_fp = sum(
+            1
+            for cid in shared_ids
+            if base_by_id[cid]["expected"] != sk
+            and base_by_id[cid]["booleans"].get(sk, 0.0) >= 0.50
+        )
+        curr_fp = sum(
+            1
+            for cid in shared_ids
+            if curr_by_id[cid]["expected"] != sk
+            and curr_by_id[cid]["booleans"].get(sk, 0.0) >= 0.50
+        )
+        skill_fp_deltas[sk] = {
+            "base_fp": base_fp,
+            "curr_fp": curr_fp,
+            "delta_fp": curr_fp - base_fp,
+        }
+
+    return {
+        "baseline": str(baseline_path),
+        "shared_cases": len(shared_ids),
+        "base_top1": round(sum(base_by_id[i]["correct"] for i in shared_ids) / len(shared_ids), 4) if shared_ids else None,
+        "curr_top1": round(sum(curr_by_id[i]["correct"] for i in shared_ids) / len(shared_ids), 4) if shared_ids else None,
+        "base_mean_margin": round(statistics.mean(base_by_id[i]["margin"] for i in shared_ids), 4) if shared_ids else None,
+        "curr_mean_margin": round(statistics.mean(curr_by_id[i]["margin"] for i in shared_ids), 4) if shared_ids else None,
+        "margin_regressions": margin_drops,
+        "skill_fp_deltas": skill_fp_deltas,
+        "fp_regressions": {k: v for k, v in skill_fp_deltas.items() if v["delta_fp"] > 3},
     }
 
 
@@ -365,6 +453,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=Path("evals/results/trigger_eval_latest.json"))
     parser.add_argument("--ledger", type=Path, default=Path("evals/results/ledger.jsonl"))
     parser.add_argument("--label", default="baseline")
+    parser.add_argument("--baseline", type=Path, default=None, help="Optional baseline trigger_eval JSON for shared-case routing-diff regression check.")
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
 
@@ -387,6 +476,11 @@ def main() -> int:
     rows.sort(key=lambda r: order[r["id"]])
 
     summary = summarize(rows, catalog)
+    baseline_diff = (
+        compute_baseline_diff(rows, args.baseline)
+        if args.baseline and args.baseline.exists()
+        else None
+    )
     report = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "label": args.label,
@@ -395,6 +489,7 @@ def main() -> int:
         "catalog_size": len(catalog),
         "catalog": catalog,
         "summary": summary,
+        "baseline_diff": baseline_diff,
         "cases": rows,
     }
 
@@ -463,6 +558,32 @@ def main() -> int:
             f"{st['mean_entropy_bits']:7.3f} {st['mean_tp_bool']:8.3f} {st['mean_fp_bool']:8.3f} "
             f"{st['max_fp_bool']:7.3f} {st['fp_bool_ge_050']:>6}  {st['max_fp_case']}({st['max_fp_expected']})"
         )
+    if summary["boolean_collisions"]:
+        print(
+            f"\nTop boolean collisions (unexpected bool >= 0.50 across {summary['boolean_collision_prompts']} distinct prompts):"
+        )
+        for col in summary["boolean_collisions"][:10]:
+            print(
+                f"  exp={col['expected']:<15} -> activated={col['activated']:<15} "
+                f"n={col['cases']:>2}  max={col['max_prob']:.2f}  ids={','.join(col['case_ids'][:4])}"
+            )
+    if baseline_diff:
+        print(
+            f"\nRouting diff vs {baseline_diff['baseline']} ({baseline_diff['shared_cases']} shared prompts): "
+            f"Top-1 {baseline_diff['base_top1']*100:.1f}% -> {baseline_diff['curr_top1']*100:.1f}% | "
+            f"Mean margin {baseline_diff['base_mean_margin']:+.3f} -> {baseline_diff['curr_mean_margin']:+.3f}"
+        )
+        if baseline_diff["fp_regressions"]:
+            print("  FP regressions (> +3 on shared prompts):")
+            for sk, v in baseline_diff["fp_regressions"].items():
+                print(f"    {sk:<16} {v['base_fp']} -> {v['curr_fp']} ({v['delta_fp']:+d})")
+        if baseline_diff["margin_regressions"]:
+            print(f"  Margin regressions (<= -0.20 or flipped): {len(baseline_diff['margin_regressions'])}")
+            for m in baseline_diff["margin_regressions"][:8]:
+                print(
+                    f"    [{m['id']}] {m['expected']}: {m['base_margin']:+.2f} -> {m['curr_margin']:+.2f} "
+                    f"({m['delta_margin']:+.2f}, {m['base_choice']} -> {m['curr_choice']})"
+                )
     if summary["flagged_cases"]:
         print(f"\nFlagged cases (wrong, margin < 0.50, or H >= 0.65): {len(summary['flagged_cases'])}")
         for c in summary["flagged_cases"][:12]:

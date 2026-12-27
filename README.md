@@ -2,7 +2,7 @@
 
 **A small, opinionated, empirically tested pack of [Agent Skills](https://agentskills.io) — inspired by `pstack`.**
 
-Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. Jubstack is the opposite: **14 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked with deterministic code graders instead of vibes.
+Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. Jubstack is the opposite: **16 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked with deterministic code graders instead of vibes.
 
 ```bash
 # Install everything (Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, Antigravity)
@@ -88,14 +88,16 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 
 ---
 
-## The 14 Skills
+## The 16 Skills
 
 | Skill | Layer | Lines | Bundled Tools | What it owns |
 | --- | --- | ---: | --- | --- |
+| [`antifragile`](skills/antifragile/SKILL.md) | Fluid Above | 45 | — | Convexity under volatility, shocks, and AI leaps: same-mean payoff test, existential-ruin guard, conditional 4-world table, barbell/reversibility splits. |
+| [`via-negativa`](skills/via-negativa/SKILL.md) | Fluid Above | 41 | — | Best-possible-world subtraction across product, UX, API surfaces, and workflows — delete additive speculation/scars while protecting hard waists and deep primitives. |
 | [`bitter-lesson`](skills/bitter-lesson/SKILL.md) | Fluid Above | 37 | — | Scaling-with-models lens for harnesses, tools, workflows, and AI product/UX; ablate decaying shims. |
 | [`code-craft`](skills/code-craft/SKILL.md) | Fluid Above | 69 | — | Behavior-preserving architectural polish: strong types, pure `*Policy.ts` seams, monolith splits, dead-abstraction pruning, and a before/after craft showcase. |
 | [`entropy-sweep`](skills/entropy-sweep/SKILL.md) | Narrow Waist | 49 | `entropy_sweep.py` | Calibrated `typesafe-ai/jev-1.16.0` structural collapse sensor (`STOP` gate + culprit ranker) with heterogeneous Council & anchor-inversion operators. |
-| [`zoom-out`](skills/zoom-out/SKILL.md) | Fluid Above | 19 | — | Step back from a recurring bug or patch, inspect sibling paths for overfitting, and pitch a clean-slate rethink. |
+| [`zoom-out`](skills/zoom-out/SKILL.md) | Fluid Above | 18 | — | Reframe a recurring bug, tactical patch, or overfit repo/schema/skill artifact across sibling cases and pitch a clean-slate rethink. |
 | [`stress-test`](skills/stress-test/SKILL.md) | Fluid Above | 32 | — | Vet early product/business bets before building: rank weakest assumptions, generate alternative wedges, design the cheapest falsifier. |
 | [`llm-wiki`](skills/llm-wiki/SKILL.md) | Fluid Above | 31 | — | Compounding repo wiki separating immutable `raw/` sources from wikilinked `wiki/` synthesis, `index.md`, and `log.md`. |
 | [`narrow-waist`](skills/narrow-waist/SKILL.md) | Narrow Waist | 46 | — | Design-time late-bound AI runtimes: three Rice capability tiers, one governed door, decidable policy-as-data, computed views. |
@@ -104,7 +106,7 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 | [`decision-models`](skills/decision-models/SKILL.md) | Narrow Waist | 36 | — | Refactor brittle heuristics or slow LLM loops into sub-second parallel System-One (`choice`/`boolean`/`score`) + code veto + cheap LLM workflows. |
 | [`skill-design`](skills/skill-design/SKILL.md) | Empirical Proof | 49 | — | Author, ablate, and benchmark `SKILL.md` bodies and triggers: Announce-or-Hoist disclosure, structural pruning, routing entropy, and lift. |
 | [`experiments`](skills/experiments/SKILL.md) | Empirical Proof | 32 | — | Pre-registration, matched controls, OOD splits, paired CIs, headroom capture, and raw-output truncation/leakage audits. |
-| [`cold-jury`](skills/cold-jury/SKILL.md) | Empirical Proof | 35 | — | Context-isolated, multi-model adversarial reviews stripped of author framing and reconciled on falsifiable counterexamples. |
+| [`cold-jury`](skills/cold-jury/SKILL.md) | Empirical Proof | 39 | — | Context-isolated, multi-model adversarial reviews stripped of author framing and reconciled on falsifiable counterexamples while defending core vision against reviewer overreach. |
 | [`verifier-loop`](skills/verifier-loop/SKILL.md) | Empirical Proof | 27 | — | Autonomous build loops with immutable conformance oracles, differential/property tests, mutation gates, and fresh-context passes. |
 
 ---
@@ -114,10 +116,10 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 Everything in this repo — validations, trigger geometry, lift benchmarks, and all four SVGs above — is reproducible from source:
 
 ```bash
-# 1. Validate all 14 skills, manifests, and bundled tools ($0)
+# 1. Validate all 16 skills, manifests, and bundled tools ($0)
 python3 scripts/validate.py
 
-# 2. Re-run Stage-1 trigger geometry across all 14 skills (~$0.007, needs AI_GATEWAY_API_KEY)
+# 2. Re-run Stage-1 trigger geometry across all 16 skills (~$0.01, needs AI_GATEWAY_API_KEY)
 python3 evals/trigger_eval.py --label reproduce
 
 # 3. Re-run Stage-2 deterministic lift benchmarks (~$0.22–$0.26 each)

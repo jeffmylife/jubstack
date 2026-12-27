@@ -14,8 +14,10 @@
     },
     {
       "title": "Reasoning & Adversarial Review",
-      "description": "Break mode collapse with structurally distinct sweeps, challenge ideas before building, step back from tactical fixes to spot overfitting, and run context-isolated multi-model reviews.",
+      "description": "Design for antifragility and convexity, improve via best-possible-world subtraction, break mode collapse, challenge bets, de-overfit narrow fixes, and run blind multi-model reviews.",
       "skills": [
+        "antifragile",
+        "via-negativa",
         "entropy-sweep",
         "zoom-out",
         "stress-test",
