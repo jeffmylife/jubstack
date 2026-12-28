@@ -7,12 +7,9 @@ description: "Reshape a system, product, or business for antifragility—bounded
 
 Reshape software, architectures, products, UX, or businesses so volatility, tail shocks, or model leaps become a tailwind while downside stays strictly bounded. Skip textbook Taleb definitions; apply the payoff test and structural moves below. If the design already caps ruin and benefits from real volatility, say so and make zero changes.
 
-## Scope & handoffs
+## Scope
 
-- Auditing decaying AI agent pipelines, tool catalogs, or fixed menus → `bitter-lesson`.
-- Vetting an early startup or product bet's weakest assumptions → `stress-test`.
-- Designing a late-bound agent runtime and governed door → `narrow-waist`.
-- Removing existing features, workflow steps, or friction by subtraction → `via-negativa`.
+Reshapes a system, product, or business around volatility and shocks. Out of scope: auditing AI agent pipelines, vetting an early idea's assumptions, designing agent runtimes, and plain feature or step removal.
 
 ## 1. Test real convexity & kill existential ruin first
 
