@@ -18,5 +18,7 @@ jobs:
           node-version: "22"
       - name: Validate skills, manifests, and bundled analyzer
         run: python3 scripts/validate.py
+      - name: Check the behavioral grader cannot be gamed
+        run: python3 evals/grade_waist_behavior.py --self-test --unsafe-exec
       - name: Lint bundled scripts
         run: npx --yes oxlint@1.60.0 --deny-warnings skills evals
