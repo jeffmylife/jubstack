@@ -1,0 +1,114 @@
+{
+ "timestamp": "2026-12-28T00:08:04.335188+00:00",
+ "catalog_size": 16,
+ "chance": 0.062,
+ "lexical": {
+  "all": {
+   "n": 100,
+   "top1": 0.73
+  },
+  "direct": {
+   "n": 33,
+   "top1": 0.879
+  },
+  "dev": {
+   "n": 50,
+   "top1": 0.74
+  },
+  "ood_heldout": {
+   "n": 50,
+   "top1": 0.72
+  },
+  "paraphrase": {
+   "n": 36,
+   "top1": 0.583
+  },
+  "confuser": {
+   "n": 31,
+   "top1": 0.742
+  }
+ },
+ "router": {
+  "model": "haiku",
+  "reps": 2,
+  "cost_usd": 0.1181,
+  "arms": {
+   "full": {
+    "top1": 0.99,
+    "none_correct": 0.971,
+    "extra_skills_per_prompt": 0.068,
+    "extra_by_skill": {
+     "narrow-waist": 5,
+     "ui-craft": 3,
+     "experiments": 3,
+     "code-craft": 3,
+     "bitter-lesson": 2
+    },
+    "ordinary_fire_rate": 0.115,
+    "ordinary_by_skill": {
+     "code-craft": 15,
+     "via-negativa": 4,
+     "stress-test": 3,
+     "experiments": 3,
+     "ui-craft": 2,
+     "cold-jury": 1
+    }
+   },
+   "no_not_clause": {
+    "top1": 0.995,
+    "none_correct": 0.971,
+    "extra_skills_per_prompt": 0.073,
+    "extra_by_skill": {
+     "narrow-waist": 7,
+     "bitter-lesson": 4,
+     "ui-craft": 3,
+     "experiments": 3
+    },
+    "ordinary_fire_rate": 0.123,
+    "ordinary_by_skill": {
+     "code-craft": 16,
+     "via-negativa": 6,
+     "stress-test": 3,
+     "experiments": 3,
+     "ui-craft": 2
+    }
+   },
+   "names_only": {
+    "top1": 0.825,
+    "none_correct": 0.941,
+    "extra_skills_per_prompt": 0.53,
+    "extra_by_skill": {
+     "narrow-waist": 23,
+     "decision-models": 13,
+     "experiments": 12,
+     "bitter-lesson": 11,
+     "entropy-sweep": 9,
+     "verifier-loop": 9,
+     "code-craft": 8,
+     "stress-test": 8,
+     "via-negativa": 7,
+     "waist-audit": 6,
+     "cold-jury": 6,
+     "zoom-out": 5,
+     "ui-craft": 5,
+     "antifragile": 2
+    },
+    "ordinary_fire_rate": 0.389,
+    "ordinary_by_skill": {
+     "decision-models": 21,
+     "code-craft": 18,
+     "verifier-loop": 15,
+     "stress-test": 10,
+     "entropy-sweep": 9,
+     "via-negativa": 8,
+     "cold-jury": 7,
+     "ui-craft": 6,
+     "experiments": 4,
+     "narrow-waist": 2,
+     "zoom-out": 2,
+     "waist-audit": 1
+    }
+   }
+  }
+ }
+}

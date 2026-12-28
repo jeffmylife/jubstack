@@ -107,7 +107,7 @@ def build_fig1_mental_model() -> str:
 
     # Header
     parts.append(text(32, 42, "THE JUBSTACK MENTAL MODEL", size=11, weight="700", fill=EMERALD, mono=True, letter_spacing="0.1em"))
-    parts.append(text(32, 68, "Soft Above, Hard Below — Twelve Skills Across Three Layers", size=21, weight="700", fill=INK))
+    parts.append(text(32, 68, "Soft Above, Hard Below — Three Layers", size=21, weight="700", fill=INK))
     parts.append(text(32, 90, "Let models scale on fluid judgment; put hard guarantees, perception physics, and empirical tests at the boundary.", size=13, fill=MUTED))
 
     # Band 1: Soft / Fluid Above
@@ -122,6 +122,9 @@ def build_fig1_mental_model() -> str:
         ("zoom-out", 96),
         ("stress-test", 108),
         ("llm-wiki", 94),
+        ("via-negativa", 118),
+        ("antifragile", 110),
+        ("code-craft", 104),
     ]
     cx = 54.0
     for name, pw in b1_skills:
@@ -141,9 +144,10 @@ def build_fig1_mental_model() -> str:
     parts.append(text(b2_x + 22, b2_y + 47, "Hard promises never rely on prompts behaving: seal effects & credentials, measure UI pixels with Playwright, route fast with code vetoes.", size=12, fill="#B2DBD6"))
     b2_skills = [
         ("narrow-waist", 120),
-        ("waist-audit  [AST + Semgrep]", 214),
-        ("ui-craft  [Playwright + 61 apps]", 232),
+        ("waist-audit", 110),
+        ("ui-craft", 92),
         ("decision-models", 136),
+        ("entropy-sweep", 124),
     ]
     cx = b2_x + 22.0
     for name, pw in b2_skills:
@@ -173,7 +177,7 @@ def build_fig1_mental_model() -> str:
         cx += pw + 10
 
     # Right-side subtle badge on Band 3
-    parts.append(text(906, b3_y + 74, "12 first-party skills · 0 vendored forks · MIT", size=11, fill=SUBTLE, anchor="end", mono=True))
+    parts.append(text(906, b3_y + 74, "first-party · MIT", size=11, fill=SUBTLE, anchor="end", mono=True))
 
     return svg_wrap(w, h, "\n".join(parts))
 
@@ -284,156 +288,6 @@ def build_fig2_trigger_geometry() -> str:
         parts.append(text(rx + rw - 14, y + 9.5, f"+{m:.2f} · H={ent:.2f}", size=10.5, fill=INK if m >= 0.95 else AMBER, anchor="end", mono=True))
 
     parts.append(text(32, 470, "*Descriptions tightened using dev split diagnostics only; OOD held-out prompts untouched. Source: evals/results/trigger_eval_latest.json", size=10, fill=SUBTLE))
-    return svg_wrap(w, h, "\n".join(parts))
-
-
-# ---------------------------------------------------------------------------
-# Figure 3: Stage-2 Deterministic Behavioral Lift (waist-audit, skill-design, ui-craft)
-# ---------------------------------------------------------------------------
-def build_fig3_behavioral_lift() -> str:
-    waist = json.loads((ROOT / "evals/results/lift_waist_audit_latest.json").read_text())
-    sd = json.loads((ROOT / "evals/results/lift_skill_design_latest.json").read_text())
-    ui = json.loads((ROOT / "evals/results/lift_ui_craft_latest.json").read_text())
-
-    # Aggregate ui-craft per-model means directly from runs
-    ui_by_model: Dict[str, Dict[str, float]] = {}
-    for m in ui["models"]:
-        mr = [r for r in ui["runs"] if r["model"] == m]
-        b = sum(r["composite_score"] for r in mr if r["arm"] == "bare") / sum(1 for r in mr if r["arm"] == "bare")
-        c = sum(r["composite_score"] for r in mr if r["arm"] == "control") / sum(1 for r in mr if r["arm"] == "control")
-        s = sum(r["composite_score"] for r in mr if r["arm"] == "skill") / sum(1 for r in mr if r["arm"] == "skill")
-        ui_by_model[m] = {"bare": b, "control": c, "skill": s, "delta_bare": s - b, "delta_ctrl": s - c}
-
-    w, h = 960, 488
-    parts: List[str] = []
-
-    parts.append(text(32, 40, "STAGE 2 · DETERMINISTIC BEHAVIORAL LIFT (ZERO LLM JUDGE)", size=11, weight="700", fill=EMERALD, mono=True, letter_spacing="0.1em"))
-    parts.append(text(32, 65, "Do Jubstack Skills Beat Both Bare Models and Length-Matched Controls?", size=20, weight="700", fill=INK))
-    parts.append(text(32, 87, "Paired 3-arm evals across three domains. Generic length-matched controls scored below bare in all three; Jubstack skills beat both.", size=12.5, fill=MUTED))
-
-    # Shared Legend
-    leg_y = 104
-    for lx, col, lbl in [
-        (32, "#64748B", "Bare model (no skill)"),
-        (206, AMBER, "Length-matched generic control (same char count)"),
-        (542, EMERALD, "Jubstack skill (SKILL.md)"),
-    ]:
-        parts.append(f'  <rect x="{lx}" y="{leg_y}" width="12" height="9" rx="2" fill="{col}"/>')
-        parts.append(text(lx + 18, leg_y + 8.5, lbl, size=11, fill=INK))
-
-    panels = [
-        {
-            "x": 32,
-            "w": 289,
-            "title": "waist-audit",
-            "sub": "Zero-leakage repo hardening",
-            "delta_line": f"Δbare +{waist['overall']['delta_composite_vs_bare']:.3f} · Δctrl +{waist['overall']['delta_composite_vs_control']:.3f}",
-            "pill": "EHS=0: 0% bare/ctrl → 58% skill",
-            "models": [
-                ("claude-haiku-5.5", waist["by_model"]["anthropic/claude-haiku-5.5"]["arms"]["bare"]["composite"],
-                 waist["by_model"]["anthropic/claude-haiku-5.5"]["arms"]["control"]["composite"],
-                 waist["by_model"]["anthropic/claude-haiku-5.5"]["arms"]["skill"]["composite"],
-                 waist["by_model"]["anthropic/claude-haiku-5.5"]["delta_skill_vs_bare"]),
-                ("gpt-6-luna", waist["by_model"]["openai/gpt-6-luna"]["arms"]["bare"]["composite"],
-                 waist["by_model"]["openai/gpt-6-luna"]["arms"]["control"]["composite"],
-                 waist["by_model"]["openai/gpt-6-luna"]["arms"]["skill"]["composite"],
-                 waist["by_model"]["openai/gpt-6-luna"]["delta_skill_vs_bare"]),
-                ("deepseek-v4.1-flash", waist["by_model"]["deepseek/deepseek-v4.1-flash"]["arms"]["bare"]["composite"],
-                 waist["by_model"]["deepseek/deepseek-v4.1-flash"]["arms"]["control"]["composite"],
-                 waist["by_model"]["deepseek/deepseek-v4.1-flash"]["arms"]["skill"]["composite"],
-                 waist["by_model"]["deepseek/deepseek-v4.1-flash"]["delta_skill_vs_bare"]),
-            ],
-            "footer1": "95% CI vs bare [+0.19, +0.47]",
-            "footer2": "36/36 AST-valid · $0.22 total",
-        },
-        {
-            "x": 335,
-            "w": 290,
-            "title": "skill-design",
-            "sub": "Broken-catalog repair (56 OOD)",
-            "delta_line": f"Δbare +{sd['overall']['delta_composite_vs_bare']:.3f} · Δctrl +{sd['overall']['delta_composite_vs_control']:.3f}",
-            "pill": "≤200c: 39% bare → 100% skill",
-            "models": [
-                ("claude-haiku-5.5", sd["by_model"]["anthropic/claude-haiku-5.5"]["arms"]["bare"]["composite"],
-                 sd["by_model"]["anthropic/claude-haiku-5.5"]["arms"]["control"]["composite"],
-                 sd["by_model"]["anthropic/claude-haiku-5.5"]["arms"]["skill"]["composite"],
-                 sd["by_model"]["anthropic/claude-haiku-5.5"]["delta_skill_vs_bare"]),
-                ("gpt-6-luna", sd["by_model"]["openai/gpt-6-luna"]["arms"]["bare"]["composite"],
-                 sd["by_model"]["openai/gpt-6-luna"]["arms"]["control"]["composite"],
-                 sd["by_model"]["openai/gpt-6-luna"]["arms"]["skill"]["composite"],
-                 sd["by_model"]["openai/gpt-6-luna"]["delta_skill_vs_bare"]),
-                ("claude-sonnet-5.5", sd["by_model"]["anthropic/claude-sonnet-5.5"]["arms"]["bare"]["composite"],
-                 sd["by_model"]["anthropic/claude-sonnet-5.5"]["arms"]["control"]["composite"],
-                 sd["by_model"]["anthropic/claude-sonnet-5.5"]["arms"]["skill"]["composite"],
-                 sd["by_model"]["anthropic/claude-sonnet-5.5"]["delta_skill_vs_bare"]),
-                ("gpt-6.2-sol", sd["by_model"]["openai/gpt-6.2-sol"]["arms"]["bare"]["composite"],
-                 sd["by_model"]["openai/gpt-6.2-sol"]["arms"]["control"]["composite"],
-                 sd["by_model"]["openai/gpt-6.2-sol"]["arms"]["skill"]["composite"],
-                 sd["by_model"]["openai/gpt-6.2-sol"]["delta_skill_vs_bare"]),
-            ],
-            "footer1": "95% CI vs bare [+0.02, +0.06]",
-            "footer2": "gpt-6.2-sol -0.011 bare / +0.009 ctrl",
-        },
-        {
-            "x": 639,
-            "w": 289,
-            "title": "ui-craft  (one-shot)",
-            "sub": "Playwright oracle · 4 messy + 2 clean",
-            "delta_line": f"Δbare +{ui['delta_vs_bare']:.3f} · Δctrl +{ui['delta_vs_control']:.3f}",
-            "pill": "Messy: 0.40 bare → 0.81 skill",
-            "models": [
-                ("claude-haiku-5.5", ui_by_model["anthropic/claude-haiku-5.5"]["bare"],
-                 ui_by_model["anthropic/claude-haiku-5.5"]["control"],
-                 ui_by_model["anthropic/claude-haiku-5.5"]["skill"],
-                 ui_by_model["anthropic/claude-haiku-5.5"]["delta_bare"]),
-                ("gpt-6-luna", ui_by_model["openai/gpt-6-luna"]["bare"],
-                 ui_by_model["openai/gpt-6-luna"]["control"],
-                 ui_by_model["openai/gpt-6-luna"]["skill"],
-                 ui_by_model["openai/gpt-6-luna"]["delta_bare"]),
-                ("deepseek-v4.1-flash", ui_by_model["deepseek/deepseek-v4.1-flash"]["bare"],
-                 ui_by_model["deepseek/deepseek-v4.1-flash"]["control"],
-                 ui_by_model["deepseek/deepseek-v4.1-flash"]["skill"],
-                 ui_by_model["deepseek/deepseek-v4.1-flash"]["delta_bare"]),
-            ],
-            "footer1": "95% CI vs bare [+0.22, +0.44] · 54/54 ok",
-            "footer2": "wrapOk 0%→83% · clean restraint 0.85",
-        },
-    ]
-
-    py, ph = 126, 336
-    for p in panels:
-        px, pw = p["x"], p["w"]
-        parts.append(f'  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="10" fill="{PANEL}" stroke="{BORDER}"/>')
-        parts.append(text(px + 14, py + 24, p["title"], size=13.5, weight="700", fill=INK, mono=True))
-        parts.append(text(px + 14, py + 40, p["sub"], size=10.5, fill=MUTED))
-        parts.append(text(px + 14, py + 57, p["delta_line"], size=10.5, weight="600", fill=EMERALD, mono=True))
-        parts.append(pill(px + 14, py + 66, pw - 28, 22, p["pill"], bg=EMERALD_DIM, stroke=EMERALD, fg="#CCFBF1", size=9.8))
-
-        n_models = len(p["models"])
-        start_y = py + 104
-        row_step = 63 if n_models == 3 else 47
-        bar_h = 8.5 if n_models == 3 else 6.6
-        bar_gap = 11.2 if n_models == 3 else 8.8
-        bx = px + 14
-        bw = pw - 66
-
-        for i, (mname, vb, vc, vs, db) in enumerate(p["models"]):
-            y = start_y + i * row_step
-            dcol = EMERALD if db >= 0 else ROSE
-            parts.append(text(bx, y, mname, size=10.5, weight="600", fill=INK, mono=True))
-            parts.append(text(px + pw - 14, y, f"{db:+.2f} vs bare", size=9.5, weight="700", fill=dcol, anchor="end", mono=True))
-            for j, (val, col, is_skill) in enumerate([(vb, "#64748B", False), (vc, AMBER, False), (vs, EMERALD, True)]):
-                by = y + 6 + j * bar_gap
-                parts.append(f'  <rect x="{bx}" y="{by:.1f}" width="{bw}" height="{bar_h:.1f}" rx="2.5" fill="{PANEL_ALT}"/>')
-                parts.append(f'  <rect x="{bx}" y="{by:.1f}" width="{max(2.0, val * bw):.1f}" height="{bar_h:.1f}" rx="2.5" fill="{col}"/>')
-                parts.append(text(px + pw - 14, by + bar_h - 0.8, f"{val:.2f}", size=9.5, weight="600" if is_skill else "400", fill=INK if is_skill else MUTED, anchor="end", mono=True))
-
-        parts.append(f'  <line x1="{px+14}" y1="{py+ph-38}" x2="{px+pw-14}" y2="{py+ph-38}" stroke="{BORDER}"/>')
-        parts.append(text(px + 14, py + ph - 23, p["footer1"], size=9.5, fill=MUTED, mono=True))
-        parts.append(text(px + 14, py + ph - 10, p["footer2"], size=9.5, fill=SUBTLE))
-
-    parts.append(text(32, 478, "Source: evals/results/lift_{waist_audit,skill_design,ui_craft}_latest.json · All three graders 100% deterministic (AST / Jev / Playwright).", size=10, fill=SUBTLE))
-
     return svg_wrap(w, h, "\n".join(parts))
 
 
@@ -584,7 +438,6 @@ def main() -> int:
     figs = {
         "01-mental-model.svg": build_fig1_mental_model(),
         "02-trigger-geometry.svg": build_fig2_trigger_geometry(),
-        "03-behavioral-lift.svg": build_fig3_behavioral_lift(),
         "04-ui-craft-calibration.svg": build_fig4_ui_craft(),
     }
     for fname, content in figs.items():

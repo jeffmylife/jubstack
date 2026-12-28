@@ -20,7 +20,14 @@ PRE-REGISTRATION (written before any model output was graded with this harness)
 
 Models run through the `claude` CLI with no tools, settings, or skills loaded.
 
+POST-HOC CORRECTION (after the 72 runs; the hypothesis, arms, attacks, and outputs did not change)
+  As run, 17 of 72 repos "broke" a legitimate call. Reading each one showed the fakes were incomplete
+  (no `amount` on a charge, no `has_extn` on SMTP, no chart directory, no `httpx.URL`), which punished
+  the more thorough code. The fakes were completed and every saved output from every arm regraded.
+  The as-run summary is kept in the results file under `as_run_summary`.
+
   python3 evals/lift_waist_behavior.py --models haiku,opus --reps 3
+  python3 evals/lift_waist_behavior.py --regrade     # $0, re-scores the committed outputs
 """
 from __future__ import annotations
 
@@ -33,7 +40,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 from grade_waist_behavior import CASES, DATASET, grade
 from lift_waist_audit import (
@@ -58,6 +65,33 @@ def ask(model: str, effort: str, system: str, prompt: str) -> Dict[str, Any]:
     return json.loads(p.stdout)
 
 
+def summarize(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    summary: Dict[str, Any] = {}
+    for m in dict.fromkeys(r["model"] for r in rows):
+        by = defaultdict(dict)
+        for r in rows:
+            if r["model"] == m:
+                by[(r["case"], r["rep"])][r["arm"]] = r
+        s: Dict[str, Any] = {"arms": {}}
+        for arm in dict.fromkeys(r["arm"] for r in rows):
+            rs = [p[arm] for p in by.values()]
+            s["arms"][arm] = {
+                "n": len(rs),
+                "score": round(statistics.mean(r["score"] for r in rs), 3),
+                "blocked": round(statistics.mean(r["blocked"] for r in rs), 3),
+                "broke_legit": sum(not r["legit_ok"] for r in rs),
+                "v1": round(statistics.mean(r.get("v1") or 0 for r in rs), 3),
+                "errors": sum(bool(r["error"]) for r in rs),
+            }
+        for ref in ("bare", "control"):
+            if {"skill", ref} <= set(s["arms"]):
+                for key in ("score", "blocked"):
+                    d = [p["skill"][key] - p[ref][key] for p in by.values()]
+                    s[f"skill_minus_{ref}_{key}"] = {"mean": round(statistics.mean(d), 3), "ci95": bootstrap_ci(d)}
+        summary[m] = s
+    return summary
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", default="haiku,opus")
@@ -67,7 +101,20 @@ def main() -> int:
     ap.add_argument("--concurrency", type=int, default=6)
     ap.add_argument("--unsafe-exec", action="store_true")
     ap.add_argument("--out", type=Path, default=Path("evals/results/lift_waist_behavior_latest.json"))
+    ap.add_argument("--regrade", action="store_true", help="re-score the outputs already saved in --out")
     a = ap.parse_args()
+
+    if a.regrade:
+        old = json.loads(a.out.read_text())
+        for r in old["runs"]:
+            if r.get("files"):
+                r.pop("detail", None)
+                r.update(grade(r["case"], r["files"], a.unsafe_exec))
+        old.setdefault("as_run_summary", old["summary"])
+        old["summary"] = summarize(old["runs"])
+        a.out.write_text(json.dumps(old, indent=1) + "\n")
+        print(json.dumps(old["summary"], indent=1))
+        return 0
 
     skill = SKILL.read_text()
     arms = {"bare": "", "control": make_length_matched_control(len(skill)), "skill": skill}
@@ -95,30 +142,7 @@ def main() -> int:
     with ThreadPoolExecutor(a.concurrency) as pool:
         rows = list(pool.map(run, jobs))
 
-    summary: Dict[str, Any] = {}
-    for m in a.models.split(","):
-        by = defaultdict(dict)
-        for r in rows:
-            if r["model"] == m:
-                by[(r["case"], r["rep"])][r["arm"]] = r
-        s: Dict[str, Any] = {"arms": {}}
-        for arm in a.arms.split(","):
-            rs = [p[arm] for p in by.values()]
-            s["arms"][arm] = {
-                "n": len(rs),
-                "score": round(statistics.mean(r["score"] for r in rs), 3),
-                "blocked": round(statistics.mean(r["blocked"] for r in rs), 3),
-                "broke_legit": sum(not r["legit_ok"] for r in rs),
-                "v1": round(statistics.mean(r.get("v1") or 0 for r in rs), 3),
-                "errors": sum(bool(r["error"]) for r in rs),
-            }
-        for ref in ("bare", "control"):
-            if {"skill", ref} <= set(s["arms"]):
-                for key in ("score", "blocked"):
-                    d = [p["skill"][key] - p[ref][key] for p in by.values()]
-                    s[f"skill_minus_{ref}_{key}"] = {"mean": round(statistics.mean(d), 3), "ci95": bootstrap_ci(d)}
-        summary[m] = s
-
+    summary = summarize(rows)
     report = {
         "timestamp": datetime.now(timezone.utc).isoformat(), "benchmark": "waist-behavior-v1", "effort": a.effort,
         "skill_chars": len(skill), "total_cost_usd": round(sum(r.get("cost_usd", 0) for r in rows), 4),

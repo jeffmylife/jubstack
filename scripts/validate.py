@@ -9,7 +9,8 @@ Checks:
    - LF line endings only
 2. Plugin manifests (.claude-plugin/marketplace.json, .claude-plugin/plugin.json,
    .cursor-plugin/plugin.json, skills.sh.json) parse as valid JSON and cover every skill.
-3. Bundled scripts/waist_audit.py executes cleanly with valid JSON output.
+3. README lists every skill and states the right count.
+4. Bundled scripts/waist_audit.py executes cleanly with valid JSON output.
 """
 
 from __future__ import annotations
@@ -93,6 +94,15 @@ def main() -> int:
             )
             if grouped != skill_names:
                 errors.append(f"{rel}: grouped skills mismatch grouped={grouped} actual={skill_names}")
+
+    # README must list every skill and state the right count
+    readme = (ROOT / "README.md").read_text()
+    rows = dict(re.findall(r"^\| \[`([a-z0-9-]+)`\]\([^)]*\) \| [^|]+ \| ([^|]+) \|", readme, re.M))
+    if sorted(rows) != skill_names:
+        errors.append(f"README.md: skill table mismatch missing={sorted(set(skill_names) - set(rows))} extra={sorted(set(rows) - set(skill_names))}")
+    for n in re.findall(r"\b(\d+) (?:first-party )?[Ss]kills\b(?! \+)", re.sub(r"last committed run.*", "", readme)):
+        if int(n) != len(skill_names):
+            errors.append(f"README.md: says {n} skills, repo has {len(skill_names)}")
 
     # Smoke-test bundled waist_audit.py
     waist_py = SKILLS_DIR / "waist-audit" / "scripts" / "waist_audit.py"
