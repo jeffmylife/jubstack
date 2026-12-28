@@ -2,7 +2,7 @@
 
 **A small, opinionated, empirically tested pack of [Agent Skills](https://agentskills.io) — inspired by `pstack`.**
 
-Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. Jubstack is **16 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked against adversarial, zero-LLM-judge code graders instead of vibes.
+Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. Jubstack is **17 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked against adversarial, zero-LLM-judge code graders instead of vibes.
 
 ```bash
 # Install everything (Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, Antigravity)
@@ -50,7 +50,7 @@ Instead of tuning descriptions by intuition, we score the catalog with a fast Sy
 
 On the first pass, `bitter-lesson`, `zoom-out`, and `stress-test` looked fine on Top-1 (`choice`), yet the `boolean` probe caught them firing on **36–39 out of 64** unrelated prompts. Tightening their scope using *only* `dev` diagnostics cut that by **62–86%** while keeping OOD Top-1 at **97.7%**.
 
-**Don't read too much into 97.7%.** We audited the suite itself ([`suite_audit.py`](evals/suite_audit.py), 16 skills):
+**Don't read too much into 97.7%.** We audited the suite itself ([`suite_audit.py`](evals/suite_audit.py), 16-skill catalog):
 
 | Router | Top-1 on the suite | Fires on everyday prompts |
 | --- | ---: | ---: |
@@ -98,7 +98,7 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 
 ---
 
-## The 16 Skills
+## The 17 Skills
 
 | Skill | Layer | Lines | Bundled Tools | What it owns |
 | --- | --- | ---: | --- | --- |
@@ -106,6 +106,7 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 | [`via-negativa`](skills/via-negativa/SKILL.md) | Fluid Above | 38 | — | Best-possible-world subtraction across product, UX, API surfaces, and workflows — delete additive speculation/scars while protecting hard waists and deep primitives. |
 | [`bitter-lesson`](skills/bitter-lesson/SKILL.md) | Fluid Above | 37 | — | Scaling-with-models lens for harnesses, tools, workflows, and AI product/UX; ablate decaying shims. |
 | [`code-craft`](skills/code-craft/SKILL.md) | Fluid Above | 69 | — | Behavior-preserving architectural polish: strong types, pure `*Policy.ts` seams, monolith splits, dead-abstraction pruning, and a before/after craft showcase. |
+| [`example-driven`](skills/example-driven/SKILL.md) | Fluid Above | 44 | `contact_sheet.mjs` | Design and review feature behavior through executed ordinary and design-challenging examples, with expected-vs-actual tables and optional UI contact sheets. |
 | [`entropy-sweep`](skills/entropy-sweep/SKILL.md) | Narrow Waist | 56 | `entropy_sweep.py` | Calibrated `typesafe-ai/jev-1.16.0` structural collapse sensor (`STOP` gate + culprit ranker) with heterogeneous Council & anchor-inversion operators. |
 | [`zoom-out`](skills/zoom-out/SKILL.md) | Fluid Above | 18 | — | Reframe a recurring bug, tactical patch, or overfit repo/schema/skill artifact across sibling cases and pitch a clean-slate rethink. |
 | [`stress-test`](skills/stress-test/SKILL.md) | Fluid Above | 32 | — | Vet early product/business bets before building: rank weakest assumptions, generate alternative wedges, design the cheapest falsifier. |
@@ -126,10 +127,10 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 Most results can be reproduced from source. The exception is `entropy-sweep`: its runner and `reference-32` dataset are not in this repo, so treat those numbers as reported, not reproducible.
 
 ```bash
-# 1. Validate all 16 skills, manifests, and bundled tools ($0)
+# 1. Validate all 17 skills, manifests, and bundled tools ($0)
 python3 scripts/validate.py
 
-# 2. Re-run Stage-1 trigger geometry across all 16 skills (~$0.01, needs AI_GATEWAY_API_KEY)
+# 2. Re-run Stage-1 trigger geometry across all 17 skills (~$0.01, needs AI_GATEWAY_API_KEY)
 python3 evals/trigger_eval.py --label reproduce
 
 # 3. Check the graders and the trigger suite ($0)

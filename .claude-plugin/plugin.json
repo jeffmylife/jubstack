@@ -28,6 +28,7 @@
     "./skills/cold-jury",
     "./skills/decision-models",
     "./skills/entropy-sweep",
+    "./skills/example-driven",
     "./skills/experiments",
     "./skills/llm-wiki",
     "./skills/narrow-waist",
