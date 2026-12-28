@@ -41,7 +41,14 @@ python3 scripts/entropy_sweep.py audit --input variants.json
 2. **Never mutate a `STOP` set** — rewriting already-distinct work degrades signal into gimmicks (`100%` clean restraint vs. `61%` bare).
 3. **Never average surviving designs** — averaging incompatible directions recreates the default. Present the control plus `2–4` distinct valid survivors (or take the *deduplicated union* for edge-case/blind-spot coverage).
 
-## 4. What Does NOT Work (Empirically Falsified)
+## 4. Presenting Results (Plain English & North-Star Re-Anchor)
+
+Divergence is useless if the user cannot read the output or gets pulled off their goal:
+- **One-line telemetry, zero paper-ese:** Report `audit` numbers (`verdict`, `max_collision`, `effective_basins`) in **one line** and strip invented acronyms or academic jargon from council proposals.
+- **Walk one concrete example through every survivor:** Explain the control and each un-averaged survivor in 2–3 plain sentences on the *same* concrete task/query so the structural difference is immediately obvious.
+- **Close with a North-Star split:** Separate **(a) blind spots / surgical upgrades to steal into the core build now** from **(b) true alternative bets vs. out-of-scope regimes to park for later**, then ask for one clear next move.
+
+## 5. What Does NOT Work (Empirically Falsified)
 
 - **Measuring structural diversity with lexical shingles (`AUC 0.55`), text embeddings (`AUC 0.62`; inverted `0.12` on code), or brittle hand-coded heuristics (`AUC 0.75`)** — fooled by paraphrases, CSS reskins, and code wrappers.
 - **Hard-freezing individual pairs at the set-max `STOP` threshold (`0.805`)** — locks borderline duplicates (`~0.80`) in place and degrades repair (`23/36` vs. `30/36` for un-frozen anchor inversion); flag pairs down to `0.50` as diagnostics only.
