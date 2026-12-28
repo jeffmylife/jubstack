@@ -34,9 +34,10 @@
       ]
     },
     {
-      "title": "Code & UI Craft",
-      "description": "Refactor code for strong types, pure/impure seams, and clean module shape, and audit web UI visual complexity, disclosure, and rendering physics.",
+      "title": "Code, Behavior & UI Craft",
+      "description": "Design and verify feature behavior through executed examples, refactor code for strong types and pure seams, and audit web UI visual complexity and rendering physics.",
       "skills": [
+        "example-driven",
         "code-craft",
         "ui-craft"
       ]
