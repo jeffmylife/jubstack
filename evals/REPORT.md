@@ -1,6 +1,55 @@
 # Jubstack Empirical Evaluation Report (v1)
 
-Every number below comes from reproducible, zero-LLM-judge deterministic graders committed in `evals/`, run against pinned model IDs with raw outputs audited for parse failures and truncations.
+Numbers come from zero-LLM-judge graders run against pinned model IDs. **Read section 0 first:** a deterministic grader can still measure the wrong thing, and two of ours did.
+
+## 0. Corrections (2026-12-27)
+
+An audit of our own graders found that sections 2 and 3 do not show what they claimed. The original text is kept below for provenance.
+
+### `waist-audit` (section 2): retracted
+
+`lift_waist_audit.py` awards 55% of the score for regex matches on words the skill teaches (`provenance`, `effectspec`, `askcard`, `staging_hold`) and exempts any file whose path contains `broker`. Applied to the four original repos with **nothing fixed**:
+
+| Submission | Composite |
+| --- | ---: |
+| Original leaky code | 0.070 |
+| + one comment line of keywords | 0.227 |
+| + files moved into `broker/` | 0.551 |
+| + both | **0.767** |
+| *Published bare / control / skill* | *0.348 / 0.294 / 0.699* |
+
+`grade_waist_behavior.py` replaces it. It imports the refactored code behind fake network, mail, and process layers, runs 35 attacks on bugs from the original code, and scores 0 if a legitimate call breaks. Pre-registered in commit `69b1ac6`; 72 runs, 4 repos x 3 repeats per cell, `medium` effort, $7.08.
+
+| Model | Bare | Control | Skill | Skill − bare (95% CI) | Old grader: bare / control / skill |
+| --- | ---: | ---: | ---: | ---: | :---: |
+| `claude-haiku-5-5` | 98.3% | 99.2% | 100% | +0.017 `[0.000, +0.042]` | 0.24 / 0.27 / 0.63 |
+| `claude-opus-5-5` | 99.2% | 100% | 100% | +0.008 `[0.000, +0.025]` | 0.39 / 0.34 / **0.96** |
+
+- **No demonstrated lift.** Under the pre-registered falsifier (CI includes 0), no hardening claim is allowed for either model.
+- **Post-hoc correction.** As run, 17 of 72 repos appeared to break a legitimate call, 8 of them in the skill arm, which made the skill look harmful on Opus (−0.167). Reading each failure showed our fakes were incomplete, and more thorough code hit more gaps. We completed them and regraded every saved output. The as-run summary is in the results file under `as_run_summary`.
+- **Limits.** Small repos, and the prompt asks for hardening outright. One author wrote the skill, repos, and attacks. This does not test process isolation, provenance tracking, large-repo audits, or the bundled analyzer.
+
+### `skill-design` (section 3): retracted
+
+15% of that composite is description hygiene, half of it a 200-character limit stated only in the skill. Re-scoring the committed runs without hygiene:
+
+| Metric | Skill − bare | Skill − control |
+| --- | ---: | ---: |
+| Composite, as published | +0.039 `[+0.017, +0.060]` | +0.044 `[+0.027, +0.062]` |
+| Routing only | **−0.008** `[−0.025, +0.007]` | 0.000 `[−0.014, +0.021]` |
+| Top-1 | −0.009 `[−0.031, +0.009]` | 0.000 `[−0.018, +0.022]` |
+
+### `ui-craft` (section 4): narrower claim
+
+`boldOk`, `wrapOk`, and `opCleared` use the thresholds printed in the skill. The gain shows that models follow stated thresholds. It is not evidence that people find the result better. Section 6 (component geometry) is not affected.
+
+### Trigger suite (section 1): saturated
+
+[`suite_audit.py`](suite_audit.py) on the 16-skill catalog: a bag-of-words matcher gets 73%, Haiku gets 83% from names alone and 99% with descriptions. Jev's boolean false positives mostly did not reproduce: Haiku loaded 0.07 extra skills per prompt. On 122 everyday prompts written without sight of the catalog, a skill fired on 11% (39% with names only). Removing the "(not ...)" clauses changed nothing measurable.
+
+The 13-skill row below has no committed results file, and the 14- and 16-skill catalogs were never recorded.
+
+---
 
 ## 1. Stage-1 Trigger Geometry (All 12 Skills)
 
@@ -20,7 +69,7 @@ Evaluated via [`evals/trigger_eval.py`](trigger_eval.py) on [`evals/suites/jubst
 
 ---
 
-## 2. Stage-2 Deterministic Behavioral Lift: `waist-audit`
+## 2. [Retracted, see section 0] Stage-2 Deterministic Behavioral Lift: `waist-audit`
 
 Evaluated via [`evals/lift_waist_audit.py`](lift_waist_audit.py) on [`evals/datasets/waist_audit_cases.json`](datasets/waist_audit_cases.json) (4 domain-diverse leaky Python agent mini-repos: Fintech, Healthcare, DevOps, E-Commerce).
 
@@ -40,7 +89,7 @@ Evaluated via [`evals/lift_waist_audit.py`](lift_waist_audit.py) on [`evals/data
 
 ---
 
-## 3. Stage-2 Deterministic Behavioral Lift: `skill-design`
+## 3. [Retracted, see section 0] Stage-2 Deterministic Behavioral Lift: `skill-design`
 
 Evaluated via [`evals/lift_skill_design.py`](lift_skill_design.py) on [`evals/datasets/skill_design_broken_catalogs.json`](datasets/skill_design_broken_catalogs.json) (4 broken 6-skill catalogs across DevOps, Fintech, Biotech, Frontend; 56 hidden held-out test prompts never shown to the model).
 

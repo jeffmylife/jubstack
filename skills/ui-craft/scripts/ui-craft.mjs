@@ -24,7 +24,6 @@ import {
   REFERENCE_SCREENS,
   evaluateDiff,
   evaluateScreen,
-  scoreInflation3,
 } from "./playbook-engine.mjs";
 import { measureUrl, normalizeTargetUrl } from "./sensor-core.mjs";
 

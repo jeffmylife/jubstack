@@ -7,12 +7,9 @@ description: "Run a via negativa subtraction audit on an existing product, UX fl
 
 Humans and LLMs default to additive fixes — adding another tooltip, config flag, step, feature, or rule whenever something hurts. Subtractive design strips accidental complexity and maintenance drag, **especially when anchored to an ideal end-state instead of timid local pruning.** If every existing piece earns its place, say so and recommend zero deletions.
 
-## Scope & handoffs
+## Scope
 
-Use `via-negativa` to decide **whether features, workflow steps, UX friction, API surface, config flags, rules, or team commitments should exist at all.**
-- Behavior-preserving internal code restructuring / type tightening → `code-craft`.
-- Web UI visual clutter, contrast, or layout physics audit → `ui-craft`.
-- Ablating decaying AI agent harnesses, tool catalogs, or model scaffolding → `bitter-lesson`.
+Decides whether product features, workflow steps, UX friction, API surface, flags, or rules should exist at all. Out of scope: behavior-preserving code restructuring, visual or layout polish, and ablating AI agent harnesses.
 
 ## 1. Envision the best possible world first (zero-scar anchor)
 

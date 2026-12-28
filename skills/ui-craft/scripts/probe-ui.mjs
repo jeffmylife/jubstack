@@ -167,7 +167,7 @@ async function loadRunSpec() {
   const enableFocusCheck = !values["no-focus-check"] && cfg.focusCheck !== false;
   const enableAxe = !values["no-axe"] && cfg.axe !== false;
 
-  const extraHTTPHeaders = { ...(cfg.headers || {}) };
+  const extraHTTPHeaders = { ...cfg.headers };
   for (const h of values.header || []) {
     const idx = h.indexOf(":");
     if (idx > 0) extraHTTPHeaders[h.slice(0, idx).trim()] = h.slice(idx + 1).trim();
@@ -635,8 +635,6 @@ function collectDomSnapshot(targetVw = 0) {
       const rad = Math.round((parseFloat(cs.borderRadius) || 0) / 4) * 4;
       const bTop = parseFloat(cs.borderTopWidth) || 0;
       const bLeft = parseFloat(cs.borderLeftWidth) || 0;
-      const bRight = parseFloat(cs.borderRightWidth) || 0;
-      const bBot = parseFloat(cs.borderBottomWidth) || 0;
       const hasBdr = (bTop > 0 || bLeft > 0) && (parseColor(cs.borderTopColor)?.a ?? 0) > 0.05 ? 1 : 0;
 
       if (isBorderedCard(el, cs, r)) {
@@ -1675,7 +1673,7 @@ async function run() {
                   });
                 }
               }
-            } catch (e) {
+            } catch {
               axeMode = "axe-error";
             }
           }

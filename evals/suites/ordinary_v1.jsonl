@@ -1,0 +1,122 @@
+{"id": "od-001", "prompt": "still failing"}
+{"id": "od-002", "prompt": "can you clean this up a bit"}
+{"id": "od-003", "prompt": "what do you think of this approach? i'm thinking of putting the rate limiter in middleware instead of in each handler"}
+{"id": "od-004", "prompt": "why is this query so slow, it's hitting the orders table w/o an index i think"}
+{"id": "od-005", "prompt": "add a test for the case where the user has no email"}
+{"id": "od-006", "prompt": "rename getUserData to fetchUserProfile everywhere"}
+{"id": "od-007", "prompt": "review src/services/billing.ts, mostly looking for race conditions around the webhook handler"}
+{"id": "od-008", "prompt": "the migration ran fine locally but fails in CI with 'relation \"accounts\" does not exist'. migration file is db/migrations/20261203_add_account_settings.sql. any idea?"}
+{"id": "od-009", "prompt": "ok do it"}
+{"id": "od-010", "prompt": "is it worth switching from express to fastify for this service or is that a rabbit hole"}
+{"id": "od-011", "prompt": "bump axios to the latest and tell me if anything breaks"}
+{"id": "od-012", "prompt": "getting a 401 only on the staging env, token looks fine in jwt.io. where should i look"}
+{"id": "od-013", "prompt": "can you write a quick script to dump all users who signed up in the last 7 days to csv"}
+{"id": "od-014", "prompt": "this function is like 200 lines, split it up but keep behavior identical"}
+{"id": "od-015", "prompt": "why do we have two different date libraries in package.json"}
+{"id": "od-016", "prompt": "hm that's not what i meant. i wanted the retry to be on the client side not the server"}
+{"id": "od-017", "prompt": "add pagination to GET /api/projects. cursor based, limit default 25 max 100. follow how /api/invoices does it"}
+{"id": "od-018", "prompt": "typescript is complaining about the return type of useCart, can you take a look"}
+{"id": "od-019", "prompt": "should this be a queue job or just run inline? it sends an email and updates a stats row"}
+{"id": "od-020", "prompt": "revert that last change"}
+{"id": "od-021", "prompt": "what's the difference between the two approaches you just described, in terms of failure modes"}
+{"id": "od-022", "prompt": "there's an N+1 in the dashboard endpoint i'm pretty sure. find it"}
+{"id": "od-023", "prompt": "write a docstring for this and the helper below it"}
+{"id": "od-024", "prompt": "can you check if we're logging any PII in the auth routes"}
+{"id": "od-025", "prompt": "tests pass locally but flake in CI about 1 in 5 runs, spec/jobs/export_spec.rb. help me figure out why"}
+{"id": "od-026", "prompt": "make the error messages in the signup form less terse"}
+{"id": "od-027", "prompt": "draft a PR description for these changes"}
+{"id": "od-028", "prompt": "lgtm, now update the README section on env vars to match"}
+{"id": "od-029", "prompt": "dockerfile builds take forever, anything obvious to speed up?"}
+{"id": "od-030", "prompt": "remove the feature flag new_checkout, it's been 100% for a month"}
+{"id": "od-031", "prompt": "do we actually need this redis cache here? seems like postgres would be fine at our scale"}
+{"id": "od-032", "prompt": "still failing"}
+{"id": "od-033", "prompt": "can you clean this up a bit"}
+{"id": "od-034", "prompt": "what do you think of this approach? i'm thinking of loading the whole parquet into memory and then filtering with pandas instead of pushing the filter down to duckdb"}
+{"id": "od-035", "prompt": "why is my groupby so slow on this df, it's like 8M rows"}
+{"id": "od-036", "prompt": "add a test for the date parsing edge case where the timezone is missing"}
+{"id": "od-037", "prompt": "train.py keeps OOMing on the second epoch. batch size is already 16. dataloader num_workers=8, could that be it?"}
+{"id": "od-038", "prompt": "write a script that walks ./raw_logs, parses the json lines, and dumps one csv per day into ./out"}
+{"id": "od-039", "prompt": "ok now make it handle gzipped files too"}
+{"id": "od-040", "prompt": "review my notebook cleanup in eda_v3.ipynb, mostly want to know if the plots section makes sense"}
+{"id": "od-041", "prompt": "rename df2 to something meaningful"}
+{"id": "od-042", "prompt": "pls convert this loop to a vectorized numpy thing"}
+{"id": "od-043", "prompt": "getting KeyError: 'user_id' on line 42 of etl/transform.py but i swear the column exists"}
+{"id": "od-044", "prompt": "should i use polars or stick with pandas for this pipeline? it's ~2GB of csvs, runs nightly"}
+{"id": "od-045", "prompt": "what does this regex do"}
+{"id": "od-046", "prompt": "the eval metrics look way too good, 0.99 auc. can you check for leakage in features.py and split_data.py"}
+{"id": "od-047", "prompt": "add argparse to this so i can pass --input and --output"}
+{"id": "od-048", "prompt": "lower-case all the column names and strip whitespace, there's a helper somewhere in utils/ i think"}
+{"id": "od-049", "prompt": "make the cron script fail loudly if the s3 download returns empty"}
+{"id": "od-050", "prompt": "fix the type hints in preprocess.py, mypy is complaining about Optional stuff"}
+{"id": "od-051", "prompt": "is it ok to fit the scaler on the full dataset before the split? my coworker says it's fine"}
+{"id": "od-052", "prompt": "can you explain what this lightgbm config is doing, i inherited it"}
+{"id": "od-053", "prompt": "spin up a quick baseline with logistic regression on data/train.csv and tell me the f1"}
+{"id": "od-054", "prompt": "the sql in queries/weekly_retention.sql is returning duplicates after the join, find out why"}
+{"id": "od-055", "prompt": "bump pandas to 2.2 and fix whatever breaks"}
+{"id": "od-056", "prompt": "let's split this 600 line script into modules. don't change behavior"}
+{"id": "od-057", "prompt": "hm, that plot looks off. the y axis should be log scale"}
+{"id": "od-058", "prompt": "write a docstring for this function"}
+{"id": "od-059", "prompt": "why does my tqdm bar show twice in the notebook"}
+{"id": "od-060", "prompt": "random seed isn't making results reproducible between runs, can you track down where the nondeterminism is coming from"}
+{"id": "od-061", "prompt": "nice, commit message for that?"}
+{"id": "od-062", "prompt": "still failing"}
+{"id": "od-063", "prompt": "can you clean this up a bit"}
+{"id": "od-064", "prompt": "the github actions workflow takes 14 min, mostly in the docker build step. any ideas on caching?"}
+{"id": "od-065", "prompt": "what do you think of using a sidecar vs just baking the log shipper into the main image"}
+{"id": "od-066", "prompt": "why is the android build failing with 'Execution failed for task :app:mergeDebugNativeLibs'? started after i bumped ndk to 26"}
+{"id": "od-067", "prompt": "add a retry with exponential backoff to the upload function in src/net/uploader.swift, max 5 attempts"}
+{"id": "od-068", "prompt": "review this terraform diff before i apply. mostly worried about the security group changes"}
+{"id": "od-069", "prompt": "ok that worked. now do the same for the staging module"}
+{"id": "od-070", "prompt": "pods keep getting OOMKilled but memory limit is 512Mi and the app only uses ~200 in profiling. what am i missing"}
+{"id": "od-071", "prompt": "write a unit test for parseConfig in config/loader.go covering the empty file and malformed yaml cases"}
+{"id": "od-072", "prompt": "is it safe to delete the old lambda layers or could something still reference them"}
+{"id": "od-073", "prompt": "rename FooManager to FooCoordinator everywhere, including tests and docs"}
+{"id": "od-074", "prompt": "xcode keeps saying 'No such module Alamofire' after i switched to SPM. derived data already nuked"}
+{"id": "od-075", "prompt": "the flaky test in tests/integration/test_queue.py fails maybe 1 in 10 runs, can you find the race"}
+{"id": "od-076", "prompt": "hm, not sure i like this approach. too many layers"}
+{"id": "od-077", "prompt": "bump kotlin to 2.1 and fix whatever breaks"}
+{"id": "od-078", "prompt": "what's the difference between a daemonset and a deployment with anti-affinity for this use case"}
+{"id": "od-079", "prompt": "add a make target that runs lint + unit tests + builds the binary"}
+{"id": "od-080", "prompt": "can you look at .github/workflows/release.yml, i think the tag trigger is wrong. it fired twice for v2.3.1"}
+{"id": "od-081", "prompt": "explain what this strace output is telling me, process seems stuck in futex"}
+{"id": "od-082", "prompt": "thanks. commit that with a decent message"}
+{"id": "od-083", "prompt": "our ios app crashes on launch only on iOS 15 devices, crash log is in ~/Downloads/crash_0412.ips"}
+{"id": "od-084", "prompt": "split this 600 line bash script into functions, it's getting unreadable"}
+{"id": "od-085", "prompt": "just run the tests again"}
+{"id": "od-086", "prompt": "is rust worth it for the new agent daemon or should we stay with go, team knows go well"}
+{"id": "od-087", "prompt": "the helm chart values for prod and staging have drifted. can you diff them and tell me what's actually different vs just formatting"}
+{"id": "od-088", "prompt": "add a healthcheck endpoint that checks db connectivity, keep it cheap"}
+{"id": "od-089", "prompt": "ci is red on main, can you check what broke it"}
+{"id": "od-090", "prompt": "remove the dead code in the networking module but don't touch the public api"}
+{"id": "od-091", "prompt": "why does this dockerfile produce a 1.8GB image, can we slim it down"}
+{"id": "od-092", "prompt": "can you tighten up the intro in draft.md, it's rambling"}
+{"id": "od-093", "prompt": "what do you think of naming the feature \"Workspaces\" vs \"Projects\"? we already have projects in billing"}
+{"id": "od-094", "prompt": "still failing"}
+{"id": "od-095", "prompt": "summarize the notes in meeting_2026-12-22.txt into 5 bullets, action items at the end"}
+{"id": "od-096", "prompt": "does this onboarding flow make sense? signup -> verify email -> pick plan -> invite team -> dashboard. feels long"}
+{"id": "od-097", "prompt": "rewrite this slack message so it sounds less passive aggressive: \"as I mentioned last week, the spec still isn't updated\""}
+{"id": "od-098", "prompt": "make a comparison table of Linear, Jira, and Shortcut for a 12 person team. focus on price, speed, and integrations"}
+{"id": "od-099", "prompt": "i need a 2 week plan to launch the beta. we have 2 engineers and 1 designer, auth and billing aren't done yet"}
+{"id": "od-100", "prompt": "can you clean this up a bit"}
+{"id": "od-101", "prompt": "is it worth offering annual pricing at launch or should we wait until we have retention data"}
+{"id": "od-102", "prompt": "proofread README.md, only fix typos and grammar, don't change the tone"}
+{"id": "od-103", "prompt": "draft a polite email to a customer who has been waiting 3 weeks for a refund. refund goes out tomorrow"}
+{"id": "od-104", "prompt": "the empty state on the reports page feels bleak. ideas?"}
+{"id": "od-105", "prompt": "what's a good way to structure a quarterly roadmap doc? i keep ending up with a wall of text"}
+{"id": "od-106", "prompt": "ok do that but shorter"}
+{"id": "od-107", "prompt": "look at interview_notes/ and pull out the top 3 recurring complaints about checkout"}
+{"id": "od-108", "prompt": "are we overthinking this? the settings page has 4 tabs and i think two could merge"}
+{"id": "od-109", "prompt": "write 5 alternative headlines for the landing page. current one is \"Ship faster with less stress\""}
+{"id": "od-110", "prompt": "rename all the files in /private/tmp/receipts to YYYY-MM-DD_vendor.pdf based on what's in them, dry run first"}
+{"id": "od-111", "prompt": "what questions should I ask in a user interview about how people handle invoices"}
+{"id": "od-112", "prompt": "the tone in section 3 of the proposal is too salesy, can you fix without losing the numbers"}
+{"id": "od-113", "prompt": "why would users abandon at the pricing page? give me hypotheses ranked by likelihood"}
+{"id": "od-114", "prompt": "turn these bullet points into a short changelog entry for the release notes"}
+{"id": "od-115", "prompt": "not what i meant, i wanted the second version but with the first paragraph"}
+{"id": "od-116", "prompt": "can you check that the dates in schedule.csv are all consistent? some look like dd/mm and some mm/dd"}
+{"id": "od-117", "prompt": "give me a pros/cons on dark mode as a v1 feature vs post-launch"}
+{"id": "od-118", "prompt": "outline a 10 minute talk on why we moved off microservices"}
+{"id": "od-119", "prompt": "does the copy on the cancel button say what it does? \"Done for now\" seems vague"}
+{"id": "od-120", "prompt": "combine these two docs into one, drop duplicate sections, keep the more recent wording"}
+{"id": "od-121", "prompt": "thanks, that works. last thing: add a short TL;DR at the top"}
+{"id": "od-122", "prompt": "what's the difference between a PRD and a one-pager, and which one should I write for a small change"}

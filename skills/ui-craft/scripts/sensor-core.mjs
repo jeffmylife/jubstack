@@ -110,7 +110,7 @@ export function extractDOM(offset) {
     let out;
     const m = s.match(/^rgba?\(([^)]+)\)$/);
     if (m) {
-      const p = m[1].split(/[ ,\/]+/).filter(Boolean).map((v) => (v.endsWith("%") ? parseFloat(v) / 100 : Number(v)));
+      const p = m[1].split(/[ ,/]+/).filter(Boolean).map((v) => (v.endsWith("%") ? parseFloat(v) / 100 : Number(v)));
       out = [p[0], p[1], p[2], p.length > 3 ? p[3] : 1];
     } else {
       cx.clearRect(0, 0, 1, 1);

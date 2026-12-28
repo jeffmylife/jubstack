@@ -255,7 +255,7 @@ export function evaluateDiff(beforeReport, afterReport, options = {}) {
   const bm = beforeReport.metrics || beforeReport;
   const am = afterReport.metrics || afterReport;
 
-  const audit = { ...(options.audit || {}), beforeBoldShare: bm.boldShare };
+  const audit = { ...options.audit, beforeBoldShare: bm.boldShare };
 
   // Fuse explicit OR auto-detected local object closure regression checks
   if (afterReport.objectClosure && Array.isArray(afterReport.objectClosure.objects) && afterReport.objectClosure.objects.length) {
@@ -270,7 +270,7 @@ export function evaluateDiff(beforeReport, afterReport, options = {}) {
       if (!beforeObjs.length) return o.sideSupport >= 0.45 ? 1 : o.sideSupport;
       return 1;
     });
-    audit.sideSupport = { ...(audit.sideSupport || {}), measured: supportFracs };
+    audit.sideSupport = { ...audit.sideSupport, measured: supportFracs };
     if (supportFracs.every((x) => x >= 1) && audit.objectClosure === undefined) {
       audit.objectClosure = true;
     }

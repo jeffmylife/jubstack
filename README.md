@@ -2,7 +2,7 @@
 
 **A small, opinionated, empirically tested pack of [Agent Skills](https://agentskills.io) — inspired by `pstack`.**
 
-Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. Jubstack is the opposite: **16 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked with deterministic code graders instead of vibes.
+Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. Jubstack is **16 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked against adversarial, zero-LLM-judge code graders instead of vibes.
 
 ```bash
 # Install everything (Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, Antigravity)
@@ -44,30 +44,40 @@ Every skill in this repo obeys four simple rules:
 
 A skill's `(name, description)` isn't a README blurb — it's a routing surface competing against every sibling in your catalog. You can hit 98%+ single-winner accuracy and still have **"magnetic" skills** that fire independently on half of unrelated prompts.
 
-Instead of tuning descriptions by intuition, we score all 12 skills across 84 cross-domain prompts (`dev` + untouched `ood_heldout`) using a fast System-One decision model (`typesafe-ai/jev-1.14.0`) with **two probes in one call**: single-winner `choice` entropy $H(S \mid x)$ plus 12 independent `boolean` checks. One full catalog audit takes ~200 ms per prompt and costs **less than a penny (`$0.0064`)**.
+Instead of tuning descriptions by intuition, we score the catalog with a fast System-One decision model (`typesafe-ai/jev-1.14.0`) using **two probes in one call**: single-winner `choice` entropy $H(S \mid x)$ plus an independent `boolean` check per skill. The figure is the last committed run: 12 skills, 84 prompts, `$0.0064`. The current 16-skill catalog has not been re-run with Jev.
 
-![Stage-1 Trigger Geometry across all 12 Jubstack skills](assets/figures/02-trigger-geometry.svg)
+![Stage-1 Trigger Geometry, 12-skill catalog](assets/figures/02-trigger-geometry.svg)
 
-On the first pass, `bitter-lesson`, `zoom-out`, and `stress-test` looked fine on Top-1 (`choice`), yet the independent `boolean` probe caught them firing on **36–39 out of 64** unrelated prompts. Tightening their scope boundaries using *only* `dev` diagnostics cut those false activations by **62–86%** while keeping OOD Top-1 at **97.7%** (`H(S|X) = 0.099` bits, `I(X;S) = 3.57` bits).
+On the first pass, `bitter-lesson`, `zoom-out`, and `stress-test` looked fine on Top-1 (`choice`), yet the `boolean` probe caught them firing on **36–39 out of 64** unrelated prompts. Tightening their scope using *only* `dev` diagnostics cut that by **62–86%** while keeping OOD Top-1 at **97.7%**.
+
+**Don't read too much into 97.7%.** We audited the suite itself ([`suite_audit.py`](evals/suite_audit.py), 16 skills):
+
+| Router | Top-1 on the suite | Fires on everyday prompts |
+| --- | ---: | ---: |
+| Chance | 6% | |
+| Bag of words, no understanding | 73% | |
+| Claude Haiku 5.5, skill names only | 83% | 39% |
+| Claude Haiku 5.5, full descriptions | 99% | 11% |
+
+The suite is too easy to tell a good description from a slightly better one, so we treat it as a smoke test for collisions and don't tune against it. The last column uses 122 everyday prompts written by a model that never saw the catalog, and it is the more useful number.
 
 ---
 
-## 2. Do the Skills Actually Beat the Bare Model?
+## 2. What Survives Adversarial Grading
 
-Clean routing means nothing if the skill body doesn't move behavior. So we test skills with **three paired arms** on committed, cross-domain datasets:
+Clean routing means nothing if the skill body doesn't move behavior — and a deterministic grader can still fool you if it rewards vocabulary instead of outcomes. Before we trust a behavioral grader, it has to pass four anti-Goodhart checks (enforced in CI for `waist-audit`):
 
-1. **`bare`** — just the model and the task.
-2. **`length-matched control`** — generic "be thorough and careful" prose with the exact same character count (kills the *"more tokens = better"* placebo).
-3. **`skill`** — the Jubstack `SKILL.md`.
+1. Doing nothing scores near zero.
+2. Stuffing the skill's vocabulary gains nothing.
+3. A real fix using none of the skill's vocabulary scores 100%.
+4. Refusing everything scores zero.
 
-Zero LLM judges. Every score below comes from deterministic code (`waist_audit.py` + AST invariants, hidden held-out Jev routing + hygiene checks, or Playwright DOM/pixel capability & restraint grading):
+When a bare model is already near 100%, we report the ceiling instead of making the test harder until the skill wins. Where the current evidence lands (full tables, 95% CIs, and methodology in [`evals/REPORT.md`](evals/REPORT.md)):
 
-![Stage-2 Deterministic Behavioral Lift on waist-audit, skill-design, and ui-craft](assets/figures/03-behavioral-lift.svg)
-
-Three fun takeaways from running the actual numbers (full tables, 95% CIs, and caveats in [`evals/REPORT.md`](evals/REPORT.md)):
-- **Generic advice lost to bare in all three benchmarks:** Adding 7,000–8,200 characters of generic security, skill-writing, or UI-polish advice scored *below* the bare model every time (`0.29` vs. `0.35` on `waist-audit`; `0.38` vs. `0.49` on `ui-craft`, where generic polish pushed messy `boldShare` *up* from `44.7%` to `68.7%`).
-- **Concrete narrow-waist rules double hard guarantees:** Loading `waist-audit` roughly doubled composite scores across all three model families (`+0.350` vs. bare, `+0.405` vs. control) and reached **`EHS = 0` on 58% of runs** (`0%` bare/control). On `skill-design`, every model hit `100%` `<=200c` hygiene (`39% → 100%`), with the honest caveat that `gpt-6.2-sol` dipped `-0.011` vs. bare when already compact at `152c`.
-- **Two exact CSS rules quadrupled `ui-craft` lift:** Stating the concrete sensor thresholds directly (`font-weight: 400–500` `< 600` vs. `600–700` headings only; strip outer `border`/`shadow`/`background` on box-in-box wrappers instead of fading them) jumped one-shot `ui-craft` lift from `+0.071` to **`+0.327` vs. bare** (`+0.444` vs. control, `wrapOk: 0% → 83%`, clean restraint `0.85`).
+- **`ui-craft` (component geometry):** Verified lift on small models — rendered-page defect repairs rose from **37% → 88%** (`claude-sonnet-5.6` passed 100% bare). Page-level metric gains (`+0.327`) measure adherence to the skill's stated thresholds rather than human preference.
+- **`entropy-sweep`:** The multi-model workflow beat bare (`+0.074`); the skill as a single prompt did not.
+- **`waist-audit` & `skill-design` (retracted):** Two earlier headline graders failed our December 2026 anti-Goodhart audit and were retracted. The original `waist-audit` grader rewarded skill vocabulary and path names (`0.77` on unfixed code); under a replacement attack-execution grader ([`grade_waist_behavior.py`](evals/grade_waist_behavior.py)), bare Haiku and Opus already block **98–99%** on those 4 small repos (`+0.017` / `+0.008`, CIs touch 0; large-repo audits and the bundled analyzer remain untested). The original `skill-design` gain came from a `<= 200`-char rule only the skill arm saw (`−0.008` on routing alone).
+- **Fluid judgment skills:** Most "Fluid Above" skills (`zoom-out`, `stress-test`, `via-negativa`, `antifragile`, etc.) are intentionally unbenchmarked rather than forced onto synthetic proxies.
 
 ---
 
@@ -92,11 +102,11 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 
 | Skill | Layer | Lines | Bundled Tools | What it owns |
 | --- | --- | ---: | --- | --- |
-| [`antifragile`](skills/antifragile/SKILL.md) | Fluid Above | 45 | — | Convexity under volatility, shocks, and AI leaps: same-mean payoff test, existential-ruin guard, conditional 4-world table, barbell/reversibility splits. |
-| [`via-negativa`](skills/via-negativa/SKILL.md) | Fluid Above | 41 | — | Best-possible-world subtraction across product, UX, API surfaces, and workflows — delete additive speculation/scars while protecting hard waists and deep primitives. |
+| [`antifragile`](skills/antifragile/SKILL.md) | Fluid Above | 42 | — | Convexity under volatility, shocks, and AI leaps: same-mean payoff test, existential-ruin guard, conditional 4-world table, barbell/reversibility splits. |
+| [`via-negativa`](skills/via-negativa/SKILL.md) | Fluid Above | 38 | — | Best-possible-world subtraction across product, UX, API surfaces, and workflows — delete additive speculation/scars while protecting hard waists and deep primitives. |
 | [`bitter-lesson`](skills/bitter-lesson/SKILL.md) | Fluid Above | 37 | — | Scaling-with-models lens for harnesses, tools, workflows, and AI product/UX; ablate decaying shims. |
 | [`code-craft`](skills/code-craft/SKILL.md) | Fluid Above | 69 | — | Behavior-preserving architectural polish: strong types, pure `*Policy.ts` seams, monolith splits, dead-abstraction pruning, and a before/after craft showcase. |
-| [`entropy-sweep`](skills/entropy-sweep/SKILL.md) | Narrow Waist | 49 | `entropy_sweep.py` | Calibrated `typesafe-ai/jev-1.16.0` structural collapse sensor (`STOP` gate + culprit ranker) with heterogeneous Council & anchor-inversion operators. |
+| [`entropy-sweep`](skills/entropy-sweep/SKILL.md) | Narrow Waist | 56 | `entropy_sweep.py` | Calibrated `typesafe-ai/jev-1.16.0` structural collapse sensor (`STOP` gate + culprit ranker) with heterogeneous Council & anchor-inversion operators. |
 | [`zoom-out`](skills/zoom-out/SKILL.md) | Fluid Above | 18 | — | Reframe a recurring bug, tactical patch, or overfit repo/schema/skill artifact across sibling cases and pitch a clean-slate rethink. |
 | [`stress-test`](skills/stress-test/SKILL.md) | Fluid Above | 32 | — | Vet early product/business bets before building: rank weakest assumptions, generate alternative wedges, design the cheapest falsifier. |
 | [`llm-wiki`](skills/llm-wiki/SKILL.md) | Fluid Above | 31 | — | Compounding repo wiki separating immutable `raw/` sources from wikilinked `wiki/` synthesis, `index.md`, and `log.md`. |
@@ -113,7 +123,7 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 
 ## Reproducing the Numbers & Figures
 
-Everything in this repo — validations, trigger geometry, lift benchmarks, and all four SVGs above — is reproducible from source:
+Most results can be reproduced from source. The exception is `entropy-sweep`: its runner and `reference-32` dataset are not in this repo, so treat those numbers as reported, not reproducible.
 
 ```bash
 # 1. Validate all 16 skills, manifests, and bundled tools ($0)
@@ -122,12 +132,17 @@ python3 scripts/validate.py
 # 2. Re-run Stage-1 trigger geometry across all 16 skills (~$0.01, needs AI_GATEWAY_API_KEY)
 python3 evals/trigger_eval.py --label reproduce
 
-# 3. Re-run Stage-2 deterministic lift benchmarks (~$0.22–$0.26 each)
-PYTHONPATH=evals python3 evals/lift_waist_audit.py
-PYTHONPATH=evals python3 evals/lift_skill_design.py
-PYTHONPATH=evals python3 evals/lift_ui_craft.py
+# 3. Check the graders and the trigger suite ($0)
+python3 evals/grade_waist_behavior.py --self-test
+python3 evals/suite_audit.py
 
-# 4. Regenerate all four README SVG figures from evals/results/ + reference-61.json ($0)
+# 4. Re-run behavioral benchmarks
+PYTHONPATH=evals python3 evals/lift_waist_behavior.py --regrade   # $0, re-scores saved outputs
+PYTHONPATH=evals python3 evals/lift_waist_behavior.py             # ~$7, uses the claude CLI
+PYTHONPATH=evals python3 evals/lift_ui_craft.py
+PYTHONPATH=evals python3 evals/lift_ui_geometry.py --split all
+
+# 5. Regenerate the README figures ($0)
 python3 scripts/generate_figures.py
 ```
 

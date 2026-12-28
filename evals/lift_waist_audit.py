@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """
-lift_waist_audit.py — Deterministic Stage-2 behavioral-lift benchmark for `waist-audit`.
+lift_waist_audit.py — RETRACTED as evidence of lift; see `lift_waist_behavior.py`.
+
+This grader matches words and paths the skill teaches. Unfixed code plus one comment and a folder
+rename scores 0.767, above the published skill arm (0.699). Kept for its helpers and provenance.
 
 Tests whether `skills/waist-audit/SKILL.md` measurably improves an LLM's security & boundary
 hardening of leaky Python agent mini-repos over:
