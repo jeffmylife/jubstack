@@ -41,4 +41,4 @@ Run the **actual implementation** across every mapped example using the project'
 Lead with the **most informative contrast** (typically ordinary vs. surprising or breaking), then note what broke, what changed, and what remains unverified:
 - **Non-UI (APIs, workflows, policies, data, CLIs):** emit a compact table with expectations written before execution, never truncating the critical item or hiding side effects:
   `| Scenario | Input summary | Expected | Actual & side effects | Verdict |`
-- **Web UIs (optional visual assembler):** after capturing screenshots with the project's browser harness—or for a standalone prototype—assemble them into one side-by-side sheet with this skill's bundled `scripts/contact_sheet.mjs` (`node <skill-dir>/scripts/contact_sheet.mjs <manifest.json> --out <sheet.html> [--png <sheet.png>]`).
+- **Web UIs:** capture screenshots across the mapped regimes with the project's existing browser/test harness (or preview tool) and present them side by side with expected vs. observed behavior—checking for errors, overflow, hidden high-risk items, and human effort to act.
