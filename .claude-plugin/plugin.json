@@ -31,6 +31,7 @@
     "./skills/experiments",
     "./skills/llm-wiki",
     "./skills/narrow-waist",
+    "./skills/runtime-ontology",
     "./skills/skill-design",
     "./skills/stress-test",
     "./skills/ui-craft",

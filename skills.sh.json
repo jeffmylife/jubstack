@@ -43,9 +43,10 @@
     },
     {
       "title": "Knowledge",
-      "description": "Maintain compounding, source-cited LLM-owned repository wikis.",
+      "description": "Maintain compounding repository wikis and compile disposable, queryable runtime tables and mini-graphs over messy unstructured files.",
       "skills": [
-        "llm-wiki"
+        "llm-wiki",
+        "runtime-ontology"
       ]
     }
   ]

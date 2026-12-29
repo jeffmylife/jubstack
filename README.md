@@ -2,7 +2,7 @@
 
 **A small, opinionated, empirically tested pack of [Agent Skills](https://agentskills.io) — inspired by `pstack`.**
 
-Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. Jubstack is **16 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked against adversarial, zero-LLM-judge code graders instead of vibes.
+Most agent skill repos are giant folders of unmeasured prompt essays written for last year's models. Jubstack is **17 first-party skills** built around one simple thesis, stripped of personal or harness lock-in, and checked against adversarial, zero-LLM-judge code graders instead of vibes.
 
 ```bash
 # Install everything (Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, Antigravity)
@@ -44,13 +44,13 @@ Every skill in this repo obeys four simple rules:
 
 A skill's `(name, description)` isn't a README blurb — it's a routing surface competing against every sibling in your catalog. You can hit 98%+ single-winner accuracy and still have **"magnetic" skills** that fire independently on half of unrelated prompts.
 
-Instead of tuning descriptions by intuition, we score the catalog with a fast System-One decision model (`typesafe-ai/jev-1.14.0`) using **two probes in one call**: single-winner `choice` entropy $H(S \mid x)$ plus an independent `boolean` check per skill. The figure is the last committed run: 12 skills, 84 prompts, `$0.0064`. The current 16-skill catalog has not been re-run with Jev.
+Instead of tuning descriptions by intuition, we score the catalog with a fast System-One decision model (`typesafe-ai/jev-1.14.0`) using **two probes in one call**: single-winner `choice` entropy $H(S \mid x)$ plus an independent `boolean` check per skill. The figure is the last committed run: 12 skills, 84 prompts, `$0.0064`. The current 17-skill catalog has not been re-run with Jev.
 
 ![Stage-1 Trigger Geometry, 12-skill catalog](assets/figures/02-trigger-geometry.svg)
 
 On the first pass, `bitter-lesson`, `zoom-out`, and `stress-test` looked fine on Top-1 (`choice`), yet the `boolean` probe caught them firing on **36–39 out of 64** unrelated prompts. Tightening their scope using *only* `dev` diagnostics cut that by **62–86%** while keeping OOD Top-1 at **97.7%**.
 
-**Don't read too much into 97.7%.** We audited the suite itself ([`suite_audit.py`](evals/suite_audit.py), 16 skills):
+**Don't read too much into 97.7%.** We audited the suite itself ([`suite_audit.py`](evals/suite_audit.py), 17 skills):
 
 | Router | Top-1 on the suite | Fires on everyday prompts |
 | --- | ---: | ---: |
@@ -112,7 +112,7 @@ Ask three frontier models for distinct architectures and they frequently return 
 
 ---
 
-## The 16 Skills
+## The 17 Skills
 
 | Skill | Layer | Lines | Bundled Tools | What it owns |
 | --- | --- | ---: | --- | --- |
@@ -124,6 +124,7 @@ Ask three frontier models for distinct architectures and they frequently return 
 | [`zoom-out`](skills/zoom-out/SKILL.md) | Fluid Above | 18 | — | Reframe a recurring bug, tactical patch, or overfit repo/schema/skill artifact across sibling cases and pitch a clean-slate rethink. |
 | [`stress-test`](skills/stress-test/SKILL.md) | Fluid Above | 32 | — | Vet early product/business bets before building: rank weakest assumptions, generate alternative wedges, design the cheapest falsifier. |
 | [`llm-wiki`](skills/llm-wiki/SKILL.md) | Fluid Above | 31 | — | Compounding repo wiki separating immutable `raw/` sources from wikilinked `wiki/` synthesis, `index.md`, and `log.md`. |
+| [`runtime-ontology`](skills/runtime-ontology/SKILL.md) | Narrow Waist | 85 | `ro.sh` | Compile disposable Parquet/DuckDB tables and mini-graphs over messy unstructured files on demand (`Define → Read → Extract → Count/Graph → Verify`). |
 | [`narrow-waist`](skills/narrow-waist/SKILL.md) | Narrow Waist | 46 | — | Design-time late-bound AI runtimes: three Rice capability tiers, one governed door, decidable policy-as-data, computed views. |
 | [`waist-audit`](skills/waist-audit/SKILL.md) | Narrow Waist | 71 | `waist_audit.py`, `rules.yaml` | Audit & refactor existing agent repos/SDKs for boundary leaks, ambient secrets, fail-open gates, and frozen tools (`WAIST-01..08`). |
 | [`ui-craft`](skills/ui-craft/SKILL.md) | Narrow Waist | 84 | `ui-craft.mjs`, `probe-ui.mjs`, `reference-61.json` | Playwright pixel/DOM UI audit, selector culprit localizer, and hard anti-Goodhart rollback vetoes calibrated on 61 apps. |
@@ -140,10 +141,10 @@ Ask three frontier models for distinct architectures and they frequently return 
 Most results can be reproduced from source. The exception is `entropy-sweep`: its runner and `reference-32` dataset are not in this repo, so treat those numbers as reported, not reproducible.
 
 ```bash
-# 1. Validate all 16 skills, manifests, and bundled tools ($0)
+# 1. Validate all 17 skills, manifests, and bundled tools ($0)
 python3 scripts/validate.py
 
-# 2. Re-run Stage-1 trigger geometry across all 16 skills (~$0.01, needs AI_GATEWAY_API_KEY)
+# 2. Re-run Stage-1 trigger geometry across all 17 skills (~$0.01, needs AI_GATEWAY_API_KEY)
 python3 evals/trigger_eval.py --label reproduce
 
 # 3. Check the graders and the trigger suite ($0)
