@@ -16,9 +16,9 @@ Bundled zero-dependency tooling in this skill directory:
 | :--- | :---: | :--- | :--- |
 | One clear answer, bug fix in existing repo, bet vetting, or finished PR/spec | **Out of scope** | Drop this skill and do the task directly. | — |
 | `audit` returns **`STOP`** (`max_collision < 0.805`) | **`STOP`** | **Make zero edits.** Your options already occupy distinct structural basins; pick on taste or build. | Reopen only if invariants fail. |
-| `audit` returns **`EXPAND`** (all options collapse into `1` basin) or starting an open exploration | **`R` + `C` · Ground & Council** | Pull real outside prior art/docs (`R`), then dispatch fresh isolated branches across **3+ heterogeneous model families** (`C`: e.g., Claude, GPT, Gemini) — never blind identical copies of one model. | `audit` reaches `STOP` with invariants intact. |
-| `audit` returns **`DISPLACE`** (partial collapse, or strong template/pet-example attractor) | **`I` · Anchor Inversion** | Inspect ranked `suspected_pairs` (`p_same >= 0.50` — do not hard-freeze borderline pairs). Name the shared default/assumption explicitly, **ban it**, and regenerate colliding options across orthogonal structural axes (representation, topology, scale, native framing). | `audit` reaches `STOP` (`≤ 2` rounds). |
-| `R` / `C` / `I` still orbit one conceptual basin on open ideation | **`W` · Live Wildcard** | Condition `1` additive slot on an unrelated live real-world event or cross-domain source: **extract one causal mechanism → discard source nouns/images completely → translate to a concrete constraint**. | Keep only if feasible and genuinely preferable. |
+| `audit` returns **`EXPAND`** (all options collapse into `1` basin) or starting an open exploration | **`R` + `C` · Ground & Council** | Lock the 1-paragraph problem framing first, pull outside prior art (`R`), pre-ban obvious defaults in the brief, and dispatch fresh isolated branches across **3+ heterogeneous model families** (`C`: e.g., Claude, GPT, Gemini — use a fresh delegate for your own family on long threads, and swap out any delegate stalled at `starting`). | `audit` reaches `STOP` with invariants intact. |
+| `audit` returns **`DISPLACE`** (partial collapse, or strong template/pet-example attractor) | **`I` · Anchor Inversion** | Inspect ranked `suspected_pairs` (`p_same >= 0.50` — do not hard-freeze borderline pairs). Name the shared assumption explicitly, **ban it**, and regenerate colliding options across orthogonal axes — with an **honest escape valve** (*"if the banned design still wins after building a true rival, say so and name the 1 upgrade to steal"*). | `audit` reaches `STOP` (`≤ 2` rounds). |
+| Open greenfield ideation, or `R` / `C` / `I` still orbit one conceptual basin | **`W` · Live Wildcard** | Condition `1` additive slot on an unrelated live real-world event or cross-domain source: **extract one causal mechanism → discard source nouns/images completely → translate to a concrete constraint**. | Keep only if feasible and genuinely preferable. |
 
 ## 2. Modality Structural Axes (What Counts vs. Cosmetic Collapse)
 
@@ -32,12 +32,12 @@ Bundled zero-dependency tooling in this skill directory:
 ## 3. Verification Loop (Bounded ≤ 2 Rounds) & Anti-Slop Vetoes
 
 ```bash
-# Audit candidate set (JSON with {brief, items: [{id, content|image_path}]})
+# Audit candidate set (scrub private user data/PII; shortlist to ≤10 options before auditing)
 python3 scripts/entropy_sweep.py audit --input variants.json
 ```
 
 **Hard Anti-Slop Vetoes (override every diversity metric):**
-1. **Never trade validity for weirdness** — lock tests, required UI controls, or brand constants before sweeping; discard broken variants before auditing.
+1. **Never trade validity for weirdness** — lock tests, required UI controls, or brand constants before sweeping; discard broken variants before auditing. Treat `anchor_lock` as *conventionality*, not badness — never reject the right design just because it scores conventional.
 2. **Never mutate a `STOP` set** — rewriting already-distinct work degrades signal into gimmicks (`100%` clean restraint vs. `61%` bare).
 3. **Never average surviving designs** — averaging incompatible directions recreates the default. Present the control plus `2–4` distinct valid survivors (or take the *deduplicated union* for edge-case/blind-spot coverage).
 

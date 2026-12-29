@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import pathlib
+import sys
 from typing import Any, Dict, List, Tuple
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -433,14 +435,268 @@ def build_fig4_ui_craft() -> str:
     return svg_wrap(w, h, "\n".join(parts))
 
 
-def main() -> int:
+# ---------------------------------------------------------------------------
+# Figure 5: entropy-sweep (collapse -> gate -> inversion loop, plus the evidence)
+# ---------------------------------------------------------------------------
+# Transcribed from evals/REPORT.md section 5 (Phases 2 and 3), which has no JSON artifact.
+# Sensor rows: name, detail, held-out AUC, (worst reported modality AUC, label) or None.
+SWEEP_SENSORS = [
+    ("Lexical Vendi", "word shingles", 0.55, None),
+    ("Text embeddings", "text-embedding-3-small", 0.62, (0.12, "0.12 on code")),
+    ("Hand-coded heuristics", "per-modality rules", 0.75, (0.44, "0.44 on code")),
+    ("Jev collapse sensor", "jev-1.16.0", 1.00, None),
+]
+SWEEP_GATE = 0.805
+SWEEP_ADMIRED = {"median": 0.175, "worst": 0.76}
+SWEEP_COLLAPSED = {"median": 0.975, "worst": 0.87}
+SWEEP_RESTRAINT = [("bare, 11/18", 11 / 18 * 100, "61%"), ("sensor, 18/18", 100.0, "100%")]
+SWEEP_RESKIN = [("bare", 14.6, "14.6%"), ("skill", 2.4, "2.4%"), ("hetero", 0.0, "0.0%")]
+
+
+def arrow(points: List[Tuple[float, float]], color: str) -> str:
+    """Axis-aligned polyline with rounded corners and a solid head at the last point."""
+    head, r = 7.0, 10.0
+    (px, py), (ex, ey) = points[-2], points[-1]
+    ux, uy = (ex > px) - (ex < px), (ey > py) - (ey < py)
+    pts = points[:-1] + [(ex - ux * head, ey - uy * head)]
+    d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
+    for (ax, ay), (bx, by), (cx, cy) in zip(pts, pts[1:], pts[2:]):
+        ix, iy = (bx > ax) - (bx < ax), (by > ay) - (by < ay)
+        ox, oy = (cx > bx) - (cx < bx), (cy > by) - (cy < by)
+        d += f" L{bx - ix * r:.1f},{by - iy * r:.1f} Q{bx:.1f},{by:.1f} {bx + ox * r:.1f},{by + oy * r:.1f}"
+    d += f" L{pts[-1][0]:.1f},{pts[-1][1]:.1f}"
+    bx, by = ex - ux * head, ey - uy * head
+    tri = f"{ex:.1f},{ey:.1f} {bx - uy * 4.5:.1f},{by - ux * 4.5:.1f} {bx + uy * 4.5:.1f},{by + ux * 4.5:.1f}"
+    return (
+        f'  <path d="{d}" fill="none" stroke="{color}" stroke-width="1.6"/>\n'
+        f'  <polygon points="{tri}" fill="{color}"/>'
+    )
+
+
+def basin_scene(x: float, cards: List[Tuple[str, str]], homes: List[int], color: str) -> str:
+    """Three labelled proposals dropped onto one fixed three-basin landscape.
+
+    `homes[i]` is the basin that proposal i settles in, so the collapsed and distinct
+    scenes differ only in where the balls land, never in the terrain.
+    """
+    card_y, card_h, card_w, rim, base, r = 146, 42, 82, 214.0, 298, 6.5
+    centers = [x + 41, x + 130, x + 219]
+    wells = [(centers[0], 40.0, 17.0), (centers[1], 66.0, 28.0), (centers[2], 40.0, 17.0)]
+
+    def ground(gx: float) -> float:
+        return rim + sum(dep * math.exp(-(((gx - c) / s) ** 2)) for c, dep, s in wells)
+
+    out: List[str] = []
+    curve = " L".join(f"{gx:.1f},{ground(gx):.1f}" for gx in [x + i * 2 for i in range(131)])
+    out.append(f'  <path d="M{curve} L{x+260:.1f},{base-8} Q{x+260:.1f},{base} {x+252:.1f},{base} L{x+8:.1f},{base} Q{x:.1f},{base} {x:.1f},{base-8} Z" fill="{PANEL_ALT}"/>')
+    out.append(f'  <path d="M{curve}" fill="none" stroke="{SUBTLE}" stroke-width="1.5"/>')
+
+    # Settle each ball: spread co-tenants sideways, then rest them on the terrain or each other.
+    placed: List[Tuple[float, float]] = []
+    balls: Dict[int, Tuple[float, float]] = {}
+    for i in (0, 2, 1):
+        mates = [j for j in range(3) if homes[j] == homes[i]]
+        bx = centers[homes[i]] + (mates.index(i) - (len(mates) - 1) / 2) * 8.0
+        by = rim
+        while (
+            min(math.hypot(k, by + 0.5 - ground(bx + k)) for k in range(-12, 13)) > r + 1.2
+            and all(math.hypot(bx - qx, by + 0.5 - qy) > 2 * r + 1.5 for qx, qy in placed)
+        ):
+            by += 0.5
+        placed.append((bx, by))
+        balls[i] = (bx, by)
+
+    for i, (family, label) in enumerate(cards):
+        cx, (bx, by) = centers[i], balls[i]
+        top = card_y + card_h
+        out.append(f'  <path d="M{cx:.1f},{top} C{cx:.1f},{top+26} {bx:.1f},{top+8} {bx:.1f},{by-r:.1f}" fill="none" stroke="{color}" stroke-width="1.3" stroke-opacity="0.75"/>')
+        out.append(f'  <rect x="{cx-card_w/2:.1f}" y="{card_y}" width="{card_w}" height="{card_h}" rx="7" fill="{BG}" stroke="{BORDER}"/>')
+        out.append(text(cx, card_y + 16, family, size=10, fill=MUTED, anchor="middle", mono=True))
+        out.append(text(cx, card_y + 32, label, size=11, weight="600", fill=INK, anchor="middle"))
+    for i in range(3):
+        bx, by = balls[i]
+        out.append(f'  <circle cx="{bx:.1f}" cy="{by:.1f}" r="{r}" fill="{color}"/>')
+    for k, (c, _, _) in enumerate(wells):
+        if k not in homes:
+            out.append(text(c, rim + 62, "empty", size=10, fill=MUTED, anchor="middle"))
+    return "\n".join(out)
+
+
+def build_fig5_entropy_sweep() -> str:
+    w, h = 960, 806
+    parts: List[str] = []
+
+    parts.append(text(32, 40, "ENTROPY SWEEP · BREAKING MODE COLLAPSE", size=11, weight="700", fill=EMERALD, mono=True, letter_spacing="0.1em"))
+    parts.append(text(32, 65, "Three Models, Three Labels, One Idea: Paraphrases Count as One Option", size=20, weight="700", fill=INK))
+    parts.append(text(32, 87, "A cheap sensor checks for shared structure. Distinct sets pass untouched; collapsed sets ban the shared idea and retry.", size=12.5, fill=MUTED))
+
+    # ----- Top panel: the loop ------------------------------------------------
+    parts.append(f'  <rect x="32" y="106" width="896" height="350" rx="10" fill="{PANEL}" stroke="{BORDER}"/>')
+    ax, mx, bx = 52, 344, 648  # council, audit, survivors
+    mid = mx + 136
+
+    parts.append(text(ax, 132, "1 · COUNCIL COLLAPSES", size=11, weight="700", fill=ROSE, mono=True, letter_spacing="0.06em"))
+    parts.append(basin_scene(ax, [("Claude", "Audit journal"), ("GPT", "Event ledger"), ("Gemini", "Change feed")], [1, 1, 1], ROSE))
+    parts.append(text(ax + 130, 317, "All three replay one append-only log", size=11.5, weight="600", fill=INK, anchor="middle"))
+
+    parts.append(text(mx, 132, "2 · AUDIT EVERY PAIR", size=11, weight="700", fill=SKY, mono=True, letter_spacing="0.06em"))
+    parts.append(arrow([(ax + 264, 167), (mx - 2, 167)], SKY))
+    parts.append(f'  <rect x="{mx}" y="146" width="272" height="62" rx="9" fill="{SKY_DIM}" fill-opacity="0.55" stroke="{SKY}"/>')
+    parts.append(text(mid, 171, "Same structure underneath?", size=13.5, weight="700", fill=INK, anchor="middle"))
+    parts.append(text(mid, 191, "jev-1.16.0 · $0.0004 per audit", size=10.5, fill="#CFE6FF", anchor="middle", mono=True))
+
+    # Gate diamond with one exit (STOP) and one loop (DISPLACE / EXPAND)
+    gy = 262
+    parts.append(f'  <line x1="{mid}" y1="208" x2="{mid}" y2="{gy-32}" stroke="{SKY}" stroke-width="1.6"/>')
+    parts.append(f'  <polygon points="{mid},{gy-32} {mid+84},{gy} {mid},{gy+32} {mid-84},{gy}" fill="{BG}" stroke="{INK}" stroke-width="1.4" stroke-linejoin="round"/>')
+    parts.append(text(mid, gy - 3, "max_collision", size=10.5, fill=MUTED, anchor="middle", mono=True))
+    parts.append(text(mid, gy + 14, "0.805", size=14, weight="700", fill=INK, anchor="middle", mono=True))
+
+    parts.append(arrow([(mid + 84, gy), (bx - 2, gy)], EMERALD))
+    parts.append(text(604, gy - 9, "< 0.805", size=10.5, weight="600", fill=EMERALD, anchor="middle", mono=True))
+    parts.append(pill(579, gy + 10, 50, 21, "STOP", bg=EMERALD_DIM, stroke=EMERALD, fg="#CCFBF1"))
+
+    parts.append(arrow([(mid, gy + 32), (mid, 348)], AMBER))
+    parts.append(text(mid - 12, 324, "≥ 0.805", size=10.5, weight="600", fill=AMBER, anchor="end", mono=True))
+    parts.append(pill(mid + 12, 309, 124, 21, "DISPLACE / EXPAND", bg=AMBER_DIM, stroke=AMBER, fg="#FDE68A", size=10.5))
+
+    parts.append(f'  <rect x="{mx}" y="350" width="272" height="90" rx="9" fill="{AMBER_DIM}" fill-opacity="0.5" stroke="{AMBER}"/>')
+    parts.append(text(mx + 16, 371, "I · ANCHOR INVERSION", size=11, weight="700", fill=AMBER, mono=True, letter_spacing="0.06em"))
+    parts.append(text(mx + 16, 390, "Name the shared assumption. Ban it.", size=12.5, weight="600", fill=INK))
+    parts.append(text(mx + 16, 409, "Escape valve: if the banned idea still beats", size=11, fill="#D9C9AE"))
+    parts.append(text(mx + 16, 424, "a real rival, keep it and steal one upgrade", size=11, fill="#D9C9AE"))
+
+    # Loop back to the council
+    parts.append(arrow([(mx, 372), (ax + 130, 372), (ax + 130, 327)], AMBER))
+    parts.append(text(ax + 144, 362, "try again, ≤ 2 rounds", size=11, weight="600", fill=AMBER))
+    for ny, op, note in ((409, "R+C", "on EXPAND: outside prior art, fresh council"), (427, "W", "on greenfield: one live wildcard slot")):
+        parts.append(text(ax, ny, op, size=10.5, weight="700", fill=INK, mono=True))
+        parts.append(text(ax + 30, ny, note, size=11, fill=MUTED))
+
+    parts.append(text(bx, 132, "3 · DISTINCT BETS SURVIVE", size=11, weight="700", fill=EMERALD, mono=True, letter_spacing="0.06em"))
+    parts.append(basin_scene(bx, [("Claude", "Snapshots"), ("GPT", "Event ledger"), ("Gemini", "CRDT merge")], [0, 1, 2], EMERALD))
+    parts.append(text(bx + 130, 317, "Three mechanisms, zero edits", size=11.5, weight="600", fill=INK, anchor="middle"))
+    parts.append(arrow([(bx + 130, 325), (bx + 130, 348)], EMERALD))
+
+    parts.append(f'  <rect x="{bx}" y="350" width="260" height="90" rx="9" fill="#102527" stroke="{EMERALD}"/>')
+    parts.append(text(bx + 16, 371, "NORTH-STAR SPLIT", size=11, weight="700", fill=EMERALD, mono=True, letter_spacing="0.06em"))
+    parts.append(text(bx + 244, 371, "never averaged", size=11, fill="#B2DBD6", anchor="end"))
+    parts.append(f'  <line x1="{bx+130}" y1="385" x2="{bx+130}" y2="427" stroke="{EMERALD}" stroke-opacity="0.4"/>')
+    for sx, head, sub in ((bx + 16, "Steal now", "into the core build"), (bx + 146, "Park later", "true rival bets")):
+        parts.append(text(sx, 401, head, size=13.5, weight="700", fill=INK))
+        parts.append(text(sx, 419, sub, size=11, fill="#B2DBD6"))
+
+    # ----- Bottom left: sensor AUC, drawn as distance from chance ----------------
+    py, ph = 472, 300
+    parts.append(f'  <rect x="32" y="{py}" width="440" height="{ph}" rx="10" fill="{PANEL}" stroke="{BORDER}"/>')
+    parts.append(text(48, py + 26, "Only Jev cleanly separates real from cosmetic diversity", size=13.5, weight="700", fill=INK))
+    parts.append(text(48, py + 44, "Held-out AUC, 8 admired vs 8 collapsed sets (reference-32)", size=11, fill=MUTED))
+
+    x0, xw = 202, 200
+    top, step, bottom = py + 88, 45, py + 250
+
+    def auc_x(v: float) -> float:
+        return x0 + v * xw
+
+    for tick in (0.0, 0.5, 1.0):
+        parts.append(f'  <line x1="{auc_x(tick):.1f}" y1="{py+66}" x2="{auc_x(tick):.1f}" y2="{bottom}" stroke="{SUBTLE if tick == 0.5 else BORDER}"/>')
+        parts.append(text(auc_x(tick), bottom + 16, f"{tick:.1f}", size=10.5, fill=MUTED, anchor="middle", mono=True))
+    parts.append(text(auc_x(0.0), bottom + 32, "inverted", size=10.5, fill=MUTED, anchor="middle"))
+    parts.append(text(auc_x(0.5), bottom + 32, "coin flip", size=10.5, fill=MUTED, anchor="middle"))
+    parts.append(text(auc_x(1.0), bottom + 32, "perfect", size=10.5, fill=MUTED, anchor="middle"))
+    parts.append(f'  <circle cx="53" cy="{bottom+28}" r="4" fill="none" stroke="{ROSE}" stroke-width="1.6"/>')
+    parts.append(text(63, bottom + 32, "worst modality", size=10.5, fill=MUTED))
+
+    for i, (name, detail, auc, worst) in enumerate(SWEEP_SENSORS):
+        y = top + i * step
+        win = auc == 1.0
+        col = EMERALD if win else "#94A3B8"
+        parts.append(text(48, y, name, size=12, weight="700" if win else "500", fill=INK))
+        parts.append(text(48, y + 15, detail, size=10, fill=EMERALD if win else MUTED, mono=True))
+        parts.append(f'  <line x1="{auc_x(0.5):.1f}" y1="{y}" x2="{auc_x(auc):.1f}" y2="{y}" stroke="{col}" stroke-width="{4 if win else 3}"/>')
+        parts.append(f'  <circle cx="{auc_x(auc):.1f}" cy="{y}" r="{7 if win else 5.5}" fill="{col}"/>')
+        parts.append(text(456, y + 5, f"{auc:.2f}", size=15 if win else 13, weight="700", fill=EMERALD if win else INK, anchor="end", mono=True))
+        if worst:
+            wx = auc_x(worst[0])
+            parts.append(f'  <circle cx="{wx:.1f}" cy="{y}" r="4.5" fill="{PANEL}" stroke="{ROSE}" stroke-width="1.8"/>')
+            left = worst[0] < 0.25  # keep the note clear of the row label and the coin-flip line
+            parts.append(text(wx + (-5 if left else 5), y + 18, worst[1], size=10.5, fill=ROSE, anchor="start" if left else "end"))
+        if win:
+            parts.append(text(auc_x(1.0) - 5, y + 20, "all four modalities", size=10.5, fill=EMERALD, anchor="end"))
+
+    # ----- Bottom right: gate separation + behavior ----------------------------
+    parts.append(f'  <rect x="488" y="{py}" width="440" height="{ph}" rx="10" fill="{PANEL}" stroke="{BORDER}"/>')
+    parts.append(text(504, py + 26, "One gate leaves good sets alone and catches copies", size=13.5, weight="700", fill=INK))
+    parts.append(text(504, py + 44, "max_collision per set: dot = median, tick = closest call", size=11, fill=MUTED))
+
+    c0, cw = 610, 296
+    cy0, cy1 = py + 74, py + 156
+
+    def col_x(v: float) -> float:
+        return c0 + v * cw
+
+    gx = col_x(SWEEP_GATE)
+    parts.append(f'  <rect x="{c0}" y="{cy0}" width="{gx-c0:.1f}" height="{cy1-cy0}" fill="{EMERALD}" fill-opacity="0.09"/>')
+    parts.append(f'  <rect x="{gx:.1f}" y="{cy0}" width="{c0+cw-gx:.1f}" height="{cy1-cy0}" fill="{ROSE}" fill-opacity="0.13"/>')
+    parts.append(f'  <line x1="{gx:.1f}" y1="{cy0-5}" x2="{gx:.1f}" y2="{cy1}" stroke="{INK}" stroke-width="1.5"/>')
+    parts.append(text(gx, cy0 - 10, "0.805", size=10.5, weight="700", fill=INK, anchor="middle", mono=True))
+    parts.append(text(c0, cy0 - 10, "STOP, zero edits", size=10.5, weight="700", fill=EMERALD, mono=True))
+    for tick in (0.0, 0.5, 1.0):
+        parts.append(text(col_x(tick), cy1 + 15, f"{tick:.1f}", size=10.5, fill=MUTED, anchor="middle", mono=True))
+
+    for y, name, note, d, col in (
+        (cy0 + 22, "Admired", "0/8 false alarms", SWEEP_ADMIRED, EMERALD),
+        (cy0 + 61, "Collapsed", "8/8 caught", SWEEP_COLLAPSED, ROSE),
+    ):
+        mxx, wx = col_x(d["median"]), col_x(d["worst"])
+        parts.append(text(504, y, name, size=12, weight="600", fill=INK))
+        parts.append(text(504, y + 14, note, size=10.5, fill=col))
+        parts.append(f'  <line x1="{mxx:.1f}" y1="{y}" x2="{wx:.1f}" y2="{y}" stroke="{col}" stroke-width="2" stroke-opacity="0.6"/>')
+        parts.append(f'  <line x1="{wx:.1f}" y1="{y-5}" x2="{wx:.1f}" y2="{y+5}" stroke="{col}" stroke-width="2"/>')
+        parts.append(f'  <circle cx="{mxx:.1f}" cy="{y}" r="6" fill="{col}"/>')
+    parts.append(text(col_x(0.175), cy0 + 40, "0.175", size=10.5, weight="700", fill=INK, anchor="middle", mono=True))
+    parts.append(text(col_x(0.76) + 2, cy0 + 40, "0.76", size=10.5, fill=MUTED, anchor="end", mono=True))
+    parts.append(text(col_x(0.975) + 3, cy0 + 50, "0.975", size=10.5, weight="700", fill=INK, anchor="end", mono=True))
+    parts.append(text(col_x(0.87) - 4, cy0 + 78, "0.87", size=10.5, fill=MUTED, mono=True))
+
+    parts.append(text(504, cy1 + 38, "Partial collapse: ranks the copied pair first in 16 of 16 sets", size=11.5, fill=INK))
+
+    # KPI strip: numbers over proportional hairline bars
+    ky = py + 208
+    parts.append(f'  <line x1="504" y1="{ky}" x2="912" y2="{ky}" stroke="{BORDER}"/>')
+    for kx, title, full, stats, slot in (
+        (504, "Clean sets left untouched", 100.0, SWEEP_RESTRAINT, 92),
+        (712, "UI reskin alarms", 14.6, SWEEP_RESKIN, 70),
+    ):
+        parts.append(text(kx, ky + 21, title, size=12, weight="600", fill=INK))
+        for i, (arm, val, label) in enumerate(stats):
+            sx = kx + i * slot
+            col = "#94A3B8" if i == 0 else EMERALD
+            parts.append(text(sx, ky + 45, label, size=17, weight="700", fill=INK if i == 0 else EMERALD, mono=True))
+            parts.append(f'  <rect x="{sx}" y="{ky+53}" width="{slot-14}" height="4" rx="2" fill="{PANEL_ALT}"/>')
+            if val:
+                parts.append(f'  <rect x="{sx}" y="{ky+53}" width="{val/full*(slot-14):.1f}" height="4" rx="2" fill="{col}"/>')
+            parts.append(text(sx, ky + 73, arm, size=10.5, fill=MUTED))
+
+    parts.append(text(32, 792, "Source: evals/REPORT.md §5 (Phases 2 and 3). Proposal names are illustrative. reference-32 is author-built, and its closest calls sit near the gate.", size=10.5, fill=MUTED))
+    return svg_wrap(w, h, "\n".join(parts))
+
+
+def main(argv: List[str]) -> int:
+    """Regenerate every figure, or only those whose filename starts with a given prefix (e.g. `05`)."""
     OUT.mkdir(parents=True, exist_ok=True)
     figs = {
-        "01-mental-model.svg": build_fig1_mental_model(),
-        "02-trigger-geometry.svg": build_fig2_trigger_geometry(),
-        "04-ui-craft-calibration.svg": build_fig4_ui_craft(),
+        "01-mental-model.svg": build_fig1_mental_model,
+        "02-trigger-geometry.svg": build_fig2_trigger_geometry,
+        "04-ui-craft-calibration.svg": build_fig4_ui_craft,
+        "05-entropy-sweep.svg": build_fig5_entropy_sweep,
     }
-    for fname, content in figs.items():
+    selected = {f: b for f, b in figs.items() if not argv or f.startswith(tuple(argv))}
+    if not selected:
+        print(f"no figure matches {argv}; choose from {', '.join(figs)}", file=sys.stderr)
+        return 2
+    for fname, build in selected.items():
+        content = build()
         p = OUT / fname
         p.write_text(content, encoding="utf-8")
         print(f"wrote {p.relative_to(ROOT)} ({len(content):,} bytes)")
@@ -448,4 +704,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))

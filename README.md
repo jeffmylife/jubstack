@@ -98,6 +98,20 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 
 ---
 
+## 4. Breaking Mode Collapse With a Calibrated Sensor
+
+Ask three frontier models for distinct architectures and they frequently return the **same underlying mechanism wearing three different names**. Text embeddings and lexical metrics can't catch that — paraphrases, CSS reskins, and code wrappers look distant in vector space (`0.55–0.62` AUC; embeddings actually **invert to `0.12` AUC on code**).
+
+`entropy-sweep` pairs isolated multi-family councils (`Claude`, `GPT`, `Gemini`) with a pinned System-One structural collapse sensor (`typesafe-ai/jev-1.16.0`, `~$0.0004`/audit) that asks one question across every pair: *same mechanism underneath?*
+
+![Entropy Sweep: Breaking Mode Collapse](assets/figures/05-entropy-sweep.svg)
+
+- **Zero-edit restraint on good sets:** When `max_collision < 0.805`, the gate returns **`STOP`** and makes zero edits (`100%` clean restraint vs. `61%` bare; `0/8` false alarms on `reference-32`).
+- **Targeted Anchor Inversion (`≤ 2` rounds):** When options collide (`≥ 0.805`), name and ban the shared assumption — with an honest escape valve so strong consensus survives while harvesting surgical upgrades from real rivals.
+- **Plain-English North-Star split:** Walk one concrete example across the un-averaged survivors and separate what to *steal now* from rival bets to *park later* (cut UI reskin alarms from `14.6%` bare to **`0.0%`**).
+
+---
+
 ## The 16 Skills
 
 | Skill | Layer | Lines | Bundled Tools | What it owns |

@@ -41,6 +41,8 @@ DEFAULT_BASE_URL = "https://ai-gateway.vercel.sh/v4/ai"
 # so borderline ~0.79 collisions are never erroneously frozen during repair).
 STOP_MAX_COLLISION = 0.805
 PAIR_SUSPECT_THRESHOLD = 0.50
+RECOMMENDED_MAX_ITEMS = 10
+MAX_QUESTIONS_PER_CALL = 60
 
 
 def load_api_key() -> str:
@@ -214,6 +216,20 @@ def _build_state_parts(brief: str, items: List[Dict[str, Any]]) -> List[Dict[str
     return parts
 
 
+def chunk_questions(
+    questions: Dict[str, Any],
+    max_per_call: int = MAX_QUESTIONS_PER_CALL,
+) -> List[Dict[str, Any]]:
+    """Split large question maps into bounded batches so O(N^2) sweeps stay reliable."""
+    if max_per_call <= 0:
+        raise ValueError("max_per_call must be positive")
+    keys = list(questions.keys())
+    return [
+        {k: questions[k] for k in keys[i : i + max_per_call]}
+        for i in range(0, len(keys), max_per_call)
+    ] or [{}]
+
+
 def audit_with_jev(
     *,
     brief: str,
@@ -248,28 +264,42 @@ def audit_with_jev(
         }
 
     url = f"{base_url.rstrip('/')}/decision-model"
-    payload = {"stateParts": _build_state_parts(brief, items), "questions": questions}
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "ai-gateway-protocol-version": "0.0.1",
-            "ai-gateway-auth-method": "api-key",
-            "ai-decision-model-specification-version": "4",
-            "ai-model-id": model,
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:300]
-        raise RuntimeError(f"HTTP {exc.code}: {detail}") from exc
+    state_parts = _build_state_parts(brief, items)
+    batches = chunk_questions(questions, MAX_QUESTIONS_PER_CALL)
+    warnings: List[str] = []
+    if len(ids) > RECOMMENDED_MAX_ITEMS:
+        msg = (
+            f"Large candidate set (n={len(ids)}, {len(questions)} probes across "
+            f"{len(batches)} Jev call(s)); consider pre-shortlisting to <= {RECOMMENDED_MAX_ITEMS} options."
+        )
+        warnings.append(msg)
+        print(f"Warning: {msg}", file=sys.stderr)
 
-    results = body.get("results") or body.get("answers") or {}
+    results: Dict[str, Any] = {}
+    for batch in batches:
+        payload = {"stateParts": state_parts, "questions": batch}
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "ai-gateway-protocol-version": "0.0.1",
+                "ai-gateway-auth-method": "api-key",
+                "ai-decision-model-specification-version": "4",
+                "ai-model-id": model,
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:300]
+            raise RuntimeError(f"HTTP {exc.code}: {detail}") from exc
+        batch_results = body.get("results") or body.get("answers") or {}
+        if isinstance(batch_results, dict):
+            results.update(batch_results)
 
     def true_prob(key: str) -> float:
         entry = results.get(key) or {}
@@ -289,6 +319,9 @@ def audit_with_jev(
     out = decide_from_collisions(ids, pair_probs, anchor_probs=anchor_probs)
     out["model"] = model
     out["anchor_by_option"] = anchor_probs
+    out["batches"] = len(batches)
+    if warnings:
+        out["warnings"] = warnings
     return out
 
 
@@ -321,12 +354,19 @@ def run_self_test() -> int:
     ])
     assert d_exp["verdict"] == "EXPAND" and d_exp["independent_components"] == 1
 
+    # 5. Large-N batching preserves all keys without loss or overlap
+    big_q = {f"q_{i}": {"type": "boolean"} for i in range(135)}
+    batches = chunk_questions(big_q, max_per_call=60)
+    assert len(batches) == 3 and [len(b) for b in batches] == [60, 60, 15]
+    assert set().union(*batches) == set(big_q.keys())
+
     print(json.dumps({
         "schema_version": SCHEMA_VERSION,
         "self_test": "PASS",
         "stop_vendi": d_stop["vendi_jev"],
         "displace_suspects": len(d_disp["suspected_pairs"]),
         "expand_vendi": d_exp["vendi_jev"],
+        "batch_sizes": [len(b) for b in batches],
     }))
     return 0
 
