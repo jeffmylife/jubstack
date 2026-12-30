@@ -536,8 +536,8 @@ def build_fig5_entropy_sweep() -> str:
     mid = mx + 136
 
     parts.append(text(ax, 132, "1 · COUNCIL COLLAPSES", size=11, weight="700", fill=ROSE, mono=True, letter_spacing="0.06em"))
-    parts.append(basin_scene(ax, [("Claude", "Audit journal"), ("GPT", "Event ledger"), ("Gemini", "Change feed")], [1, 1, 1], ROSE))
-    parts.append(text(ax + 130, 317, "All three replay one append-only log", size=11.5, weight="600", fill=INK, anchor="middle"))
+    parts.append(basin_scene(ax, [("Claude", "Momentum"), ("GPT", "Daily streak"), ("Gemini", "Habit chain")], [1, 1, 1], ROSE))
+    parts.append(text(ax + 130, 317, "Skip Tuesday. All three reset to zero.", size=11.5, weight="600", fill=INK, anchor="middle"))
 
     parts.append(text(mx, 132, "2 · AUDIT EVERY PAIR", size=11, weight="700", fill=SKY, mono=True, letter_spacing="0.06em"))
     parts.append(arrow([(ax + 264, 167), (mx - 2, 167)], SKY))
@@ -574,8 +574,8 @@ def build_fig5_entropy_sweep() -> str:
         parts.append(text(ax + 30, ny, note, size=11, fill=MUTED))
 
     parts.append(text(bx, 132, "3 · DISTINCT BETS SURVIVE", size=11, weight="700", fill=EMERALD, mono=True, letter_spacing="0.06em"))
-    parts.append(basin_scene(bx, [("Claude", "Snapshots"), ("GPT", "Event ledger"), ("Gemini", "CRDT merge")], [0, 1, 2], EMERALD))
-    parts.append(text(bx + 130, 317, "Three mechanisms, zero edits", size=11.5, weight="600", fill=INK, anchor="middle"))
+    parts.append(basin_scene(bx, [("Claude", "Gym buddy"), ("GPT", "Daily streak"), ("Gemini", "$5 skip fee")], [0, 1, 2], EMERALD))
+    parts.append(text(bx + 130, 317, "People, pride, money — zero edits", size=11.5, weight="600", fill=INK, anchor="middle"))
     parts.append(arrow([(bx + 130, 325), (bx + 130, 348)], EMERALD))
 
     parts.append(f'  <rect x="{bx}" y="350" width="260" height="90" rx="9" fill="#102527" stroke="{EMERALD}"/>')
@@ -678,7 +678,7 @@ def build_fig5_entropy_sweep() -> str:
                 parts.append(f'  <rect x="{sx}" y="{ky+53}" width="{val/full*(slot-14):.1f}" height="4" rx="2" fill="{col}"/>')
             parts.append(text(sx, ky + 73, arm, size=10.5, fill=MUTED))
 
-    parts.append(text(32, 792, "Source: evals/REPORT.md §5 (Phases 2 and 3). Proposal names are illustrative. reference-32 is author-built, and its closest calls sit near the gate.", size=10.5, fill=MUTED))
+    parts.append(text(32, 792, "Source: evals/REPORT.md §5 (Phases 2 and 3). Example audited live on jev-1.16.0 (0.98 → 0.06). reference-32 is author-built; closest calls sit near the gate.", size=10.5, fill=MUTED))
     return svg_wrap(w, h, "\n".join(parts))
 
 
