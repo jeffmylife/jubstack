@@ -682,6 +682,245 @@ def build_fig5_entropy_sweep() -> str:
     return svg_wrap(w, h, "\n".join(parts))
 
 
+# ---------------------------------------------------------------------------
+# Figure 6: Type-2 collapse, blind OOD validation, and the pre-registered call
+# ---------------------------------------------------------------------------
+# OOD numbers: evals/results/type2_ood_latest.json. Dev AUCs: evals/REPORT.md section 5, Phase 4.
+# Rows: signal, dev AUC (n=16), blind OOD AUC (n=24), outcome note, color.
+TYPE2_AUC = [
+    ("shared_framing", 0.945, 0.965, "held up", EMERALD),
+    ("max_collision", 0.883, 0.924, "but 0/12 reach 0.805", SKY),
+    ("mean(anchor)", 1.000, 0.753, "overfit dev, cut", ROSE),
+    ("min(anchor)", 0.984, 0.642, "overfit dev, cut", ROSE),
+]
+TYPE2_CLICHE_SF = [0.38, 0.47, 0.70, 0.71, 0.72, 0.79, 0.83, 0.84, 0.89, 0.92, 0.93, 0.97]
+TYPE2_DISTINCT_SF = [0.04, 0.06, 0.12, 0.13, 0.14, 0.15, 0.18, 0.19, 0.22, 0.46, 0.62, 0.63]
+TYPE2_GATE = 0.85  # pre-registered
+TYPE2_WARN = 0.70  # chosen after seeing OOD, so diagnostic only
+
+
+def terrain_scene(
+    x: float,
+    cards: List[Tuple[str, ...]],
+    wells: List[Tuple[float, float, float, int]],
+    landings: List[float],
+    empties: List[float],
+    color: str,
+    bowl: Tuple[float, float] | None = None,
+) -> str:
+    """`basin_scene` with a configurable landscape. All x values are offsets from `x`.
+
+    wells: (center, depth, width, power); power 2 is a round basin, 6 a flat-bottomed bowl.
+    landings[i]: where ball i drops. bowl: (left, right) span to tint as one shared framing.
+    """
+    card_y, card_h, card_w, rim, base, r = 146, 42, 82, 214.0, 298, 6.5
+    card_x = [x + 41, x + 130, x + 219]
+
+    def ground(gx: float) -> float:
+        return rim + sum(dep * math.exp(-(abs((gx - x - c) / s) ** p)) for c, dep, s, p in wells)
+
+    out: List[str] = []
+    curve = " L".join(f"{gx:.1f},{ground(gx):.1f}" for gx in [x + i for i in range(261)])
+    out.append(f'  <path d="M{curve} L{x+260:.1f},{base-8} Q{x+260:.1f},{base} {x+252:.1f},{base} L{x+8:.1f},{base} Q{x:.1f},{base} {x:.1f},{base-8} Z" fill="{PANEL_ALT}"/>')
+    if bowl:
+        b0, b1 = x + bowl[0], x + bowl[1]
+        lid = max(ground(b0), ground(b1))
+        span = [b0 + i for i in range(int(b1 - b0) + 1) if ground(b0 + i) >= lid]
+        fill = " L".join(f"{gx:.1f},{ground(gx):.1f}" for gx in span)
+        out.append(f'  <path d="M{fill} Z" fill="{color}" fill-opacity="0.2"/>')
+        out.append(f'  <line x1="{span[0]:.1f}" y1="{lid:.1f}" x2="{span[-1]:.1f}" y2="{lid:.1f}" stroke="{color}" stroke-width="1.2" stroke-dasharray="3 3"/>')
+    out.append(f'  <path d="M{curve}" fill="none" stroke="{SUBTLE}" stroke-width="1.5"/>')
+
+    # Drop each ball straight down until it touches the terrain or an earlier ball.
+    balls: Dict[int, Tuple[float, float]] = {}
+    for i in (0, 2, 1):
+        bx, by = x + landings[i], rim - r
+        while (
+            min(math.hypot(k, by + 0.5 - ground(bx + k)) for k in range(-12, 13)) > r + 1.2
+            and all(math.hypot(bx - qx, by + 0.5 - qy) > 2 * r + 1.5 for qx, qy in balls.values())
+        ):
+            by += 0.5
+        balls[i] = (bx, by)
+
+    for i, lines in enumerate(cards):
+        cx, (bx, by) = card_x[i], balls[i]
+        top = card_y + card_h
+        out.append(f'  <path d="M{cx:.1f},{top} C{cx:.1f},{top+26} {bx:.1f},{top+8} {bx:.1f},{by-r:.1f}" fill="none" stroke="{color}" stroke-width="1.3" stroke-opacity="0.75"/>')
+        out.append(f'  <rect x="{cx-card_w/2:.1f}" y="{card_y}" width="{card_w}" height="{card_h}" rx="7" fill="{BG}" stroke="{BORDER}"/>')
+        for k, line in enumerate(lines):
+            out.append(text(cx, card_y + card_h / 2 + 4 + (k - (len(lines) - 1) / 2) * 14, line, size=11, weight="600", fill=INK, anchor="middle"))
+    for i in range(3):
+        bx, by = balls[i]
+        out.append(f'  <circle cx="{bx:.1f}" cy="{by:.1f}" r="{r}" fill="{color}"/>')
+    for c in empties:
+        out.append(text(x + c, ground(x + c) + 18, "empty", size=10, fill=MUTED, anchor="middle"))
+    return "\n".join(out)
+
+
+def beeswarm(values: List[float], step: float) -> List[Tuple[float, int]]:
+    """Assign each value the smallest vertical lane (0, -1, 1, -2, ...) that avoids a neighbor within `step`."""
+    placed: List[Tuple[float, int]] = []
+    for v in sorted(values):
+        lane = next(k for k in (0, -1, 1, -2, 2) if all(q != k or v - u >= step for u, q in placed))
+        placed.append((v, lane))
+    return placed
+
+
+def build_fig6_type2_collapse() -> str:
+    w, h = 960, 888
+    parts: List[str] = []
+
+    parts.append(text(32, 40, "ENTROPY SWEEP · TYPE-2 COLLAPSE", size=11, weight="700", fill=EMERALD, mono=True, letter_spacing="0.1em"))
+    parts.append(text(32, 65, "Two Kinds of Mode Collapse, and the One That Slips Past Clone Checks", size=20, weight="700", fill=INK))
+    parts.append(text(32, 87, "Comparing pairs catches copies. It takes one question about the whole set to catch options that all share the same assumption.", size=12.5, fill=MUTED))
+
+    # ----- Top panel: three geometries ------------------------------------------
+    parts.append(f'  <rect x="32" y="106" width="896" height="340" rx="10" fill="{PANEL}" stroke="{BORDER}"/>')
+    ax, mx, bx = 52, 350, 648
+    parts.append(f'  <rect x="{mx-15}" y="113" width="290" height="326" rx="9" fill="{AMBER_DIM}" fill-opacity="0.32" stroke="{AMBER}" stroke-opacity="0.55"/>')
+
+    three_basins = [(41, 40.0, 17.0, 2), (130, 66.0, 28.0, 2), (219, 40.0, 17.0, 2)]
+    deep_basins = [(41, 62.0, 24.0, 2), (130, 62.0, 24.0, 2), (219, 62.0, 24.0, 2)]
+    one_bowl = [(22, 58.0, 11.0, 2), (238, 58.0, 11.0, 2), (130, 25.0, 74.0, 8), (88, 9.0, 11.0, 2), (130, 9.0, 11.0, 2), (172, 9.0, 11.0, 2)]
+
+    parts.append(text(ax, 132, "TYPE 1 · CLONES IN DISGUISE", size=11, weight="700", fill=ROSE, mono=True, letter_spacing="0.06em"))
+    parts.append(terrain_scene(ax, [("Momentum",), ("Daily", "streak"), ("Habit", "chain")], three_basins, [122, 130, 138], [41, 219], ROSE))
+    parts.append(text(ax + 130, 321, "Skip Tuesday. All three reset to zero.", size=11.5, weight="600", fill=INK, anchor="middle"))
+
+    parts.append(text(mx, 132, "TYPE 2 · NEIGHBORING CLICHÉS", size=11, weight="700", fill=AMBER, mono=True, letter_spacing="0.06em"))
+    parts.append(pill(mx + 222, 119, 38, 18, "NEW", bg=AMBER, stroke=AMBER, fg=BG, size=10))
+    parts.append(terrain_scene(mx, [("Loading", "spinner"), ("Skeleton", "screen"), ("Progress", "bar")], one_bowl, [88, 130, 172], [22, 238], AMBER, bowl=(48, 212)))
+    parts.append(text(mx + 130, 277, "one shared bowl: mask the wait", size=10.5, weight="600", fill="#FDE68A", anchor="middle"))
+    parts.append(text(mx + 130, 321, "Still slow. Now with animation.", size=11.5, weight="600", fill=INK, anchor="middle"))
+
+    parts.append(text(bx, 132, "REAL STRUCTURAL SPREAD", size=11, weight="700", fill=EMERALD, mono=True, letter_spacing="0.06em"))
+    parts.append(terrain_scene(bx, [("Fix the", "query"), ("Skeleton", "screen"), ("Preload", "it")], deep_basins, [41, 130, 219], [], EMERALD))
+    parts.append(text(bx + 130, 321, "Fix it, fake it, or start early.", size=11.5, weight="600", fill=INK, anchor="middle"))
+
+    # Telemetry: the same three rows in every column, so values compare across
+    rose = dict(bg=ROSE_DIM, stroke=ROSE, fg="#FECDD3", size=10.5)
+    amber = dict(bg=AMBER_DIM, stroke=AMBER, fg="#FDE68A", size=10.5)
+    green = dict(bg=EMERALD_DIM, stroke=EMERALD, fg="#CCFBF1", size=10.5)
+    plain = dict(bg=BG, stroke=SUBTLE, fg=INK, size=10.5)
+    r1, r2, r3, pw = 338, 366, 406, 142
+    for cx in (ax, mx, bx):
+        parts.append(f'  <line x1="{cx}" y1="{r3-9}" x2="{cx+260}" y2="{r3-9}" stroke="{BORDER if cx != mx else AMBER}" stroke-opacity="{1 if cx != mx else 0.35}"/>')
+
+    parts.append(pill(ax, r1, pw, 22, "max_collision 0.98", **rose))
+    parts.append(text(ax + pw + 10, r1 + 15, "over the 0.805 gate", size=11, fill=ROSE))
+    parts.append(text(ax, r2 + 15, "Copies need only the pairwise check.", size=11, fill=MUTED))
+    parts.append(pill(ax, r3, 64, 22, "EXPAND", **rose))
+    parts.append(text(ax + 74, r3 + 15, "caught, sent back for new ideas", size=11, fill=INK))
+
+    parts.append(pill(mx, r1, pw, 22, "max_collision 0.39", **plain))
+    parts.append(text(mx + pw + 10, r1 + 15, "slips under 0.805", size=11, fill="#D9C9AE"))
+    parts.append(pill(mx, r2, pw, 22, "shared_framing 0.99", **amber))
+    parts.append(text(mx + pw + 10, r2 + 15, "caught, 1 question", size=11, weight="600", fill=AMBER))
+    parts.append(pill(mx, r3, 50, 22, "STOP", **plain))
+    parts.append(text(mx + 60, r3 + 15, "+", size=12, weight="600", fill="#D9C9AE", anchor="middle"))
+    parts.append(pill(mx + 70, r3, 122, 22, "framing_warning", **amber))
+    parts.append(text(mx + 202, r3 + 15, "flag only", size=11, fill="#D9C9AE"))
+
+    parts.append(pill(bx, r1, pw, 22, "max_collision 0.04", **green))
+    parts.append(text(bx + pw + 10, r1 + 15, "far under 0.805", size=11, fill=MUTED))
+    parts.append(pill(bx, r2, pw, 22, "shared_framing 0.11", **green))
+    parts.append(text(bx + pw + 10, r2 + 15, "three real levers", size=11, fill=MUTED))
+    parts.append(pill(bx, r3, 50, 22, "STOP", **green))
+    parts.append(text(bx + 60, r3 + 15, "zero edits", size=11, fill=INK))
+
+    # ----- Bottom band ------------------------------------------------------------
+    parts.append(text(32, 473, "WHY PRE-REGISTRATION MATTERS · DEV (16) → BLIND OOD (24)", size=11, weight="700", fill=SKY, mono=True, letter_spacing="0.1em"))
+    py, ph = 486, 370
+
+    # Left: slope chart, dev AUC to blind OOD AUC
+    parts.append(f'  <rect x="32" y="{py}" width="440" height="{ph}" rx="10" fill="{PANEL}" stroke="{BORDER}"/>')
+    parts.append(text(48, py + 26, "The best scores on our own cases fell apart on blind ones", size=13.5, weight="700", fill=INK))
+    parts.append(text(48, py + 44, "AUC at telling Type-2 sets from distinct sets", size=11, fill=MUTED))
+    sx0, sx1, sy0, sy1 = 196, 318, py + 104, py + 304
+
+    def auc_y(v: float) -> float:
+        return sy1 - (v - 0.5) / 0.5 * (sy1 - sy0)
+
+    parts.append(f'  <rect x="{sx0}" y="{auc_y(1.0):.1f}" width="{sx1-sx0}" height="{auc_y(0.9)-auc_y(1.0):.1f}" fill="{EMERALD}" fill-opacity="0.1"/>')
+    for tick, label in ((0.75, "0.75"), (0.5, "0.50 coin flip")):
+        parts.append(f'  <line x1="{sx0}" y1="{auc_y(tick):.1f}" x2="{sx1}" y2="{auc_y(tick):.1f}" stroke="{BORDER}"/>')
+        parts.append(text(sx0 - 12, auc_y(tick) + 4, label, size=10.5, fill=MUTED, anchor="end", mono=True))
+    for sx, head, sub in ((sx0, "DEV · 16", "we wrote these"), (sx1, "BLIND OOD · 24", "two other models")):
+        parts.append(f'  <line x1="{sx}" y1="{sy0-6}" x2="{sx}" y2="{sy1}" stroke="{SUBTLE}"/>')
+        parts.append(text(sx, py + 74, head, size=10.5, weight="700", fill=INK, anchor="middle", mono=True))
+        parts.append(text(sx, py + 88, sub, size=10.5, fill=MUTED, anchor="middle"))
+
+    dev_nudge = {"mean(anchor)": -4, "min(anchor)": 4, "shared_framing": 3}  # px, keeps 14px between labels
+    for name, dev, ood, note, col in reversed(TYPE2_AUC):
+        y0, y1, win = auc_y(dev), auc_y(ood), name == "shared_framing"
+        parts.append(f'  <line x1="{sx0}" y1="{y0:.1f}" x2="{sx1}" y2="{y1:.1f}" stroke="{col}" stroke-width="{3.5 if win else 2}"/>')
+        for px, vy in ((sx0, y0), (sx1, y1)):
+            parts.append(f'  <circle cx="{px}" cy="{vy:.1f}" r="{5.5 if win else 4.5}" fill="{col}" stroke="{PANEL}" stroke-width="1.5"/>')
+        parts.append(text(sx0 - 12, y0 + 4 + dev_nudge.get(name, 0), f"{name} {dev:.3f}", size=10.5, weight="700" if win else "400", fill=col if win else INK, anchor="end", mono=True))
+        parts.append(text(sx1 + 12, y1 + 5, f"{ood:.3f}", size=14, weight="700", fill=col, mono=True))
+        parts.append(text(sx1 + 62, y1 + 5, f"{ood-dev:+.3f}".replace("-", "−"), size=10.5, fill=MUTED, mono=True))
+        parts.append(text(sx1 + 12, y1 + (-11 if win else 20), note, size=11, weight="600" if win else "400", fill=col if win else INK))
+    parts.append(f'  <rect x="48" y="{py+323}" width="10" height="10" rx="2" fill="{EMERALD}" fill-opacity="0.25"/>')
+    parts.append(text(64, py + 332, "Pre-registered bar: AUC ≥ 0.90", size=11, fill=MUTED))
+    parts.append(text(48, py + 352, "Why anchors failed: good textbook sets look like clichés too.", size=11.5, fill=INK))
+
+    # Right: every blind set, one dot each
+    parts.append(f'  <rect x="488" y="{py}" width="440" height="{ph}" rx="10" fill="{PANEL}" stroke="{BORDER}"/>')
+    parts.append(text(504, py + 26, "The signal is real, but our frozen gate missed its bar", size=13.5, weight="700", fill=INK))
+    parts.append(text(504, py + 44, "shared_framing per blind set: one dot each, 12 + 12", size=11, fill=MUTED))
+    c0, cw, cy0, cy1 = 610, 296, py + 78, py + 194
+
+    def sf_x(v: float) -> float:
+        return c0 + v * cw
+
+    gate, warn, neg_max = sf_x(TYPE2_GATE), sf_x(TYPE2_WARN), sf_x(max(TYPE2_DISTINCT_SF))
+    parts.append(f'  <rect x="{c0}" y="{cy0}" width="{cw}" height="{cy1-cy0}" fill="{PANEL_ALT}" fill-opacity="0.7"/>')
+    parts.append(f'  <rect x="{neg_max:.1f}" y="{cy0}" width="{warn-neg_max:.1f}" height="{cy1-cy0}" fill="{AMBER}" fill-opacity="0.2"/>')
+    parts.append(f'  <line x1="{warn:.1f}" y1="{cy0}" x2="{warn:.1f}" y2="{cy1}" stroke="{AMBER}" stroke-width="1.5" stroke-dasharray="4 3"/>')
+    parts.append(f'  <line x1="{gate:.1f}" y1="{cy0-5}" x2="{gate:.1f}" y2="{cy1}" stroke="{INK}" stroke-width="1.5"/>')
+    parts.append(text(912, cy0 - 10, "0.85 pre-registered", size=10.5, weight="700", fill=INK, anchor="end", mono=True))
+    for tick in (0.0, 0.5, 1.0):
+        parts.append(text(sf_x(tick), cy1 + 15, f"{tick:.1f}", size=10.5, fill=MUTED, anchor="middle", mono=True))
+    parts.append(text((neg_max + warn) / 2, cy1 + 15, "gap", size=10.5, weight="700", fill=AMBER, anchor="middle"))
+
+    dr = 4.3
+    for cy, name, note, vals, col in (
+        (cy0 + 30, "Type-2 clichés", "10/12 at ≥ 0.70", TYPE2_CLICHE_SF, AMBER),
+        (cy0 + 78, "Distinct sets", "12/12 at ≤ 0.63", TYPE2_DISTINCT_SF, EMERALD),
+    ):
+        parts.append(text(504, cy, name, size=12, weight="600", fill=INK))
+        parts.append(text(504, cy + 14, note, size=10.5, fill=col))
+        for v, lane in beeswarm(vals, 2 * dr / cw):
+            parts.append(f'  <circle cx="{sf_x(v):.1f}" cy="{cy + lane * 2 * dr:.1f}" r="{dr}" fill="{col}" stroke="{PANEL}" stroke-width="0.8"/>')
+    parts.append(text(sf_x(0.165), cy0 + 107, "median 0.165", size=10.5, fill=MUTED, anchor="middle"))
+    parts.append(text(neg_max - 5, cy0 + 107, "closest 0.63", size=10.5, fill=MUTED, anchor="end"))
+
+    for ty, val, col, head, sub in (
+        (py + 232, "0.85", INK, "Set in advance: 4/12 caught, bar was 75%", "0/12 false alarms, but too few caught to override STOP"),
+        (py + 268, "0.70", AMBER, "Seen afterward: 10/12 caught, 0/12 false alarms", "Fit to these 24 sets, so it ships as a warning only"),
+    ):
+        parts.append(text(504, ty + 5, val, size=15, weight="700", fill=col, mono=True))
+        parts.append(text(552, ty, head, size=11.5, weight="600", fill=INK))
+        parts.append(text(552, ty + 15, sub, size=11, fill=MUTED))
+
+    ky = py + 296
+    parts.append(f'  <line x1="504" y1="{ky}" x2="912" y2="{ky}" stroke="{BORDER}"/>')
+    for kx, val, l1, l2 in (
+        (504, "0 / 12", "false alarms, incl. 11", "hard textbook controls"),
+        (648, "$0", "extra cost: 1 boolean", "in the same Jev call"),
+        (788, "Diagnostic", "non-gating until the", "next OOD check"),
+    ):
+        parts.append(text(kx, ky + 26, val, size=17, weight="700", fill=EMERALD, mono=True))
+        parts.append(text(kx, ky + 44, l1, size=10.5, fill=MUTED))
+        parts.append(text(kx, ky + 58, l2, size=10.5, fill=MUTED))
+
+    parts.append(text(32, 875, "Source: evals/datasets/entropy_sweep_type2_ood.json & evals/results/type2_ood_latest.json (jev-1.16.0). 24 blind OOD cases by Opus 5.6 + GPT-6.3 Astra. Dev: REPORT.md §5.", size=10.5, fill=MUTED))
+    return svg_wrap(w, h, "\n".join(parts))
+
+
+# ===== END drop-in ==========================================================
+
+
 def main(argv: List[str]) -> int:
     """Regenerate every figure, or only those whose filename starts with a given prefix (e.g. `05`)."""
     OUT.mkdir(parents=True, exist_ok=True)
@@ -690,6 +929,7 @@ def main(argv: List[str]) -> int:
         "02-trigger-geometry.svg": build_fig2_trigger_geometry,
         "04-ui-craft-calibration.svg": build_fig4_ui_craft,
         "05-entropy-sweep.svg": build_fig5_entropy_sweep,
+        "06-type2-collapse.svg": build_fig6_type2_collapse,
     }
     selected = {f: b for f, b in figs.items() if not argv or f.startswith(tuple(argv))}
     if not selected:

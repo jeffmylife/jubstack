@@ -180,6 +180,8 @@ Modeled directly on `ui-craft`'s `reference-61` methodology: curated 32 paired 4
 
 ### Phase 4 — Type-2 "Neighboring Clichés" Blind OOD Probe (`n = 24`, committed in `evals/datasets/entropy_sweep_type2_ood.json`)
 
+![Type-2 Collapse & Blind OOD Validation](../assets/figures/06-type2-collapse.svg)
+
 Prompted by observing that `Loading spinner / Skeleton screen / Progress bar` stayed below the `0.805` pairwise clone gate (`0.39–0.71`) despite sharing one unchallenged framing (*"the user still waits"*), we tested three candidate Type-2 detectors on a **16-case author `dev` split** and then evaluated frozen pre-registered rules on **24 blind OOD cases** independently authored by `claude-opus-5-6` (12) and `gpt-6.3-astra` (12) with all `dev` topics banned (`12` Type-2 cliché sets vs. `12` distinct sets, including `11` hard textbook-engineering controls):
 
 | Signal | `dev` AUC (`n = 16`) | **Blind OOD AUC (`n = 24`)** | Outcome |
