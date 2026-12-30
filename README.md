@@ -102,13 +102,14 @@ Some defects are too local for page-level metrics: a chart curve that peaks abov
 
 Ask three frontier models for distinct architectures and they frequently return the **same underlying mechanism wearing three different names**. Text embeddings and lexical metrics can't catch that — paraphrases, CSS reskins, and code wrappers look distant in vector space (`0.55–0.62` AUC; embeddings actually **invert to `0.12` AUC on code**).
 
-`entropy-sweep` pairs isolated multi-family councils (`Claude`, `GPT`, `Gemini`) with a pinned System-One structural collapse sensor (`typesafe-ai/jev-1.16.0`, `~$0.0004`/audit) that asks one question across every pair: *same mechanism underneath?*
+`entropy-sweep` pairs isolated multi-family councils (`Claude`, `GPT`, `Gemini`) with a pinned System-One structural collapse sensor (`typesafe-ai/jev-1.16.0`, `~$0.0004`/audit) that checks every pair for copies (*same mechanism underneath?*) plus a `$0` whole-set `shared_framing` probe for **Type-2 neighboring clichés** (distinct mechanisms trapped inside one unchallenged assumption).
 
-![Entropy Sweep: Breaking Mode Collapse](assets/figures/05-entropy-sweep.svg)
+![Entropy Sweep: Type-1 Clones, Type-2 Neighboring Clichés, and Blind OOD Validation](assets/figures/05-entropy-sweep.svg)
 
 - **Zero-edit restraint on good sets:** When `max_collision < 0.805`, the gate returns **`STOP`** and makes zero edits (`100%` clean restraint vs. `61%` bare; `0/8` false alarms on `reference-32`).
-- **Targeted Anchor Inversion (`≤ 2` rounds):** When options collide (`≥ 0.805`), name and ban the shared assumption — with an honest escape valve so strong consensus survives while harvesting surgical upgrades from real rivals.
-- **Plain-English North-Star split:** Walk one concrete example across the un-averaged survivors and separate what to *steal now* from rival bets to *park later* (cut UI reskin alarms from `14.6%` bare to **`0.0%`**).
+- **Targeted Anchor Inversion (`≤ 2` rounds):** When pairs collide (`≥ 0.805`), name and ban the shared assumption — with an honest escape valve so strong consensus survives while harvesting surgical upgrades from real rivals.
+- **Type-2 neighboring-cliché telemetry (`$0` extra tokens):** On **24 blind OOD cases** authored by Opus 5.6 + GPT-6.3 Astra ([`entropy_sweep_type2_ood.json`](evals/datasets/entropy_sweep_type2_ood.json)), our best dev anchor heuristics collapsed (`1.000 → 0.753` / `0.984 → 0.642` AUC) and were cut, while `shared_framing` held at **`0.965` AUC** (`0/12` false alarms). Because the pre-registered `0.85` gate caught `4/12`, it ships strictly as a non-gating `framing_warning` (`≥ 0.70`, `10/12` seen afterward) — full 24-dot breakdown in [`evals/REPORT.md`](evals/REPORT.md) (Fig 06).
+- **Plain-English North-Star split:** Walk one concrete example across the un-averaged survivors and separate what to *steal now* from rival bets to *park later* (mixed-model council cut UI reskin alarms from `14.6%` bare to **`0.0%`**).
 
 ---
 
@@ -138,7 +139,7 @@ Ask three frontier models for distinct architectures and they frequently return 
 
 ## Reproducing the Numbers & Figures
 
-Most results can be reproduced from source. The exception is `entropy-sweep`: its runner and `reference-32` dataset are not in this repo, so treat those numbers as reported, not reproducible.
+Most results can be reproduced from source. For `entropy-sweep`, the `reference-32` dataset and earlier runner are not in this repo (treat those Phase 1–3 numbers as reported), while the 24-case blind Type-2 OOD dataset ([`entropy_sweep_type2_ood.json`](evals/datasets/entropy_sweep_type2_ood.json)) and scored results ([`type2_ood_latest.json`](evals/results/type2_ood_latest.json)) are committed here.
 
 ```bash
 # 1. Validate all 17 skills, manifests, and bundled tools ($0)
