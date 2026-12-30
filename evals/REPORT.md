@@ -178,6 +178,19 @@ Modeled directly on `ui-craft`'s `reference-61` methodology: curated 32 paired 4
   - **Actionable design fix shipped in `v2`:** We deleted the falsified 1,000-line heuristic/seed script, kept Jev strictly as the calibrated **`STOP` gate (`max_collision < 0.805`) + ranked culprit diagnostic (`>= 0.50`, never hard-freezing borderline pairs)**, and paired it with un-frozen Anchor Inversion (`I`) + Ground/Council (`R`/`C`) operators.
   - **Honest caveats:** `reference-32` was author-constructed with 4-of-4 total collapse sets (thin margin `0.76` max Admired vs. `0.87` min Collapsed; reversing option order flipped 1 borderline Code set to `0.87`), and Part 2 used the same Jev sensor to guide and grade (non-Jev embedding Vendi barely moved `+0.01..+0.03`). In a separate `$6.35` v2 pilot on ALK, **Exp 4** (`claude-opus-5.5` identical twins on 6 open design questions) independently corroborated Jev's advantage over embeddings: real 2026 news beat a topic-matched placebo by `+0.15 [+0.03, +0.28]` on Jev displacement (`0.50` vs. `0.35`, 5/6 wins) while `text-embedding-3-small` saw `-0.002` (`0.238` vs. `0.239`).
 
+### Phase 4 — Type-2 "Neighboring Clichés" Blind OOD Probe (`n = 24`, committed in `evals/datasets/entropy_sweep_type2_ood.json`)
+
+Prompted by observing that `Loading spinner / Skeleton screen / Progress bar` stayed below the `0.805` pairwise clone gate (`0.39–0.71`) despite sharing one unchallenged framing (*"the user still waits"*), we tested three candidate Type-2 detectors on a **16-case author `dev` split** and then evaluated frozen pre-registered rules on **24 blind OOD cases** independently authored by `claude-opus-5-6` (12) and `gpt-6.3-astra` (12) with all `dev` topics banned (`12` Type-2 cliché sets vs. `12` distinct sets, including `11` hard textbook-engineering controls):
+
+| Signal | `dev` AUC (`n = 16`) | **Blind OOD AUC (`n = 24`)** | Outcome |
+| --- | ---: | ---: | --- |
+| `max_collision` (current `0.805` gate) | 0.883 | 0.924 | `0/12` caught at `0.805` (Type-2 sits at `0.07–0.72`) |
+| `min(anchor_by_option)` | 0.984 | **0.642** | **Falsified / overfit `dev`** (`0/12` at `≥ 0.85`; cut) |
+| `mean(anchor_by_option)` | 1.000 | **0.753** | **Falsified / overfit `dev`** |
+| **`shared_framing` (1-Q `$0` set probe)** | 0.945 | **0.965** | **Held up cleanly** (`12/12` neg `≤ 0.63`, median `0.165`) |
+
+- **Pre-registered verdict:** Our frozen `0.85` gate hit `4/12` (`33%`) recall with `0/12` false alarms — below the pre-registered `≥ 75%` promotion bar — so `shared_framing` is shipped in `entropy_sweep.py` strictly as a **non-gating diagnostic (`shared_framing` + `framing_warning` at `≥ 0.70`)** rather than overriding `STOP`. *(Post-hoc note: OOD negatives peaked at `0.63` while `10/12` Type-2 sets scored `0.70–0.97`, leaving a clean `0.63–0.70` gap to validate on a future held-out split before any gate change.)*
+
 ---
 
 ## 6. Stage-2 Deterministic Lift: `ui-craft` Component Geometry

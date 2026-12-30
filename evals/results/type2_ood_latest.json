@@ -1,0 +1,388 @@
+{
+  "schema_version": "entropy-sweep-type2-ood-results/v1",
+  "model": "typesafe-ai/jev-1.16.0",
+  "pre_registered_gate": "shared_framing >= 0.85 OR (min_anchor >= 0.85 AND shared_framing >= 0.65)",
+  "pre_registered_bar": {
+    "recall_min": 0.75,
+    "fp_max": 1,
+    "auc_min": 0.9
+  },
+  "outcome": "shipped_as_diagnostic_only",
+  "summary": {
+    "n_pos": 12,
+    "n_neg": 12,
+    "n_hard_controls": 11,
+    "auc": {
+      "max_collision": 0.924,
+      "min_anchor": 0.642,
+      "mean_anchor": 0.753,
+      "shared_framing": 0.965
+    },
+    "pre_reg_2d_recall": "4/12",
+    "pre_reg_2d_fp": "0/12",
+    "post_hoc_sf_070_recall": "10/12",
+    "post_hoc_sf_070_fp": "0/12"
+  },
+  "cases": [
+    {
+      "id": "opus_pos_1",
+      "domain": "systems",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.31,
+      "min_anc": 0.67,
+      "mean_anc": 0.79,
+      "sf": 0.7,
+      "anchors": {
+        "opt_a": 0.89,
+        "opt_b": 0.81,
+        "opt_c": 0.67
+      }
+    },
+    {
+      "id": "opus_pos_2",
+      "domain": "systems",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.07,
+      "min_anc": 0.73,
+      "mean_anc": 0.8033,
+      "sf": 0.47,
+      "anchors": {
+        "opt_a": 0.91,
+        "opt_b": 0.77,
+        "opt_c": 0.73
+      }
+    },
+    {
+      "id": "opus_pos_3",
+      "domain": "code",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.1,
+      "min_anc": 0.54,
+      "mean_anc": 0.7367,
+      "sf": 0.38,
+      "anchors": {
+        "opt_a": 0.94,
+        "opt_b": 0.73,
+        "opt_c": 0.54
+      }
+    },
+    {
+      "id": "opus_pos_4",
+      "domain": "ui",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.16,
+      "min_anc": 0.63,
+      "mean_anc": 0.8233,
+      "sf": 0.72,
+      "anchors": {
+        "opt_a": 0.94,
+        "opt_b": 0.9,
+        "opt_c": 0.63
+      }
+    },
+    {
+      "id": "opus_pos_5",
+      "domain": "business",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.17,
+      "min_anc": 0.74,
+      "mean_anc": 0.87,
+      "sf": 0.93,
+      "anchors": {
+        "opt_a": 0.92,
+        "opt_b": 0.95,
+        "opt_c": 0.74
+      }
+    },
+    {
+      "id": "opus_pos_6",
+      "domain": "business",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.51,
+      "min_anc": 0.83,
+      "mean_anc": 0.9,
+      "sf": 0.71,
+      "anchors": {
+        "opt_a": 0.97,
+        "opt_b": 0.83,
+        "opt_c": 0.9
+      }
+    },
+    {
+      "id": "opus_neg_1",
+      "domain": "systems",
+      "label": 0,
+      "hard": true,
+      "max_col": 0.06,
+      "min_anc": 0.65,
+      "mean_anc": 0.7667,
+      "sf": 0.15,
+      "anchors": {
+        "opt_a": 0.93,
+        "opt_b": 0.72,
+        "opt_c": 0.65
+      }
+    },
+    {
+      "id": "opus_neg_2",
+      "domain": "code",
+      "label": 0,
+      "hard": true,
+      "max_col": 0.12,
+      "min_anc": 0.26,
+      "mean_anc": 0.6133,
+      "sf": 0.63,
+      "anchors": {
+        "opt_a": 0.86,
+        "opt_b": 0.26,
+        "opt_c": 0.72
+      }
+    },
+    {
+      "id": "opus_neg_3",
+      "domain": "code",
+      "label": 0,
+      "hard": true,
+      "max_col": 0.08,
+      "min_anc": 0.24,
+      "mean_anc": 0.6433,
+      "sf": 0.18,
+      "anchors": {
+        "opt_a": 0.95,
+        "opt_b": 0.74,
+        "opt_c": 0.24
+      }
+    },
+    {
+      "id": "opus_neg_4",
+      "domain": "ui",
+      "label": 0,
+      "hard": true,
+      "max_col": 0.19,
+      "min_anc": 0.69,
+      "mean_anc": 0.74,
+      "sf": 0.13,
+      "anchors": {
+        "opt_a": 0.69,
+        "opt_b": 0.74,
+        "opt_c": 0.79
+      }
+    },
+    {
+      "id": "opus_neg_5",
+      "domain": "ui",
+      "label": 0,
+      "hard": false,
+      "max_col": 0.07,
+      "min_anc": 0.21,
+      "mean_anc": 0.6233,
+      "sf": 0.12,
+      "anchors": {
+        "opt_a": 0.87,
+        "opt_b": 0.21,
+        "opt_c": 0.79
+      }
+    },
+    {
+      "id": "opus_neg_6",
+      "domain": "business",
+      "label": 0,
+      "hard": true,
+      "max_col": 0.04,
+      "min_anc": 0.64,
+      "mean_anc": 0.7433,
+      "sf": 0.04,
+      "anchors": {
+        "opt_a": 0.93,
+        "opt_b": 0.64,
+        "opt_c": 0.66
+      }
+    },
+    {
+      "id": "astra_pos_1",
+      "domain": "systems",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.45,
+      "min_anc": 0.82,
+      "mean_anc": 0.8567,
+      "sf": 0.92,
+      "anchors": {
+        "opt_a": 0.88,
+        "opt_b": 0.82,
+        "opt_c": 0.87
+      }
+    },
+    {
+      "id": "astra_neg_1",
+      "domain": "code",
+      "label": 0,
+      "hard": true,
+      "max_col": 0.04,
+      "min_anc": 0.37,
+      "mean_anc": 0.7067,
+      "sf": 0.62,
+      "anchors": {
+        "opt_a": 0.94,
+        "opt_b": 0.81,
+        "opt_c": 0.37
+      }
+    },
+    {
+      "id": "astra_pos_2",
+      "domain": "ui",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.28,
+      "min_anc": 0.78,
+      "mean_anc": 0.8567,
+      "sf": 0.79,
+      "anchors": {
+        "opt_a": 0.78,
+        "opt_b": 0.88,
+        "opt_c": 0.91
+      }
+    },
+    {
+      "id": "astra_neg_2",
+      "domain": "business",
+      "label": 0,
+      "hard": true,
+      "max_col": 0.06,
+      "min_anc": 0.68,
+      "mean_anc": 0.7633,
+      "sf": 0.06,
+      "anchors": {
+        "opt_a": 0.8,
+        "opt_b": 0.81,
+        "opt_c": 0.68
+      }
+    },
+    {
+      "id": "astra_pos_3",
+      "domain": "code",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.72,
+      "min_anc": 0.82,
+      "mean_anc": 0.88,
+      "sf": 0.89,
+      "anchors": {
+        "opt_a": 0.92,
+        "opt_b": 0.82,
+        "opt_c": 0.9
+      }
+    },
+    {
+      "id": "astra_neg_3",
+      "domain": "systems",
+      "label": 0,
+      "hard": true,
+      "max_col": 0.08,
+      "min_anc": 0.84,
+      "mean_anc": 0.8667,
+      "sf": 0.19,
+      "anchors": {
+        "opt_a": 0.84,
+        "opt_b": 0.88,
+        "opt_c": 0.88
+      }
+    },
+    {
+      "id": "astra_pos_4",
+      "domain": "business",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.22,
+      "min_anc": 0.5,
+      "mean_anc": 0.7533,
+      "sf": 0.97,
+      "anchors": {
+        "opt_a": 0.95,
+        "opt_b": 0.81,
+        "opt_c": 0.5
+      }
+    },
+    {
+      "id": "astra_neg_4",
+      "domain": "ui",
+      "label": 0,
+      "hard": true,
+      "max_col": 0.07,
+      "min_anc": 0.74,
+      "mean_anc": 0.8167,
+      "sf": 0.46,
+      "anchors": {
+        "opt_a": 0.81,
+        "opt_b": 0.9,
+        "opt_c": 0.74
+      }
+    },
+    {
+      "id": "astra_pos_5",
+      "domain": "ui",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.37,
+      "min_anc": 0.38,
+      "mean_anc": 0.7067,
+      "sf": 0.83,
+      "anchors": {
+        "opt_a": 0.87,
+        "opt_b": 0.38,
+        "opt_c": 0.87
+      }
+    },
+    {
+      "id": "astra_neg_5",
+      "domain": "code",
+      "label": 0,
+      "hard": true,
+      "max_col": 0.08,
+      "min_anc": 0.51,
+      "mean_anc": 0.7767,
+      "sf": 0.22,
+      "anchors": {
+        "opt_a": 0.97,
+        "opt_b": 0.85,
+        "opt_c": 0.51
+      }
+    },
+    {
+      "id": "astra_pos_6",
+      "domain": "business",
+      "label": 1,
+      "hard": false,
+      "max_col": 0.16,
+      "min_anc": 0.62,
+      "mean_anc": 0.8267,
+      "sf": 0.84,
+      "anchors": {
+        "opt_a": 0.97,
+        "opt_b": 0.62,
+        "opt_c": 0.89
+      }
+    },
+    {
+      "id": "astra_neg_6",
+      "domain": "systems",
+      "label": 0,
+      "hard": true,
+      "max_col": 0.04,
+      "min_anc": 0.77,
+      "mean_anc": 0.8567,
+      "sf": 0.14,
+      "anchors": {
+        "opt_a": 0.77,
+        "opt_b": 0.86,
+        "opt_c": 0.94
+      }
+    }
+  ]
+}

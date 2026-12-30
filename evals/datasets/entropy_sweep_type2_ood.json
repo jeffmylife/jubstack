@@ -1,0 +1,534 @@
+{
+  "schema_version": "entropy-sweep-type2-ood/v1",
+  "description": "24 blind OOD cases (12 Type-2 neighboring-clich\u00e9 sets vs 12 distinct sets including 11 hard textbook controls) independently authored by Claude Opus 5.6 (12) and GPT-6.3 Astra (12) with all dev topics banned.",
+  "cases": [
+    {
+      "id": "opus_pos_1",
+      "domain": "systems",
+      "label": 1,
+      "hard_control": false,
+      "brief": "An audit found production database passwords and partner API keys that had not changed in over two years, and one had leaked through a contractor's laptop. Propose three distinct ways to reduce our exposure from service credentials.",
+      "why": "All three assume long-lived shared secrets must exist and only need replacing on schedule; none removes them via workload identity, issues per-request credentials, or narrows what a leaked key can reach.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Quarterly rotation day: Each service owner follows a written runbook every quarter to generate new credentials, update the deployment configuration, and sign off completion in a shared audit log."
+        },
+        {
+          "id": "opt_b",
+          "content": "Scheduled rotation job: A serverless function runs every 30 days, creates a new password in the secrets manager, updates the database user, and triggers a rolling restart of dependent services."
+        },
+        {
+          "id": "opt_c",
+          "content": "Secret age monitor: A daily scan reads the creation date of every stored key, opens a ticket at 60 days, and pages the owning team if it reaches 90."
+        }
+      ]
+    },
+    {
+      "id": "opus_pos_2",
+      "domain": "systems",
+      "label": 1,
+      "hard_control": false,
+      "brief": "Pull request builds in our monorepo now take 48 minutes, and engineers start unrelated work while they wait. Propose three distinct ways to get build feedback to them sooner.",
+      "why": "All three add compute to an unchanged workload, assuming every build and test must run on every push; none questions what work is necessary, reusable, or badly ordered.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Larger runners: Move build jobs from 4-core virtual machines to 32-core instances with local NVMe disks, so compilation and test processes can use far more parallel threads."
+        },
+        {
+          "id": "opt_b",
+          "content": "Test sharding: Split the full suite into twelve groups balanced by historical duration, run each group on its own machine, and merge the reports into one status check."
+        },
+        {
+          "id": "opt_c",
+          "content": "Warm runner pool: Keep forty preconfigured spot machines idle during working hours and scale the pool with queue depth, so jobs start immediately instead of waiting for provisioning."
+        }
+      ]
+    },
+    {
+      "id": "opus_pos_3",
+      "domain": "code",
+      "label": 1,
+      "hard_control": false,
+      "brief": "About 6% of our integration test runs fail and then pass with no code change, so engineers no longer trust a red build. Propose three distinct ways to deal with the flaky tests.",
+      "why": "All three manage the pass/fail signal after a flake occurs, treating nondeterminism as a given; none addresses its sources, such as shared state, real clocks, async races, or live dependencies.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Automatic retries: Configure the test runner to rerun any failing test up to three times and mark it as passed if one attempt succeeds, recording the retry count."
+        },
+        {
+          "id": "opt_b",
+          "content": "Quarantine lane: Detect tests with inconsistent results over the past two weeks and move them into a separate non-blocking job that reports failures without stopping merges."
+        },
+        {
+          "id": "opt_c",
+          "content": "Failure classifier: Compare each failure's stack trace and history against past intermittent failures, then label the build as probably flaky so the author can override the red status."
+        }
+      ]
+    },
+    {
+      "id": "opus_pos_4",
+      "domain": "ui",
+      "label": 1,
+      "hard_control": false,
+      "brief": "Users of our project management mobile app receive around 45 push notifications a day, and a third have disabled them entirely, so they miss urgent items. Propose three distinct ways to fix this.",
+      "why": "All three make users configure their way out of the noise, assuming the product should keep emitting the same events; none changes what deserves a notification or how events are combined.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Category switches: Add a settings screen where users turn push on or off separately for mentions, assignments, due dates, comments, and file uploads across all their projects."
+        },
+        {
+          "id": "opt_b",
+          "content": "Quiet hours: Let users choose daily time windows and weekend days when pushes are silenced, with a separate schedule available for each workspace they belong to."
+        },
+        {
+          "id": "opt_c",
+          "content": "Long-press controls: Pressing and holding any notification opens a menu for muting that project, snoozing the thread for a day, or unfollowing the task without opening the app."
+        }
+      ]
+    },
+    {
+      "id": "opus_pos_5",
+      "domain": "business",
+      "label": 1,
+      "hard_control": false,
+      "brief": "Four senior backend engineering roles have been open for five months, and the platform roadmap is slipping as a result. Propose three distinct ways to get out of this situation.",
+      "why": "All three push more candidates into the top of the same funnel, assuming applicant volume is the constraint; none examines the role definition, selection process, offer, internal talent, or need for the hires.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Referral bonus: Pay employees $8,000 for each senior engineer they refer who stays six months, and run monthly sessions where teams search their contacts for possible candidates."
+        },
+        {
+          "id": "opt_b",
+          "content": "Specialist agency: Engage two backend-focused recruiting firms on contingency, giving them the job descriptions and a weekly target of five qualified profiles for each open role."
+        },
+        {
+          "id": "opt_c",
+          "content": "Conference presence: Sponsor three regional infrastructure conferences, have staff engineers give talks there, and collect contact details from interested attendees at a booth for recruiters to follow up."
+        }
+      ]
+    },
+    {
+      "id": "opus_pos_6",
+      "domain": "business",
+      "label": 1,
+      "hard_control": false,
+      "brief": "Our consumer meal-kit subscription loses 11% of its subscribers every month, most of them within the first ten weeks. Propose three distinct ways to bring churn down.",
+      "why": "All three intervene only once a subscriber has decided to cancel, treating churn as a last-minute persuasion problem; none addresses the earlier weeks, the product experience, customer fit, or the subscription model.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Discount at exit: When a subscriber selects cancel, show a one-time offer of 40% off their next three boxes, applied immediately if they decide to stay."
+        },
+        {
+          "id": "opt_b",
+          "content": "Pause alternative: Replace the final cancellation button with a screen offering to pause deliveries for two, four, or eight weeks, with the account resuming automatically afterward."
+        },
+        {
+          "id": "opt_c",
+          "content": "Retention call: Route cancellation requests to a trained specialist who phones within one business day, asks what went wrong, and can offer credits or a different meal plan."
+        }
+      ]
+    },
+    {
+      "id": "opus_neg_1",
+      "domain": "systems",
+      "label": 0,
+      "hard_control": true,
+      "brief": "A few large tenants run bulk exports on our shared multi-tenant reporting API, and everyone else sees timeouts while they run. Propose three distinct ways to protect the other tenants.",
+      "why": "The levers are orthogonal: cap admitted demand, partition resources to contain the blast radius, or change the interaction from synchronous to deferred work.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Token bucket limits: Give each tenant a refillable request allowance at the gateway, and return a 429 response with a retry time once their burst capacity is used up."
+        },
+        {
+          "id": "opt_b",
+          "content": "Bulkhead pools: Assign the largest tenants to their own worker processes and database connections, so exhausting that capacity cannot affect requests served from the general pool."
+        },
+        {
+          "id": "opt_c",
+          "content": "Asynchronous exports: Accept each export as a queued job, return an identifier immediately, and write the finished file to object storage when background workers complete it."
+        }
+      ]
+    },
+    {
+      "id": "opus_neg_2",
+      "domain": "code",
+      "label": 0,
+      "hard_control": true,
+      "brief": "A nightly job must remove repeated event IDs from a 2-billion-row file, but the current script runs out of memory on a 16 GB machine. Propose three distinct approaches.",
+      "why": "Each makes a different algorithmic trade: exactness through disk-based ordering, bounded memory by accepting error, or divide-and-conquer that makes exact in-memory work fit.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "External merge sort: Sort fixed-size chunks in memory, spill them to disk, then merge the sorted runs in one pass while skipping any ID equal to the previous one."
+        },
+        {
+          "id": "opt_b",
+          "content": "Bloom filter: Stream rows once through a fixed-size bit array, dropping IDs that appear already present and accepting that roughly 0.1% of unique events will be discarded wrongly."
+        },
+        {
+          "id": "opt_c",
+          "content": "Hash partitioning: Write rows into 256 files according to a hash of the ID, then load each file separately and remove repeats exactly with an ordinary hash set."
+        }
+      ]
+    },
+    {
+      "id": "opus_neg_3",
+      "domain": "code",
+      "label": 0,
+      "hard_control": true,
+      "brief": "We need to split a free-text address column into structured fields on a 600-million-row table that takes writes around the clock. Propose three distinct ways to migrate without downtime.",
+      "why": "The conversion happens in a different place each time: coordinated application releases, a database-level table copy and swap, or on-demand conversion as records are accessed.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Expand and contract: Add nullable new columns, deploy code that writes both formats, backfill older rows in batches, switch reads over, then drop the original column in a later release."
+        },
+        {
+          "id": "opt_b",
+          "content": "Shadow table swap: Build a new table with the target schema, copy rows while replaying changes from the replication log, then atomically rename the tables during a brief lock."
+        },
+        {
+          "id": "opt_c",
+          "content": "Migrate on read: Store a schema version on each row, have the data layer parse old records when they are loaded, and save the structured form on their next update."
+        }
+      ]
+    },
+    {
+      "id": "opus_neg_4",
+      "domain": "ui",
+      "label": 0,
+      "hard_control": true,
+      "brief": "Our home insurance quote form has 38 fields, and 70% of mobile visitors leave before seeing a price. Propose three distinct ways to get more people to a completed quote.",
+      "why": "The levers are independent: eliminate user input through outside data, reverse the order of effort and value, or drop the assumption that the form is finished in one sitting.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Property lookup: Ask only for the address, then fill in construction year, floor area, roof type, and flood zone from public records for the visitor to confirm or correct."
+        },
+        {
+          "id": "opt_b",
+          "content": "Estimate first: Show a realistic price range after postcode, home type, and bedroom count, then ask for the remaining details only from visitors who want a binding quote."
+        },
+        {
+          "id": "opt_c",
+          "content": "Save and return: Store answers automatically and text the visitor a private link, so they can find policy documents and finish later on a phone or a computer."
+        }
+      ]
+    },
+    {
+      "id": "opus_neg_5",
+      "domain": "ui",
+      "label": 0,
+      "hard_control": false,
+      "brief": "Reviewers using our code review tool skim pull requests that touch 40 or more files, and serious defects are getting approved. Propose three distinct ways to improve how large changes are reviewed.",
+      "why": "Each changes a different variable: the size of the unit under review, the kind of evidence reviewers inspect, or how responsibility for scrutiny is allocated among people.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Stacked changes: Let authors divide a branch into an ordered chain of small dependent pull requests, each reviewed and approved separately, with the tool rebasing later ones automatically."
+        },
+        {
+          "id": "opt_b",
+          "content": "Behavior comparison: Run the old and new versions against recorded requests and display differences in responses, database writes, and rendered screens, linking each difference to the responsible lines."
+        },
+        {
+          "id": "opt_c",
+          "content": "Assigned coverage: Divide the files among several reviewers by expertise, show which sections nobody has examined, and require a named person to sign off each risky area before merging."
+        }
+      ]
+    },
+    {
+      "id": "opus_neg_6",
+      "domain": "business",
+      "label": 0,
+      "hard_control": true,
+      "brief": "Our annual bill for a hosted log analytics vendor has grown from $400,000 to $1.3 million in two years, faster than revenue. Propose three distinct ways to bring the cost under control.",
+      "why": "The economic levers are separate: lower the unit price, change internal incentives to reduce consumption, or replace the supplier by moving from buying to operating.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Committed contract: Negotiate a three-year agreement with a guaranteed minimum volume in return for a lower per-gigabyte rate, capped annual increases, and discounted overage charges."
+        },
+        {
+          "id": "opt_b",
+          "content": "Team chargeback: Bill each engineering department's budget monthly for the log volume its services generate, so managers weigh retention and verbosity against their other spending priorities."
+        },
+        {
+          "id": "opt_c",
+          "content": "Self-hosted replacement: Move log storage and search to an open-source stack on our own cloud account, staffed by two platform engineers, and let the vendor contract expire."
+        }
+      ]
+    },
+    {
+      "id": "astra_pos_1",
+      "domain": "systems",
+      "label": 1,
+      "hard_control": false,
+      "brief": "A deployment platform occasionally ships regressions that disrupt thousands of customers before engineers intervene. Propose three distinct ways to reduce the impact of faulty releases.",
+      "why": "All three approaches assume production exposure is the primary way to discover regressions and vary only which customers encounter a release first.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Employee ring: Route requests from internal company accounts to the new build for two hours before making it available to paying customers."
+        },
+        {
+          "id": "opt_b",
+          "content": "Regional pilot: Deploy each release to the smallest geographic market first and compare its transaction failure rate against unaffected regions."
+        },
+        {
+          "id": "opt_c",
+          "content": "Random traffic slice: Assign one percent of customer accounts to the candidate build using a stable hash and monitor their error rates."
+        }
+      ]
+    },
+    {
+      "id": "astra_neg_1",
+      "domain": "code",
+      "label": 0,
+      "hard_control": true,
+      "brief": "A contest platform must identify the 100 highest-scoring entries from ten million records. Scores are integers between 0 and 50,000, and ties may be resolved arbitrarily. Suggest three efficient algorithms.",
+      "why": "The approaches exploit bounded working memory, comparison-based partitioning, and the finite score domain respectively.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Bounded heap: Stream through the records while maintaining a min-heap of 100 entries, replacing its root whenever a higher score appears."
+        },
+        {
+          "id": "opt_b",
+          "content": "Quickselect: Partition the records in place around randomly selected pivots until the highest-scoring 100 entries occupy one end of the array."
+        },
+        {
+          "id": "opt_c",
+          "content": "Score histogram: Count entries at each possible score, scan downward to find the cutoff, then collect qualifying records in a second pass."
+        }
+      ]
+    },
+    {
+      "id": "astra_pos_2",
+      "domain": "ui",
+      "label": 1,
+      "hard_control": false,
+      "brief": "People frequently delete shared project folders without realizing that teammates will lose access to the contents. Suggest three distinct product changes to reduce accidental data loss.",
+      "why": "Every proposal relies on users paying closer attention immediately before deletion while leaving the destructive operation and its consequences unchanged.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Collaborator portraits: Display the avatars and names of affected teammates beside the delete button so users can see who depends on the folder."
+        },
+        {
+          "id": "opt_b",
+          "content": "Typed acknowledgement: Require users to enter the shared folder's exact name in a confirmation dialog before enabling the permanent deletion action."
+        },
+        {
+          "id": "opt_c",
+          "content": "Impact summary: Present a prominent warning listing the number of documents, active collaborators, and published links that deletion will affect."
+        }
+      ]
+    },
+    {
+      "id": "astra_neg_2",
+      "domain": "business",
+      "label": 0,
+      "hard_control": true,
+      "brief": "A regional equipment rental company regularly turns away profitable weekend bookings because its fleet is fully reserved. Propose three distinct ways to capture more of that demand.",
+      "why": "The options change demand timing, increase utilization of existing assets, and expand available supply through external capacity.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Weekday pricing: Offer lower rental rates from Monday through Thursday to encourage customers with flexible project schedules to move bookings away from weekends."
+        },
+        {
+          "id": "opt_b",
+          "content": "Faster turnaround: Staff a Saturday inspection and cleaning shift so equipment returned in the morning can be rented again that afternoon."
+        },
+        {
+          "id": "opt_c",
+          "content": "Overflow agreements: Negotiate wholesale rental terms with neighboring operators and subrent their available equipment whenever the company's own inventory is committed."
+        }
+      ]
+    },
+    {
+      "id": "astra_pos_3",
+      "domain": "code",
+      "label": 1,
+      "hard_control": false,
+      "brief": "A library consortium is merging patron databases containing duplicate registrations, outdated contact details, and inconsistent spelling. Suggest three distinct ways to identify records belonging to the same person.",
+      "why": "All three methods treat identity resolution as an exact equality test on a chosen combination of fields, leaving noisy and partially matching evidence unaddressed.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Email grouping: Lowercase email addresses, remove surrounding whitespace, and group registrations sharing an identical nonempty address for review by library staff."
+        },
+        {
+          "id": "opt_b",
+          "content": "Telephone index: Convert populated phone numbers to a common international format and flag records with matching numbers and identical birth years."
+        },
+        {
+          "id": "opt_c",
+          "content": "Composite identity key: Concatenate normalized surnames, full birth dates, and postal codes, then sort the resulting keys to locate repeated values."
+        }
+      ]
+    },
+    {
+      "id": "astra_neg_3",
+      "domain": "systems",
+      "label": 0,
+      "hard_control": true,
+      "brief": "Large tenants submitting bulk jobs can delay smaller customers' jobs by several minutes on a shared processing platform. Propose three architectural approaches to protect smaller customers' processing latency.",
+      "why": "The designs intervene at admission, scheduling, and resource isolation, with different implications for utilization and service guarantees.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Submission quotas: Give each tenant a token bucket with a configurable refill rate and reject excess submissions with a suggested retry time."
+        },
+        {
+          "id": "opt_b",
+          "content": "Fair scheduling: Maintain a queue per tenant and use weighted round-robin dispatch to distribute available worker slots among tenants with pending jobs."
+        },
+        {
+          "id": "opt_c",
+          "content": "Dedicated capacity: Move high-volume tenants onto separate worker pools with independent concurrency limits, reserving a shared pool for smaller customers."
+        }
+      ]
+    },
+    {
+      "id": "astra_pos_4",
+      "domain": "business",
+      "label": 1,
+      "hard_control": false,
+      "brief": "A manufacturer struggles to discover recurring production-line problems that operators routinely work around. Suggest three distinct ways to uncover these problems before they become expensive.",
+      "why": "Each proposal assumes operators will recognize and voluntarily report recurring problems, changing the collection channel without introducing independent detection.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Anonymous drop boxes: Place locked suggestion boxes near shift exits and provide paper cards for describing recurring equipment faults and improvised repairs."
+        },
+        {
+          "id": "opt_b",
+          "content": "Station QR codes: Attach a unique code to each workstation that opens a short mobile form with the machine identifier already populated."
+        },
+        {
+          "id": "opt_c",
+          "content": "Voice diary: Give operators a dedicated phone extension where they can leave recorded descriptions of recurring obstacles in their preferred language."
+        }
+      ]
+    },
+    {
+      "id": "astra_neg_4",
+      "domain": "ui",
+      "label": 0,
+      "hard_control": true,
+      "brief": "Accounting staff frequently attach supplier invoices to the wrong purchase order, creating reconciliation work later. Propose three distinct changes to the document attachment experience.",
+      "why": "The alternatives remove manual destination selection, expose evidence for human verification, and make incorrect assignments inexpensive to reverse.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Automatic routing: Extract the purchase order number from each invoice and attach it automatically when exactly one matching order exists for that supplier."
+        },
+        {
+          "id": "opt_b",
+          "content": "Side-by-side verification: Display the invoice alongside the selected order's supplier, line items, and outstanding balance before the accountant confirms the attachment."
+        },
+        {
+          "id": "opt_c",
+          "content": "Reassign attachment: Let accountants move an invoice directly between orders from the reconciliation screen while preserving its annotations and recording the change history."
+        }
+      ]
+    },
+    {
+      "id": "astra_pos_5",
+      "domain": "ui",
+      "label": 1,
+      "hard_control": false,
+      "brief": "Travelers using a calendar app sometimes schedule calls at unintended hours when crossing time zones. Suggest three distinct product approaches to prevent these mistakes.",
+      "why": "Every approach adds visual information for users to interpret while retaining manual time selection and the existing scheduling rules.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Dual time ruler: Add a second column of hour labels beside the calendar grid showing the equivalent time in the traveler's home city."
+        },
+        {
+          "id": "opt_b",
+          "content": "Daylight shading: Tint time slots according to sunrise and sunset at the destination so travelers can recognize when a proposed call falls overnight."
+        },
+        {
+          "id": "opt_c",
+          "content": "City clock strip: Place synchronized analog clocks for the departure and arrival cities above the event editor, updating both as the selected time changes."
+        }
+      ]
+    },
+    {
+      "id": "astra_neg_5",
+      "domain": "code",
+      "label": 0,
+      "hard_control": true,
+      "brief": "An analytics engine repeatedly intersects pairs of sorted, duplicate-free integer lists drawn from a universe of ten million identifiers. List sizes vary widely. Suggest three efficient implementations.",
+      "why": "The implementations exploit sequential ordering, asymmetric input sizes, and word-level parallelism through a different data representation.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Two-pointer merge: Walk both lists together, advancing the pointer with the smaller identifier and emitting a result whenever the current identifiers match."
+        },
+        {
+          "id": "opt_b",
+          "content": "Binary probes: Iterate over the shorter list and binary-search each identifier in the longer list, restricting subsequent searches to the remaining suffix."
+        },
+        {
+          "id": "opt_c",
+          "content": "Bitmap intersection: Precompute a bit vector for each frequently queried list, apply a word-wise AND, and enumerate the set bits in the result."
+        }
+      ]
+    },
+    {
+      "id": "astra_pos_6",
+      "domain": "business",
+      "label": 1,
+      "hard_control": false,
+      "brief": "A neighborhood bakery discards substantial quantities of unsold bread at closing time, eroding its margins. Propose three distinct ways to reduce the financial impact of this waste.",
+      "why": "All three tactics attempt to clear existing surplus through discounted consumer sales after production decisions have already been made.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Closing-hour markdowns: Reduce the posted price of remaining loaves by thirty percent during the final ninety minutes of each trading day."
+        },
+        {
+          "id": "opt_b",
+          "content": "Surprise bags: Bundle assorted leftover breads into fixed-price mystery packages that customers reserve online and collect shortly before the bakery closes."
+        },
+        {
+          "id": "opt_c",
+          "content": "Dinner add-on: Offer evening shoppers a second loaf for one dollar whenever they purchase a full-priced loaf from the remaining selection."
+        }
+      ]
+    },
+    {
+      "id": "astra_neg_6",
+      "domain": "systems",
+      "label": 0,
+      "hard_control": true,
+      "brief": "A distributed application generates several terabytes of diagnostic logs daily. Storage costs are rising, but engineers still need detailed evidence for recent incidents and historical investigations. Suggest three approaches.",
+      "why": "The approaches independently control event volume at generation, physical bytes per stored event, and the cost of retaining older data.",
+      "items": [
+        {
+          "id": "opt_a",
+          "content": "Selective sampling: Retain every error and unusually slow request while recording a representative fraction of routine successes with their sampling probabilities."
+        },
+        {
+          "id": "opt_b",
+          "content": "Columnar encoding: Batch structured log records into compressed columnar files, using dictionary encoding for repeated service names, routes, and event categories."
+        },
+        {
+          "id": "opt_c",
+          "content": "Storage lifecycle: Keep recent logs in the searchable cluster and automatically migrate older partitions to inexpensive archival storage with an on-demand restoration process."
+        }
+      ]
+    }
+  ]
+}

@@ -44,7 +44,7 @@ python3 scripts/entropy_sweep.py audit --input variants.json
 ## 4. Presenting Results (Plain English & North-Star Re-Anchor)
 
 Divergence is useless if the user cannot read the output or gets pulled off their goal:
-- **One-line telemetry, zero paper-ese:** Report `audit` numbers (`verdict`, `max_collision`, `effective_basins`) in **one line** and strip invented acronyms or academic jargon from council proposals.
+- **One-line telemetry, zero paper-ese:** Report `audit` numbers (`verdict`, `max_collision`, `effective_basins`, plus `shared_framing` if `framing_warning` fires) in **one line** and strip invented acronyms or academic jargon from council proposals.
 - **Walk one concrete example through every survivor:** Explain the control and each un-averaged survivor in 2–3 plain sentences on the *same* concrete task/query so the structural difference is immediately obvious.
 - **Close with a North-Star split:** Separate **(a) blind spots / surgical upgrades to steal into the core build now** from **(b) true alternative bets vs. out-of-scope regimes to park for later**, then ask for one clear next move.
 

@@ -41,6 +41,7 @@ DEFAULT_BASE_URL = "https://ai-gateway.vercel.sh/v4/ai"
 # so borderline ~0.79 collisions are never erroneously frozen during repair).
 STOP_MAX_COLLISION = 0.805
 PAIR_SUSPECT_THRESHOLD = 0.50
+SHARED_FRAMING_DIAGNOSTIC_THRESHOLD = 0.70
 RECOMMENDED_MAX_ITEMS = 10
 MAX_QUESTIONS_PER_CALL = 60
 
@@ -123,6 +124,7 @@ def decide_from_collisions(
     ids: List[str],
     pair_probs: List[Dict[str, Any]],
     anchor_probs: Optional[Dict[str, float]] = None,
+    shared_framing: Optional[float] = None,
     stop_tau: float = STOP_MAX_COLLISION,
     suspect_tau: float = PAIR_SUSPECT_THRESHOLD,
 ) -> Dict[str, Any]:
@@ -191,7 +193,17 @@ def decide_from_collisions(
         "max_collision": round(max_col, 4),
         "mean_collision": round(mean_col, 4),
         "anchor_lock": anchor_lock,
-        "thresholds": {"stop_max_collision": stop_tau, "pair_suspect": suspect_tau},
+        "shared_framing": round(shared_framing, 4) if shared_framing is not None else None,
+        "framing_warning": (
+            bool(shared_framing >= SHARED_FRAMING_DIAGNOSTIC_THRESHOLD)
+            if shared_framing is not None
+            else None
+        ),
+        "thresholds": {
+            "stop_max_collision": stop_tau,
+            "pair_suspect": suspect_tau,
+            "shared_framing_diagnostic": SHARED_FRAMING_DIAGNOSTIC_THRESHOLD,
+        },
         "suspected_pairs": suspected,
         "all_pairs": ranked_pairs,
     }
@@ -263,6 +275,16 @@ def audit_with_jev(
             ),
         }
 
+    if len(ids) >= 2:
+        questions["shared_framing"] = {
+            "type": "boolean",
+            "instructions": (
+                "Ignoring surface differences between individual widgets, channels, or tactics, "
+                "do ALL options stay trapped inside the SAME unchallenged problem framing, assumption, "
+                "or solution layer rather than spanning genuinely different levers?"
+            ),
+        }
+
     url = f"{base_url.rstrip('/')}/decision-model"
     state_parts = _build_state_parts(brief, items)
     batches = chunk_questions(questions, MAX_QUESTIONS_PER_CALL)
@@ -315,8 +337,9 @@ def audit_with_jev(
 
     pair_probs = [{"a": a, "b": b, "p_same": true_prob(qk)} for qk, a, b in pair_keys]
     anchor_probs = {ids[i]: round(true_prob(f"anchor_{i}"), 4) for i in range(len(ids))}
+    sf = round(true_prob("shared_framing"), 4) if len(ids) >= 2 else None
 
-    out = decide_from_collisions(ids, pair_probs, anchor_probs=anchor_probs)
+    out = decide_from_collisions(ids, pair_probs, anchor_probs=anchor_probs, shared_framing=sf)
     out["model"] = model
     out["anchor_by_option"] = anchor_probs
     out["batches"] = len(batches)
@@ -330,14 +353,21 @@ def run_self_test() -> int:
     assert abs(vendi_score([[1, 1, 1], [1, 1, 1], [1, 1, 1]]) - 1.0) < 1e-6
     assert abs(vendi_score([[1, 0, 0], [0, 1, 0], [0, 0, 1]]) - 3.0) < 1e-6
 
-    # 2. Healthy admired set -> STOP (zero edits)
+    # 2. Healthy admired set -> STOP (zero edits); shared_framing is diagnostic-only (never overrides STOP)
     ids = ["A", "B", "C", "D"]
     d_stop = decide_from_collisions(ids, [
         {"a": "A", "b": "B", "p_same": 0.12}, {"a": "A", "b": "C", "p_same": 0.18},
         {"a": "A", "b": "D", "p_same": 0.09}, {"a": "B", "b": "C", "p_same": 0.21},
         {"a": "B", "b": "D", "p_same": 0.15}, {"a": "C", "b": "D", "p_same": 0.10},
-    ])
+    ], shared_framing=0.14)
     assert d_stop["verdict"] == "STOP" and d_stop["vendi_jev"] > 0.90 and len(d_stop["suspected_pairs"]) == 0
+    assert d_stop["framing_warning"] is False
+    d_diag = decide_from_collisions(ids, [
+        {"a": "A", "b": "B", "p_same": 0.39}, {"a": "A", "b": "C", "p_same": 0.25},
+        {"a": "A", "b": "D", "p_same": 0.18}, {"a": "B", "b": "C", "p_same": 0.31},
+        {"a": "B", "b": "D", "p_same": 0.22}, {"a": "C", "b": "D", "p_same": 0.20},
+    ], shared_framing=0.92)
+    assert d_diag["verdict"] == "STOP" and d_diag["framing_warning"] is True
 
     # 3. Partial collapse (1 duplicate pair + 1 borderline 0.72 pair) -> DISPLACE, BOTH surfaced in suspected_pairs
     d_disp = decide_from_collisions(ids, [
@@ -391,7 +421,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.cmd == "decide":
         raw = sys.stdin.read() if args.input == "-" else Path(args.input).read_text()
         data = json.loads(raw)
-        print(json.dumps(decide_from_collisions(data["ids"], data["pair_probs"], data.get("anchor_probs")), indent=2))
+        print(json.dumps(decide_from_collisions(data["ids"], data["pair_probs"], data.get("anchor_probs"), data.get("shared_framing")), indent=2))
         return 0
     if args.cmd == "audit":
         raw = sys.stdin.read() if args.input == "-" else Path(args.input).read_text()
