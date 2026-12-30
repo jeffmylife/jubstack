@@ -11,8 +11,8 @@ Treat agent, prompt, and system evaluations like real empirical science — not 
 
 Write a short pre-registration *before* running paid evals or inspecting test outcomes:
 - **Primary hypothesis & falsifier:** What exact result would prove the idea *failed*?
-- **Exact arms & matched controls:** Compare apples to apples (same token/cost/length budget, same model pins, length-matched or neutral control arms so formatting or verbosity doesn't confound the signal).
-- **Splits & anti-overfitting:** Separate `dev` (used to iterate) from `held-out` (touched only for final scoring), and include **out-of-domain / unseen task families** so results aren't overfit to one repo, prompt phrasing, or narrow benchmark slice.
+- **Exact arms & matched controls:** Compare apples to apples (same token/cost/length budget, same model pins, length-matched or neutral control arms so formatting or verbosity doesn't confound the signal). For prompt or skill evals, add a one-sentence arm stating only the core instruction; length-matched controls test verbosity, while this tests whether the rest of the text earns its tokens.
+- **Splits & anti-overfitting:** Separate `dev` (used to iterate) from `held-out` (touched only for final scoring), and include **out-of-domain / unseen task families** so results aren't overfit to one repo, prompt phrasing, or narrow benchmark slice. When claiming sensitivity to a single fact or constraint, include **minimal pairs** that flip only that fact and its expected outcome — run each half in a fresh context, keep paired variants in the same split, and resample by case family.
 - **Budget & sample size:** State `N`, replicates, estimated cost, and stopping rule up front.
 
 ## 2. Protect measurement integrity
@@ -23,7 +23,7 @@ Write a short pre-registration *before* running paid evals or inspecting test ou
 
 ## 3. Analyze with paired statistics
 
-- Report **paired differences** on identical items with bootstrap or exact 95% confidence intervals — plus **bare baseline** and **headroom capture** $\Delta / (1 - \text{bare})$ stratified across **both fast and flagship tiers** (not single pooled averages).
+- Report **paired differences** on identical items — including **wins, losses, and ties** alongside net lift — with bootstrap or exact 95% confidence intervals, **bare baseline**, and **headroom capture** $\Delta / (1 - \text{bare})$ stratified across **both fast and flagship tiers** (not single pooled averages).
 - Check sensitivity to order/permutation drift, latency, and dollar cost — track the **cost–quality Pareto frontier**, not accuracy alone.
 - Keep an append-only ledger of every run (parameters, cost, error counts, raw artifacts) so nothing is selectively discarded.
 

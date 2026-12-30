@@ -30,7 +30,7 @@ Compare the current reality to that ideal world. Anything present today that doe
 
 Subtraction is **not** risk-free and **not** blind minimalism. Before recommending any deletion, run every candidate past three gates:
 1. **Subtractive generality vs. additive speculation:** delete *additive speculation* (pre-enumerated knobs, single-use wrappers, guessed future branches). **Keep** *subtractive generality* — tiny, deep, composable primitives or clean APIs that compress caller load and handle unseen long-tail demand without special cases.
-2. **Protect the hard waist & intentional safety friction:** never cut real guarantees (authorization, isolation, audit, undo, data integrity, loud error visibility, or intentional safety confirmations/delays like separation of duties or destructive-action confirmations).
+2. **Protect the hard waist & intentional safety friction:** never cut real guarantees (authorization, isolation, audit, undo, data integrity, loud error visibility, or intentional safety confirmations/delays like separation of duties or destructive-action confirmations). Keep the text that makes those guarantees usable — affected scope, cost, and whether it can be undone, verified against actual behavior (flag unknowns instead of guessing).
 3. **Check real dependencies & reversibility:** inspect actual callers, usage, and fallback risks before deleting live surfaces. If evidence is missing, recommend a cheap ablation, telemetry check, or deprecation gate — not a blind cut.
 
 ## 4. Output

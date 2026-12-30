@@ -9,8 +9,9 @@ Checks:
    - LF line endings only
 2. Plugin manifests (.claude-plugin/marketplace.json, .claude-plugin/plugin.json,
    .cursor-plugin/plugin.json, skills.sh.json) parse as valid JSON and cover every skill.
-3. README lists every skill and states the right count.
-4. Bundled scripts/waist_audit.py executes cleanly with valid JSON output.
+3. README lists every skill, states the right count, and keeps exact Lines counts in sync.
+4. Relative Markdown links across repo *.md files resolve locally.
+5. Bundled scripts (waist_audit.py, ui-craft.mjs, entropy_sweep.py) pass deterministic smoke/self-tests.
 """
 
 from __future__ import annotations
@@ -25,11 +26,22 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 IMP_RE = re.compile(r"\b(MUST|ALWAYS|NEVER|DO NOT)\b")
+FENCE_RE = re.compile(r"(^|\n)(`{3,}|~{3,})[^\n]*\n.*?\n\2[ \t]*(?=\n|$)", re.S)
+INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+MD_LINK_RE = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+URI_SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
+SKIP_LINK_DIRS = {".git", "node_modules", ".venv", "__pycache__", "work"}
+
+
+def strip_markdown_code(text: str) -> str:
+    text = FENCE_RE.sub("\n", text)
+    return INLINE_CODE_RE.sub("", text)
 
 
 def main() -> int:
     errors: list[str] = []
     skill_names: list[str] = []
+    skill_lines: dict[str, int] = {}
 
     for d in sorted(SKILLS_DIR.iterdir()):
         if not d.is_dir():
@@ -66,6 +78,7 @@ def main() -> int:
         if IMP_RE.search(desc):
             errors.append(f"{d.name}: imperative directive in description: {desc}")
         skill_names.append(d.name)
+        skill_lines[d.name] = len(lines)
 
     # Validate manifests
     for rel in [
@@ -95,14 +108,34 @@ def main() -> int:
             if grouped != skill_names:
                 errors.append(f"{rel}: grouped skills mismatch grouped={grouped} actual={skill_names}")
 
-    # README must list every skill and state the right count
-    readme = (ROOT / "README.md").read_text()
+    # README must list every skill, state the right count, and match Lines counts
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
     rows = dict(re.findall(r"^\| \[`([a-z0-9-]+)`\]\([^)]*\) \| [^|]+ \| ([^|]+) \|", readme, re.M))
     if sorted(rows) != skill_names:
         errors.append(f"README.md: skill table mismatch missing={sorted(set(skill_names) - set(rows))} extra={sorted(set(rows) - set(skill_names))}")
+    for name in sorted(set(skill_names) & set(rows)):
+        reported = rows[name].strip()
+        if not reported.isdigit() or int(reported) != skill_lines[name]:
+            errors.append(f"README.md: '{name}' line count {reported!r} != actual {skill_lines[name]}")
     for n in re.findall(r"\b(\d+) (?:first-party )?[Ss]kills\b(?! \+)", re.sub(r"last committed run.*", "", readme)):
         if int(n) != len(skill_names):
             errors.append(f"README.md: says {n} skills, repo has {len(skill_names)}")
+
+    # Validate relative Markdown links across repo *.md files
+    checked_docs = 0
+    checked_links = 0
+    for doc in sorted(ROOT.rglob("*.md")):
+        if SKIP_LINK_DIRS & set(doc.relative_to(ROOT).parts):
+            continue
+        checked_docs += 1
+        stripped = strip_markdown_code(doc.read_text(encoding="utf-8"))
+        for raw_target in MD_LINK_RE.findall(stripped):
+            target = raw_target.strip("<>").split("#", 1)[0].split("?", 1)[0]
+            if not target or URI_SCHEME_RE.match(target):
+                continue
+            checked_links += 1
+            if not (doc.parent / target).exists():
+                errors.append(f"{doc.relative_to(ROOT)}: broken relative link '{raw_target}'")
 
     # Smoke-test bundled waist_audit.py
     waist_py = SKILLS_DIR / "waist-audit" / "scripts" / "waist_audit.py"
@@ -153,7 +186,7 @@ def main() -> int:
         return 1
 
     print(
-        f"OK: {len(skill_names)} skills, 4 manifests, waist_audit.py, ui-craft.mjs, and entropy_sweep.py validated cleanly."
+        f"OK: {len(skill_names)} skills, 4 manifests, README catalog, {checked_links} relative links across {checked_docs} docs, waist_audit.py, ui-craft.mjs, and entropy_sweep.py validated cleanly."
     )
     return 0
 
